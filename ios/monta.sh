@@ -1,0 +1,21 @@
+#!/bin/bash
+# monta.sh <simulador|aparelho> : compila o app no Mac
+set -e; cd "$(dirname "$0")/.."; R=$PWD; T=$HOME/ferr; mkdir -p $T saida; KV=2.0.21
+[ -d $T/kn ] || { mkdir -p $T/kn; curl -sL https://github.com/JetBrains/kotlin/releases/download/v$KV/kotlin-native-prebuilt-macos-aarch64-$KV.tar.gz | tar xz -C $T/kn --strip-components=1; }
+[ -d $T/whisper ] || git clone -q --depth 1 --branch v1.8.5 https://github.com/ggml-org/whisper.cpp $T/whisper || git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp $T/whisper
+if [ "$1" = simulador ]; then SDK=iphonesimulator; ALVO=ios_simulator_arm64; CPU="-mcpu=apple-m1"; TR=arm64-apple-ios15.0-simulator; PL=iPhoneSimulator; else SDK=iphoneos; ALVO=ios_arm64; CPU="-mcpu=apple-a13"; TR=arm64-apple-ios15.0; PL=iPhoneOS; fi
+S=$(xcrun --sdk $SDK --show-sdk-path); L=$T/lib-$SDK
+if [ ! -f $L/libw.a ]; then mkdir -p $L; G=$T/whisper/ggml/src; F="-O3 -DNDEBUG $CPU -target $TR -isysroot $S -DGGML_USE_CPU -DGGML_USE_ACCELERATE -DACCELERATE_NEW_LAPACK -DACCELERATE_LAPACK_ILP64 -DGGML_USE_CPU_REPACK -DGGML_VERSION=\"x\" -DGGML_COMMIT=\"x\" -DWHISPER_VERSION=\"x\" -I$T/whisper/include -I$T/whisper/src -I$T/whisper/ggml/include -I$G -I$G/ggml-cpu -Wno-everything"
+  for f in $G/ggml.c $G/ggml.cpp $G/ggml-alloc.c $G/ggml-backend.cpp $G/ggml-backend-meta.cpp $G/ggml-backend-reg.cpp $G/ggml-opt.cpp $G/ggml-quants.c $G/ggml-threading.cpp $G/gguf.cpp $G/ggml-cpu/*.c $G/ggml-cpu/*.cpp $G/ggml-cpu/arch/arm/*.c $G/ggml-cpu/arch/arm/*.cpp $G/ggml-cpu/amx/*.cpp $T/whisper/src/whisper.cpp; do [ -f $f ] || continue; o=$L/$(echo $f | md5 | cut -c1-10).o; if [[ $f == *.c ]]; then echo "clang -std=c11 $F -c $f -o $o"; else echo "clang++ -std=c++17 $F -c $f -o $o"; fi; done > $L/lista; sed 's/\\*"x\\*"/\\"x\\"/g' $L/lista | tr '\n' '\0' | xargs -0 -P 4 -I{} bash -c '{}'; xcrun libtool -static -o $L/libw.a $L/*.o 2>/dev/null; fi
+N=ios/nativo; clang -O2 -target $TR -isysroot $S -c $N/som.c -o $L/som.obj; clang++ -std=c++17 -O2 $CPU -target $TR -isysroot $S -I$T/whisper/include -I$T/whisper/ggml/include -c $N/fala.cpp -o $L/fala.obj; xcrun libtool -static -o $L/libpe.a $L/som.obj $L/fala.obj
+python3 ios/prep.py b/src ios/troca app/core/*.kt app/android/*.kt
+FT="ios/src/*.kt b/src/*.kt"; [ "$1" = simulador ] && FT="$FT ios/robo/Robo.kt" || { mkdir -p b/x; sed 's/Robo.arma(); *//' ios/src/Principal.kt > b/x/Principal.kt; FT="$(ls ios/src/*.kt | grep -v Principal.kt) b/x/Principal.kt b/src/*.kt"; }
+OPT=-opt; [ -n "$RAPIDO" ] && OPT=""
+$T/kn/bin/konanc -target $ALVO -p program $OPT -nowarn -e br.proedit.ios.main -o b/ProEdit-$SDK -Xoverride-konan-properties=osVersionMin.$ALVO=15.0 -linker-options "-force_load $L/libpe.a $L/libw.a -lc++ -export_dynamic -framework Accelerate -framework AudioToolbox -framework Foundation" $FT $(ls app/none 2>/dev/null) 2>&1 | grep -v "^warning\|deprecat" | tail -60
+X=b/ProEdit-$SDK.kexe; [ -f $X ]; A=b/$SDK/ProEdit.app; rm -rf b/$SDK; mkdir -p $A; cp $X $A/ProEdit; chmod +x $A/ProEdit; [ "$1" = simulador ] || strip -x $A/ProEdit 2>/dev/null || true
+cp -r app/assets $A/assets; sed "s/PLATAFORMA/$PL/" ios/app/Info.plist > $A/Info.plist; for k in 2:120 3:180; do sips -z ${k#*:} ${k#*:} ios/app/icone.png --out $A/Icone60x60@${k%:*}x.png >/dev/null; done
+CAT=b/Assets.xcassets/Icone.appiconset; mkdir -p $CAT; cp ios/app/icone.png $CAT/i.png; echo '{"images":[{"filename":"i.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > $CAT/Contents.json; echo '{"info":{"author":"xcode","version":1}}' > b/Assets.xcassets/Contents.json
+xcrun actool b/Assets.xcassets --compile $A --platform $SDK --minimum-deployment-target 15.0 --app-icon Icone --output-partial-info-plist b/parcial.plist --target-device iphone >/dev/null 2>&1 || echo "sem catalogo de icones"
+plutil -convert binary1 $A/Info.plist; for k in DTPlatformName:$SDK DTSDKName:$SDK$(xcrun --sdk $SDK --show-sdk-version) DTPlatformVersion:$(xcrun --sdk $SDK --show-sdk-version) DTXcode:1640; do plutil -insert ${k%%:*} -string "${k#*:}" $A/Info.plist; done
+codesign --force --sign - --timestamp=none $A 2>/dev/null; ls -la $A | head -12
+if [ "$1" != simulador ]; then rm -rf b/ipa; mkdir -p b/ipa/Payload; cp -r $A b/ipa/Payload/; (cd b/ipa && zip -qry9 $R/saida/ProEdit.ipa Payload); ls -la saida; fi

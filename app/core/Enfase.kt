@@ -1,0 +1,49 @@
+package proedit.core
+
+import kotlin.math.*
+
+/** Decide quais legendas merecem o estilo animado. Junta o que a pessoa diz (palavra forte, número, pergunta, conclusão), onde a ideia termina e como ela fala (mais alto, mais devagar).
+ *  A porcentagem manda na quantidade; a nota manda em quais. */
+object Enfase {
+    val ONDES = listOf("Palavras fortes", "Fim de ideia", "Números", "Perguntas", "Voz mais forte"); const val TODOS = 31
+    /** estilos que servem de legenda básica, discretos e fáceis de ler */
+    val BASICOS = listOf("simples", "limpa", "discreta", "soma", "acompanha", "cinza", "rodape", "minima", "cinema", "umaleve", "umafina", "redonda", "faixa", "bolha", "amarela", "flui", "foco").filter { id -> Estilos.todos.any { it.id == id } }
+    val ANIMADOS = Estilos.todos.map { it.id }.filter { it !in BASICOS }
+    private fun lista(s: String) = s.split(' ').map { normal(it) }.filter { it.isNotEmpty() }.toSet()
+    private val FORTE = FORTES.map { normal(it) }.toSet() + lista("nunca jamais ninguém segredo segredos verdade mentira erro erros melhor pior maior menor único única grátis dinheiro lucro resultado resultados sucesso fracasso urgente atenção cuidado perigo proibido incrível absurdo impossível garantido garantia mudou transformou transformar transformação vida morte amor medo sonho sonhos deus família liberdade poder força coragem milhão milhões bilhão mil dobro triplo zero economizar economia ganhar perder vender comprar investir faturar crescer aumentar explodir viral chocante surpreendente exclusivo exclusiva imperdível promoção desconto lançamento novidade revelar descobrir descobri pare para-tudo inacreditável perfeito perfeita essencial fundamental importante principal decisivo definitivo")
+    private val CHAMA = lista("clica clique segue siga comenta comente compartilha compartilhe salva salve link inscreva inscreve cadastre cadastra garanta garanto aproveita aproveite chama agende baixe assista")
+    private val MEDIA = lista("sempre todos todas tudo nada agora hoje problema solução ideia jeito forma tempo rápido rápidos rápida fácil difícil simples novo nova primeiro primeira último última real realidade diferente completo completa automática automático elaborado elaborados destacada destacadas animada animadas cliente clientes empresa negócio mercado trabalho objetivo estratégia método passo dica dicas motivo razão exemplo começo fim final")
+    private val VAZIA = lista("né tipo assim então enfim tal tá aqui aí ali esse essa isso esses essas este esta isto aquele aquela aquelas aqueles aquilo sabe cara gente coisa coisas acho vou vai vamos ver ter ser fazer faz fazendo tô estou está muito mais menos também talvez algum alguns alguma algumas quero queria bom bem ok oi olá fala beleza eu tu ele ela eles nós você vocês meu minha teu tua seu sua já ainda lá só quando onde porque pois até entre sobre desse dessa disso nesse nessa nisso deles dela dele")
+    private val VIRA = listOf("mas", "so que", "porem", "na verdade", "so quando", "acontece que", "o problema e", "a questao e"); private val CONCLUI = listOf("essa e minha", "esse e o", "essa foi", "entao e", "por isso", "ou seja", "resumindo", "no final", "no fim", "entao essa", "essa e a", "e isso", "e por isso", "conclusao", "moral da historia", "guarda isso", "lembra disso")
+
+    class Nota(val v: Double, val palavra: Int, val motivo: Int)
+    /** nota de cada legenda. fala e vol são os do vídeo original; as palavras da legenda sabem de qual fala vieram */
+    fun notas(ls: List<Legenda>, fala: List<Palavra>, vol: FloatArray, ondes: Int = TODOS): List<Nota> { if (ls.isEmpty()) return emptyList(); fun on(i: Int) = ondes shr i and 1 == 1
+        fun raiz(s: String) = normal(s).take(5)
+            val conta = HashMap<String, Int>(); for (l in ls) for (p in l.palavras) { val n = normal(p.texto); if (n.length >= 4 && n !in COMUNS && n !in VAZIA) conta[raiz(n)] = (conta[raiz(n)] ?: 0) + 1 }; val vista = HashSet<String>()
+        fun alto(o: Int): Double { val f = fala.getOrNull(o) ?: return -99.0; val a = (f.ini * 100).toInt().coerceIn(0, max(0, vol.size - 1)); val z = (f.fim * 100).toInt().coerceIn(a, max(a, vol.size - 1)); if (vol.isEmpty()) return -99.0; val l = (a..z).map { vol[it].toDouble() }.sortedDescending(); return l.take(max(1, l.size / 3)).average() }
+        val vs = DoubleArray(fala.size) { alto(it) }; val lento = fala.map { (it.fim - it.ini) / max(3, normal(it.texto).length) }.sorted().let { if (it.isEmpty()) .08 else it[it.size / 2] }
+        return ls.mapIndexed { i, l -> var melhor = -1; var mv = 0.0; var mm = 0; val junto = " " + l.palavras.joinToString(" ") { normal(it.texto) } + " "
+            for ((k, p) in l.palavras.withIndex()) { val n = normal(p.texto); var v = 0.0; var m = 0; val num = n.any { it.isDigit() } || ehNumero(n) && n !in COMUNS && n != "um" && n != "uma" || '%' in p.texto; if (num) { if (on(2)) { v = .85; m = 2 } } else if (n == "verdade" && " na verdade " in junto) { v = .05 } else if (n in FORTE || n in CHAMA) { if (on(0)) v = .80 } else if (n in COMUNS || n in VAZIA || n.length < 3) { v = 0.0 } else { val c = conta[raiz(n)] ?: 0; if (on(0)) { v = if (n in MEDIA) .46 else min(.34, n.length * .032); if (c in 2..6) v += .10; if (vista.add(raiz(n)) && c >= 2) v += .08 } else v = min(.12, n.length * .012) }
+                if (on(4) && v > 0 && p.origem in fala.indices) { val o = p.origem; val viz = (max(0, o - 14)..min(fala.size - 1, o + 14)).map { vs[it] }.filter { it > -80 }.sorted(); if (viz.size > 4) { val d = vs[o] - viz[viz.size / 2]; val e = ((d - 2.0) / 6).coerceIn(0.0, 1.0) * .30; val a = (((fala[o].fim - fala[o].ini) / max(3, n.length)) / lento - 1.5).coerceIn(0.0, 1.0) * .20; if (e + a > .2 && v < .5) m = 4; v += e + a } }
+                if (v > mv) { mv = v; melhor = k; mm = m } }
+            var t = mv; val u = l.palavras.last(); val fecha = u.texto.lastOrNull(); if (melhor >= 0) { val o = u.origem; val pausa = if (o + 1 in fala.indices) fala[o + 1].ini - fala[o].fim else 9.0
+                if (on(1)) { val f = if (i == ls.lastIndex) .34 else if (fecha == '.' || fecha == '!') .30 else if (pausa > .55) .22 else 0.0; if (f > 0 && mv < .6) mm = 1; t += f; if (CONCLUI.any { " $it " in junto }) t += .22 }
+                if (on(3) && fecha == '?') { t += .45; mm = 3 }; if (on(0)) { if (VIRA.any { " $it " in junto } || i > 0 && VIRA.any { x -> (" " + ls[i - 1].palavras.joinToString(" ") { normal(it.texto) }).endsWith(" $x") }) t += .16; if (i == 0) t += .12 }; if (l.palavras.size > 4) t -= .04 * (l.palavras.size - 4); if (l.palavras.count { normal(it.texto).let { n -> n in VAZIA || n in COMUNS } } > l.palavras.size * .7) t -= .15 }
+            Nota(max(0.0, t), melhor, mm) } }
+
+    class Plano(val legs: List<Legenda>, val estilos: List<Estilo>, val animadas: BooleanArray, val motivos: IntArray)
+    /** quais legendas ficam animadas. quanto = parte do tempo de legenda, de 0 a 1. forca: palavra (posição na fala) -> 1 sempre, -1 nunca */
+    fun escolhe(ls: List<Legenda>, ns: List<Nota>, quanto: Double, forca: Map<Int, Int>): BooleanArray { val r = BooleanArray(ls.size); if (ls.isEmpty()) return r; val dur = DoubleArray(ls.size) { max(.1, Arte.fimNaTela(ls, it) - ls[it].ini) }; val total = dur.sum(); val nao = BooleanArray(ls.size); val sim = BooleanArray(ls.size); var foi = 0.0
+        for (i in ls.indices) { val q = ls[i].palavras.mapNotNull { forca[it.origem] }; if (q.any { it > 0 }) sim[i] = true else if (q.any { it < 0 }) nao[i] = true }; fun raiz(i: Int) = ls[i].palavras.getOrNull(ns[i].palavra)?.let { normal(it.texto).take(5) } ?: ""
+            val usadas = HashSet<String>(); fun fecha(): BooleanArray { for (i in r.indices) r[i] = (r[i] || sim[i]) && !nao[i]; return r }
+        // a escolha do app não muda por causa das que a pessoa fixou à mão: mexer em uma não acende nem apaga outra
+        if (quanto >= .995) { r.fill(true); return fecha() }
+        val meta = quanto * total; while (true) { var m = -1; var mv = -9.0; for (i in ls.indices) if (!r[i] && foi + dur[i] * .5 <= meta) { var v = ns[i].v; val perto = (1 - quanto) * .30; if (i > 0 && r[i - 1]) v -= perto; if (i < r.lastIndex && r[i + 1]) v -= perto; if (i > 1 && r[i - 2] || i < r.lastIndex - 1 && r[i + 2]) v -= perto * .3; if (raiz(i) in usadas) v -= (1 - quanto) * .22; if (v > mv) { mv = v; m = i } }; if (m < 0) break; r[m] = true; usadas += raiz(m); foi += dur[m] }; return fecha() }
+    fun plano(ls: List<Legenda>, fala: List<Palavra>, vol: FloatArray, quanto: Double, ondes: Int, forca: Map<Int, Int>, basicas: List<String>, fortes: List<String>): Plano { val ns = notas(ls, fala, vol, ondes); val an = escolhe(ls, ns, quanto, forca); val b = basicas.ifEmpty { listOf("simples") }; val f = fortes.ifEmpty { listOf("destaque") }; val r = java.util.Random(11); var saco = ArrayList<String>(); var ult = ""; var ib = 0
+        fun outro(): String { if (saco.isEmpty()) { saco = ArrayList(f); saco.shuffle(r); if (saco.size > 1 && saco[0] == ult) { val x = saco.removeAt(0); saco.add(x) } }; return saco.removeAt(0).also { ult = it } }
+        val es = ArrayList<Estilo>(); val out = ls.mapIndexed { i, l -> val forcada = l.palavras.indexOfFirst { (forca[it.origem] ?: 0) > 0 }; val k = if (!an[i]) -1 else if (forcada >= 0) forcada else if (ns[i].palavra >= 0) ns[i].palavra else l.palavras.indices.maxByOrNull { normal(l.palavras[it].texto).length }!!
+            // a básica só troca quando começa outra ideia: trocar a cada legenda cansaria a vista
+            if (i > 0 && ls[i - 1].palavras.last().texto.lastOrNull()?.let { it in ".!?" } == true) ib++; es += Estilos.de(if (an[i]) outro() else b[ib % b.size]); Legenda(l.palavras.mapIndexed { j, p -> if (p.destaque == (j == k)) p else p.copy(destaque = j == k) }) }
+        return Plano(out, es, an, IntArray(ls.size) { ns[it].motivo }) }
+}

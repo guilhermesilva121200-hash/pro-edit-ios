@@ -1,0 +1,4 @@
+Pro Edit usa estas peças de outras pessoas:
+- whisper.cpp e ggml (transcrição), Georgi Gerganov e outros. Licença MIT. github.com/ggml-org/whisper.cpp
+- Kotlin/Native (motor do app), JetBrains. Licença Apache 2.0. github.com/JetBrains/kotlin
+O recorte de pessoa usa a visão do próprio iPhone.

@@ -1,0 +1,24 @@
+name: mac
+on: { push: { branches: [trab] }, workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: { group: mac, cancel-in-progress: false }
+jobs:
+  sessao:
+    runs-on: macos-15
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: trab }
+      - name: trabalha
+        run: |
+          git config user.name "Pro Edit"; git config user.email "ci@local"; sudo xcode-select -s /Applications/Xcode_16.4.app; W=$PWD
+          mkdir -p /tmp/pe; (curl -sL -o /tmp/voz.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q8_0.bin; mv /tmp/voz.bin /tmp/pe/voz.bin) &
+          H=$(git config --get http.https://github.com/.extraheader || true); ult=""; ocioso=0
+          while [ $ocioso -lt 300 ]; do
+            git fetch -q origin trab || { sleep 10; continue; }; c=$(git rev-parse FETCH_HEAD)
+            if [ "$c" != "$ult" ]; then ult=$c; ocioso=0; git reset -q --hard $c; [ -f ios/acabou ] && break; cp testes/* /tmp/pe/; rm -rf res; mkdir -p res saida
+              ( time bash ios/ordem.sh ) > res/tudo.txt 2>&1 || true; echo "fim $c" >> res/tudo.txt
+              rm -rf /tmp/rr; mkdir /tmp/rr; cp -r res/* /tmp/rr/; if [ -f saida/ProEdit.ipa ]; then cp saida/ProEdit.ipa /tmp/rr/; fi
+              (cd /tmp/rr; git init -q -b res; git add -A; git -c user.name=ci -c user.email=ci@local commit -qm "res $c"; git -c "http.https://github.com/.extraheader=$H" push -qf https://github.com/$GITHUB_REPOSITORY res:res) || echo "nao mandou"
+            else ocioso=$((ocioso+1)); sleep 8; fi
+          done
