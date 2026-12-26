@@ -26,32 +26,34 @@ import kotlin.math.sin
 class Cima(private val c: Context, val w: Int, val h: Int) {
     val cam = Camada(c, w, h); private val cv = Canvas(cam.bmp); private var negCv: Canvas? = null; private var feita = ""; private val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
     private fun legenda(x: Peca) = x.palavras
+            private val tri = Pintura3D(); private var ampl = 1f
             private val motions = HashMap<String, Cartela>(); private fun ehMotion(x: Peca) = x.tipo == Tipo.FIGURA && x.texto.startsWith("mg:")
     private fun motionDe(x: Peca) = motions[x.texto] ?: Cartela.ler(x.texto.drop(3)).also { if (motions.size > 60) motions.clear(); motions[x.texto] = it }
     /** verdadeiro se a imagem mudou */
     fun faz(f: Filme, ps0: List<Peca>, t: Double, escondida: Int = -1): Boolean {
         val ps = ps0.filter { it.id != escondida }
-        val chave = System.identityHashCode(f).toString() + escondida + ps.joinToString("") { x -> val u = t - x.ini; val l = if (x.tipo == Tipo.TEXTO) legenda(x) else null; val anda = x.anima != 0 || x.pontos.isNotEmpty() || l != null && !Textos.eh(x.estilo) && Arte.mexendo(l, Estilos.de(x.estilo), u); " ${x.id}" + if (anda || ehMotion(x)) ":$u" else "" }
+        val chave = System.identityHashCode(f).toString() + escondida + ps.joinToString("") { x -> val u = t - x.ini; val l = if (x.tipo == Tipo.TEXTO) legenda(x) else null; val anda = x.anima != 0 || x.pontos.isNotEmpty() || l != null && !Textos.eh(x.estilo) && Arte.mexendo(l, Estilos.de(x.estilo), u); " ${x.id}" + if (anda || ehMotion(x) || Objeto.eh(x.texto) && x.tipo == Tipo.FIGURA && !tri.de(x.texto).parado) ":$u" else "" }
         if (chave == feita) return false; feita = chave; cam.bmp.eraseColor(0); cam.limpaNeg()
         for (x in ps) { val u = t - x.ini; val q = x.forma(u); if (q.opac <= 0.003) continue; val ops = if (x.tipo == Tipo.TEXTO) ops(x, u) else emptyList(); poe(cv, x, q) { pinta(cv, x, ops, false, u) }; if (ops.any { it is Op.Texto && it.neg }) { val n = cam.abreNeg(); val k = Canvas(n); poe(k, x, q) { pinta(k, x, ops, true, u) } } }
         return true }
     private fun poe(k: Canvas, x: Peca, q: Pose, faz: () -> Unit) { k.save(); if (q.opac < .997) k.saveLayerAlpha(0f, 0f, w.toFloat(), h.toFloat(), (q.opac.coerceIn(0.0, 1.0) * 255).toInt(), 31)
-        k.translate(((.5 + q.x) * w).toFloat(), ((.5 + q.y) * h).toFloat()); k.rotate(q.giro.toFloat()); val e = q.esc.toFloat(); val ex = e * x.estica.toFloat(); k.scale(if (x.espH) -ex else ex, if (x.espV) -e else e); k.translate(-w / 2f, -meioDe(x) * h); faz(); if (q.opac < .997) k.restore(); k.restore() }
+        k.translate(((.5 + q.x) * w).toFloat(), ((.5 + q.y) * h).toFloat()); k.rotate(q.giro.toFloat()); val e = q.esc.toFloat(); ampl = e; val ex = e * x.estica.toFloat(); k.scale(if (x.espH) -ex else ex, if (x.espV) -e else e); k.translate(-w / 2f, -meioDe(x) * h); faz(); if (q.opac < .997) k.restore(); k.restore() }
     /** altura natural do texto: legenda fica embaixo, texto pronto nasce no meio */
     private fun meioDe(x: Peca) = if (x.tipo == Tipo.TEXTO && !Textos.eh(x.estilo)) Estilos.de(x.estilo).pos.toFloat() else .5f
     private fun pronto(x: Peca, caixa: FloatArray? = null) = Textos.desenhar(x.texto, Textos.de(x.estilo), Textos.Mudou(x.corTexto, x.corTexto2, x.cor, x.cor2, x.espLetra, Textos.fonteDe(x.fonte), x.alinha), w, h, 1.0, caixa, cam.pintor.mede)
     private fun ops(x: Peca, u: Double): List<Op> { val l = opsRetas(x, u); if (x.grau != 90.0) for (o in l) if (o is Op.Texto && o.cor2 != null && !o.deitado) o.ang = x.grau; return l }
     private fun opsRetas(x: Peca, u: Double): List<Op> { if (Textos.eh(x.estilo)) return pronto(x); val l = legenda(x) ?: return emptyList(); return Arte.desenhar(l, Estilos.de(x.estilo), u, w, h, Visual(if (x.cor == 0) LARANJA else x.cor, if (x.cor2 == 0) null else x.cor2, if (x.corTexto == 0) -1 else x.corTexto, 0.0, 0.0, 0.0, x.espLetra), 1.0, cam.pintor.mede) }
-    private fun pinta(k: Canvas, x: Peca, ops: List<Op>, neg: Boolean, u: Double) { if (ehMotion(x)) { val m = motionDe(x); cam.pintor.pinta(k, Motion.desenha(m, m.look, u, x.dur, w, h, m.extra, cam.pintor.mede), neg); return }; when (x.tipo) { Tipo.TEXTO -> cam.pintor.pinta(k, ops, neg); Tipo.FIGURA -> Figuras.pinta(k, p, x.texto, w / 2f, h / 2f, min(w, h) * .26f, if (x.cor == 0) LARANJA else x.cor); else -> for (r in x.tracos) risco(k, p, r, w, h) } }
+    private fun pinta(k: Canvas, x: Peca, ops: List<Op>, neg: Boolean, u: Double) { if (ehMotion(x)) { val m = motionDe(x); cam.pintor.pinta(k, Motion.desenha(m, m.look, u, x.dur, w, h, m.extra, cam.pintor.mede), neg); return }; when (x.tipo) { Tipo.TEXTO -> cam.pintor.pinta(k, ops, neg); Tipo.FIGURA -> if (Objeto.eh(x.texto)) tri.pinta(k, x.texto, w / 2f, h / 2f, min(w, h) * LADO3D, u, x.cor, ampl, 1f, if (min(w, h) > 900) 720 else 480) else Figuras.pinta(k, p, x.texto, w / 2f, h / 2f, min(w, h) * .26f, if (x.cor == 0) LARANJA else x.cor); else -> for (r in x.tracos) risco(k, p, r, w, h) } }
     /** caixa da peça antes de girar, em volta do centro dela: esquerda, cima, direita, baixo, em fração da tela */
-    fun caixa(x: Peca): FloatArray { if (ehMotion(x)) return if (motionDe(x).formato == 1) floatArrayOf(-.5f, .11f, .5f, .5f) else floatArrayOf(-.5f, -.5f, .5f, .5f); if (x.tipo == Tipo.FIGURA) { val a = min(w, h) * .13f; return floatArrayOf(-a / w, -a / h, a / w, a / h) }
+    fun caixa(x: Peca): FloatArray { if (ehMotion(x)) return if (motionDe(x).formato == 1) floatArrayOf(-.5f, .11f, .5f, .5f) else floatArrayOf(-.5f, -.5f, .5f, .5f); if (x.tipo == Tipo.FIGURA) { val a = min(w, h) * if (Objeto.eh(x.texto)) LADO3D / 2 * .94f else .13f; return floatArrayOf(-a / w, -a / h, a / w, a / h) }
         if (x.tipo == Tipo.DESENHO) { var l = 9f; var c = 9f; var r = -9f; var b = -9f; for (q in x.tracos) { var i = 2; while (i + 1 < q.size) { l = min(l, q[i]); r = max(r, q[i]); c = min(c, q[i + 1]); b = max(b, q[i + 1]); i += 2 } }; return if (l > r) floatArrayOf(-.1f, -.1f, .1f, .1f) else floatArrayOf(l - .52f, c - .52f, r - .48f, b - .48f) }
         if (Textos.eh(x.estilo)) { val k = floatArrayOf(0f, 0f, 0f, 0f); pronto(x, k); return if (k[2] <= k[0]) floatArrayOf(-.2f, -.04f, .2f, .04f) else floatArrayOf(k[0] / w - .5f, k[1] / h - .5f, k[2] / w - .5f, k[3] / h - .5f) }
         val e = Estilos.de(x.estilo); val u = legenda(x)?.palavras?.last()?.fim?.let { max(it, 1.2) } ?: 1.0; var l = 1e9f; var c = 1e9f; var r = -1e9f; var b = -1e9f
         for (o in ops(x, u)) if (o is Op.Texto) { l = min(l, o.x); r = max(r, o.x + o.larg); c = min(c, o.y - o.tam * .85f); b = max(b, o.y + o.tam * .22f) }
         if (l > r) return floatArrayOf(-.2f, -.04f, .2f, .04f); val m = w * .02f; return floatArrayOf((l - m) / w - .5f, (c - m) / h - e.pos.toFloat(), (r + m) / w - .5f, (b + m) / h - e.pos.toFloat()) }
     fun solta() = cam.solta()
-    companion object { /** traço: cor, grossura, x, y, x, y… */
+    companion object { const val LADO3D = .42f
+        /** traço: cor, grossura, x, y, x, y… */
         fun risco(k: Canvas, p: Paint, r: FloatArray, w: Int, h: Int) { if (r.size < 4) return; p.shader = null; p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND; p.strokeJoin = Paint.Join.ROUND; p.strokeWidth = r[1] * w; p.color = 0xFF000000.toInt() or r[0].toInt()
             val c = Path(); c.moveTo(r[2] * w, r[3] * h); if (r.size < 7) c.lineTo(r[2] * w + .1f, r[3] * h); var i = 4; while (i + 1 < r.size) { val ax = r[i - 2] * w; val ay = r[i - 1] * h; val bx = r[i] * w; val by = r[i + 1] * h; c.quadTo(ax, ay, (ax + bx) / 2, (ay + by) / 2); if (i + 3 >= r.size) c.lineTo(bx, by); i += 2 }; k.drawPath(c, p); p.style = Paint.Style.FILL } }
 }
@@ -122,6 +124,8 @@ class Cinema(c: Context) : TextureView(c), TextureView.SurfaceTextureListener {
     override fun onSurfaceTextureSizeChanged(s: SurfaceTexture, w: Int, h: Int) = synchronized(sinal) { if (w != sw || h != sh) { sup = Surface(s); sw = w; sh = h; trocou = true; sinal.notifyAll() } }
     override fun onSurfaceTextureDestroyed(s: SurfaceTexture): Boolean { synchronized(sinal) { sup = null; trocou = true; sinal.notifyAll(); val ate = System.currentTimeMillis() + 800; while (trocou && vivo && System.currentTimeMillis() < ate) sinal.wait(100) }; return true }
     override fun onSurfaceTextureUpdated(s: SurfaceTexture) {}
+    /** a qualidade da prévia mudou: abre a tela de novo no tamanho certo */
+    fun requalifica() { synchronized(sinal) { if (sup != null) { trocou = true }; sujo = true; sinal.notifyAll() } }
     private fun acorda() { synchronized(sinal) { sujo = true; sinal.notifyAll() } }
     /** recebe uma cópia: a tela pode continuar mexendo no projeto sem atrapalhar o desenho */
     fun mostra(f: Filme, t: Double = agora()) { val n = f.copia(); filme = n; mesa.filme = n; if (!tocando) alvo = t; acorda() }
@@ -134,7 +138,7 @@ class Cinema(c: Context) : TextureView(c), TextureView.SurfaceTextureListener {
     private fun roda() { var placa: Placa? = null; var est: Estante? = null; var cima: Atelie? = null; fun larga() { est?.solta(); cima?.solta(); try { placa?.solta() } catch (_: Throwable) {}; est = null; cima = null; placa = null }
         while (true) try { val s: Surface?; val w: Int; val h: Int; val nova: Boolean
             synchronized(sinal) { while (vivo && !trocou && !(sujo && placa != null) && !(tocando && placa != null)) sinal.wait(); if (!vivo) { larga(); return }; s = sup; w = sw; h = sh; nova = trocou; sujo = false; if (nova) larga(); trocou = false; sinal.notifyAll() }
-            if (nova) { if (s == null || w < 2 || h < 2) continue; val p = Placa(s, w, h, false); placa = p; est = Estante(context, p, false) { acorda() }; cima = Atelie(context) }
+            if (nova) { if (s == null || w < 2 || h < 2) continue; val k = Leve.divide; val lw = max(2, w / k); val lh = max(2, h / k); surfaceTexture?.setDefaultBufferSize(lw, lh); val p = Placa(s, lw, lh, false); placa = p; est = Estante(context, p, false) { acorda() }; cima = Atelie(context) }
             val p = placa ?: continue; val e = est!!; val f = filme; val x = toc; val t = if (x != null) x.agora() else alvo
             if (x != null && t >= f.total) { post { if (toc === x) { pausa(); alvo = 0.0; acorda(); aoParar?.invoke() } }; Thread.sleep(30); continue }
             val tt = min(t, max(0.0, f.total - .001)); e.vira(); val c = cima!!; c.escondida = escondida; val ok = p.quadro(f, tt, c) { q, a, k -> e.pega(q, a, k) }; e.erro?.let { falhou(it); e.erro = null }

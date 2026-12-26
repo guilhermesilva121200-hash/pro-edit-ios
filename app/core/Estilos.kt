@@ -66,6 +66,8 @@ sealed class Op {
     class Abre(val recorte: List<FloatArray>?, val dx: Float = 0f, val dy: Float = 0f, val esc: Float = 1f, val alfa: Float = 1f, val gira: Float = 0f, val cx: Float = -1f, val cy: Float = -1f) : Op()
     object Fecha : Op()
     class Risco(val pts: FloatArray, val larg: Float, val cor: Int, val alfa: Float = 1f, val pontilhado: Boolean = false) : Op()
+    /** objeto 3D: s = o texto dele, tam = lado, u = segundos desde que entrou */
+    class Solido(val s: String, val x: Float, val y: Float, val tam: Float, val u: Double, val cor: Int = 0) : Op()
     class Bola(val x: Float, val y: Float, val r: Float, val cor: Int, val alfa: Float, val furo: Boolean = false) : Op()   // furo = escurece tudo menos o círculo
 }
 

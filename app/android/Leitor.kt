@@ -17,7 +17,7 @@ import java.io.IOException
 import kotlin.math.max
 
 /** Abre um vídeo e entrega o quadro de qualquer instante. Decodifica num fio próprio, para a prévia não engasgar. */
-class Leitor(private val c: Context, val fonte: String, val tex: Int, private val acorda: () -> Unit) {
+class Leitor(private val c: Context, val fonte: String, val tex: Int, private val exporta: Boolean = false, private val acorda: () -> Unit) {
     private val st = SurfaceTexture(tex); private val sup = Surface(st); private val trava = Object(); private var pedido = -1.0; private var feito = -2.0; private var fim = false; private var mandados = 0; private var chegou = 0; private var usados = 0
     private var serie = 0; private var serieFeita = 0; private var exige = 1; private var mandadosFeito = 0
     var dono = ""; var marcado = 0L; private var novo = true; @Volatile var erro: Throwable? = null; @Volatile var w = 0; @Volatile var h = 0; @Volatile var gira = 0; private val mt = FloatArray(16)
@@ -43,7 +43,7 @@ class Leitor(private val c: Context, val fonte: String, val tex: Int, private va
         finally { try { dec?.stop() } catch (_: Throwable) {}; dec?.release(); ex.release(); sup.release(); st.release(); aviso.quit() }
     }
     private fun abre() {
-        try { ex.setDataSource(c, Uri.parse(fonte), null) } catch (e: Exception) { throw IOException("Não consegui abrir um dos vídeos do projeto. Ele foi apagado ou movido?") }; val f = ex.acha("video/"); if (f < 0) throw IOException("Esse arquivo não tem imagem."); ex.selectTrack(f); val fmt = ex.getTrackFormat(f)
+        try { ex.setDataSource(c, Uri.parse(if (exporta) fonte else Leve.troca(fonte)), null) } catch (e: Exception) { throw IOException("Não consegui abrir um dos vídeos do projeto. Ele foi apagado ou movido?") }; val f = ex.acha("video/"); if (f < 0) throw IOException("Esse arquivo não tem imagem."); ex.selectTrack(f); val fmt = ex.getTrackFormat(f)
         val g = ((fmt.num(MediaFormat.KEY_ROTATION, 0) % 360) + 360) % 360; val a = fmt.getInteger(MediaFormat.KEY_WIDTH); val b = fmt.getInteger(MediaFormat.KEY_HEIGHT); gira = g; if (g == 90 || g == 270) { w = b; h = a } else { w = a; h = b }
         fmt.setInteger(MediaFormat.KEY_ROTATION, 0); if (fmt.num("color-transfer", 3).let { it == 6 || it == 7 }) fmt.setInteger("color-transfer-request", 3)
         val d = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)); dec = d; d.configure(fmt, sup, null, 0); d.start() }
@@ -70,13 +70,14 @@ class Leitor(private val c: Context, val fonte: String, val tex: Int, private va
 /** Os vídeos e fotos abertos agora. Fica no fio da placa de vídeo. */
 class Estante(private val c: Context, private val placa: Placa, private val exporta: Boolean, private val acorda: () -> Unit) {
     private val leitores = ArrayList<Leitor>(); private class F(val i: Imagem, var marcado: Long); private val fotos = HashMap<String, F>(); private var n = 0L; var erro: Throwable? = null
-    fun vira() { n++; val velhos = leitores.filter { n - it.marcado > 45 }; for (l in velhos) larga(l); fotos.entries.removeAll { (_, f) -> (n - f.marcado > 400).also { if (it) placa.apaga(f.i.id) } } }
+    private var leve = Leve.versao
+    fun vira() { n++; if (!exporta && leve != Leve.versao) { leve = Leve.versao; for (l in leitores.toList()) larga(l) }; val velhos = leitores.filter { n - it.marcado > 45 }; for (l in velhos) larga(l); fotos.entries.removeAll { (_, f) -> (n - f.marcado > 400).also { if (it) placa.apaga(f.i.id) } } }
     private fun larga(l: Leitor) { l.fecha(); leitores.remove(l); placa.apaga(l.tex) }
     private fun leitor(dono: String, p: Peca, s: Double): Leitor { leitores.firstOrNull { it.dono == dono && it.fonte == p.fonte }?.let { return it }
         // aproveita um que já esteja aberto no mesmo arquivo e que ninguém usou neste quadro
         leitores.filter { it.fonte == p.fonte && n - it.marcado > 1 && it.erro == null }.minByOrNull { val d = s - it.perto; if (d in -.05..1.0) 0.0 else 1.0 }?.let { it.troca(dono); return it }
         while (leitores.size >= 5) { val v = leitores.minByOrNull { it.marcado }!!; if (n - v.marcado < 1) break; larga(v) }
-        return Leitor(c, p.fonte, placa.textura(true), acorda).also { it.dono = dono; leitores += it } }
+        return Leitor(c, p.fonte, placa.textura(true), exporta, acorda).also { it.dono = dono; leitores += it } }
     /** abre antes da hora o que vai aparecer. s = segundo do arquivo (ou do miolo, se for composto) */
     fun prepara(f: Filme, p: Peca, s: Double, caminho: String = "") { val sub = f.miolo(p); if (sub != null) { val t = s.coerceIn(0.0, max(0.0, sub.total - .001)); val c = "$caminho/${p.id}"; sub.principal.getOrNull(sub.em(t))?.let { q -> prepara(sub, q, max(0.0, q.noArquivo(t - sub.inicio(q))), c) }; for (q in sub.camadas) if (q.imagem && t >= q.ini && t < q.ini + q.dur) prepara(sub, q, q.noArquivo(t - q.ini), c); return }
         if (p.tipo == Tipo.VIDEO) leitor("$caminho/${p.id}", p, s).let { it.marcado = n; it.pede(s) } else if (p.tipo == Tipo.FOTO) foto(p.fonte) }

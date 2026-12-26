@@ -9,6 +9,7 @@ import proedit.core.Op
 class Pintor(private val c: Context) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply { strokeJoin = Paint.Join.ROUND }; private val m = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
     val mede: (String, Fo, Float, Float) -> Float = { s, f, t, e -> m.typeface = letra(c, f); m.textSize = t; m.letterSpacing = e; m.measureText(s) }
+    private val tri by lazy { Pintura3D() }
     /** tamanho da tela onde pinta: o zoom de um grupo é em volta do meio dela */
     var tw = 0; var th = 0; private val abertos = ArrayList<Int>()
     private fun limpa() { p.shader = null; p.maskFilter = null; p.clearShadowLayer(); p.pathEffect = null; p.textSkewX = 0f; p.style = Paint.Style.FILL; p.strokeCap = Paint.Cap.ROUND }
@@ -32,6 +33,7 @@ class Pintor(private val c: Context) {
                 is Op.Abre -> { var n = 1; cv.save(); o.recorte?.let { l -> if (l.isEmpty()) cv.clipRect(0f, 0f, 0f, 0f) else { val k = Path(); for (q in l) { k.moveTo(q[0], q[1]); for (i in 2 until q.size step 2) k.lineTo(q[i], q[i + 1]); k.close() }; cv.clipPath(k) } }
                     if (o.alfa < .997f) { cv.saveLayerAlpha(-10f, -10f, 9000f, 9000f, (o.alfa.coerceIn(0f, 1f) * 255).toInt(), 31); n++ }; cv.translate(o.dx, o.dy); if (o.gira != 0f) cv.rotate(o.gira, o.cx, o.cy); if (o.esc != 1f) { val x = if (o.cx < 0) tw / 2f else o.cx; val y = if (o.cy < 0) th / 2f else o.cy; cv.translate(x, y); cv.scale(o.esc, o.esc); cv.translate(-x, -y) }; abertos += n }
                 Op.Fecha -> if (abertos.isNotEmpty()) repeat(abertos.removeAt(abertos.size - 1)) { cv.restore() }
+                is Op.Solido -> tri.pinta(cv, o.s, o.x, o.y, o.tam, o.u, o.cor)
                 is Op.Bola -> { a(o.cor, o.alfa); if (o.furo) { val g = 6000f; p.style = Paint.Style.STROKE; p.strokeWidth = g; cv.drawCircle(o.x, o.y, o.r + g / 2, p) } else { if (o.alfa < 0.5f) p.shader = RadialGradient(o.x, o.y, maxOf(o.r, 1f), o.cor, o.cor and 0xFFFFFF, Shader.TileMode.CLAMP); cv.drawCircle(o.x, o.y, o.r, p) } }
             } }
     }

@@ -48,6 +48,10 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
     /** a pessoa decidiu: anima (com esta palavra em destaque) ou deixa básica */
     fun anima(i: Int, sim: Boolean) { val x = legendas(pedacos().map { it.t }).firstOrNull { l -> l.palavras.any { it.origem == i } }; x?.palavras?.forEach { forca.remove(it.origem) }; forca[i] = if (sim) 1 else -1 }
     val mod get() = Modelos.de(modelo)
+    /** ainda sem edição: a pessoa está escolhendo como quer, e o vídeo aparece inteiro, sem corte nem legenda */
+    val cru get() = fala.isEmpty()
+    /** traz para este projeto, já transcrito, tudo que foi escolhido antes */
+    fun aplica(plano: Projeto) { video = plano.video; nome = plano.nome; plano.escolhas().lines().filter { it.isNotEmpty() && it[0] != 'b' }.forEach(::linha); refazMotor(); liga(); motion.clear(); motionVisto = true; if (motionQuanto > 0) motion += Motion.sugere(this, motionQuanto) }
     private val deg get() = Arte.DEGRADES.getOrNull(cor - Arte.CORES.size)?.second
     val corDest get() = if (livre != 0) livre else deg?.first ?: Arte.CORES[cor.coerceIn(0, Arte.CORES.lastIndex)].let { if (it == 0) mod.cor else it }
     val visual get() = Visual(corDest, if (livre != 0) livre2.takeIf { it != 0 } else deg?.second, if (livreTexto != 0) livreTexto else if (corTexto == 0) -1 else Arte.CORES[corTexto.coerceIn(1, Arte.CORES.lastIndex)], tamanho, altura, lado, espaco, grau)
@@ -73,6 +77,7 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
     }
 
     fun pedacos(): List<Pedaco> {
+        if (cru) return listOf(Pedaco(Trecho(0.0, duracao), 0, -1))
         val base = motor.trechos(if (op.silencios) vol else null, duracao); val fica = fala.indices.filter { !fora(it) }
         val out = mutableListOf<Pedaco>(); var k = 0
         for (t in base) {

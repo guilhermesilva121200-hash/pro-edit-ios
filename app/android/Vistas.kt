@@ -192,8 +192,8 @@ class Palco(c: Context, private val pr: Projeto) : ViewGroup(c) {
 
 /** O caminho da edição: quatro bolinhas com desenho, ligadas por uma linha. As feitas ficam cheias, a de agora acende, as próximas esperam apagadas. */
 @SuppressLint("ViewConstructor")
-class Trilha(c: Context, private val agora: Int, private val aoTocar: (Int) -> Unit) : View(c) {
-    private val dp = resources.displayMetrics.density; private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val nomes = listOf("Cortes", "Estilo", "Motion", "Cor", "Música", "Exportar"); private val clara = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
+class Trilha(c: Context, private val agora: Int, private val fim: String = "Exportar", private val aoTocar: (Int) -> Unit) : View(c) {
+    private val dp = resources.displayMetrics.density; private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val nomes = listOf("Cortes", "Estilo", "Motion", "Cor", "Música", fim); private val clara = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
     init { contentDescription = "Etapa ${agora + 1} de 6: ${nomes[agora]}" }
     override fun onMeasure(a: Int, b: Int) = setMeasuredDimension(MeasureSpec.getSize(a), (62 * dp).toInt())
     private fun cx(i: Int) = width * (i + 0.5f) / 6

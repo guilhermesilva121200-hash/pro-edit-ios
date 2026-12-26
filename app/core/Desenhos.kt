@@ -64,6 +64,6 @@ object Desenhos {
     private val porId = TODOS.associateBy { it.id }
     fun de(id: String) = porId[id]
     /** desenho que combina com as palavras; as do fim da lista (a mais forte) valem mais */
-    fun combina(palavras: List<String>, forte: Int, pergunta: Boolean): String { var m = ""; var mv = 0.0; for ((i, w) in palavras.withIndex()) { val n = normal(w); if (n.length < 2 || n in Desligadas) continue; for (x in TODOS) for (c in x.chama) if (n == c || c.length >= 3 && n.startsWith(c)) { val v = c.length * .1 + (if (i == forte) .9 else 0.0) + (if (n == c) .25 else 0.0) - abs(i - forte) * .03; if (v > mv) { mv = v; m = x.id } } }; return if (m.isEmpty() && pergunta) "pergunta" else m }
+    fun combina(palavras: List<String>, forte: Int, pergunta: Boolean): String { var m = ""; var mv = 0.0; for ((i, w) in palavras.withIndex()) { val n = normal(w); if (n.length < 2 || n in Desligadas) continue; for (x in TODOS) for (c in x.chama) if (n == c || c.length >= 3 && n.startsWith(c)) { val v = c.length * .1 + (if (i == forte) .9 else 0.0) + (if (n == c) .25 else 0.0) - abs(i - forte) * .03; if (v > mv) { mv = v; m = x.id } } }; if (mv < .45) m = ""; return if (m.isEmpty() && pergunta) "pergunta" else m }
     private val Desligadas = "e o a os as de da do em um uma que para pra por com na no me te se eu tu ela ele isso esse essa aqui ali vai vou ser ter foi era".split(' ').toSet()
 }

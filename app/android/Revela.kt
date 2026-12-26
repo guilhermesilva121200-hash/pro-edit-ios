@@ -27,6 +27,9 @@ class Revela(c: Context, private val f: Filme, private val lado: Int, private va
     /** o mesmo clipe de trás para a frente. Grava uma cópia em que todo quadro é inteiro e depois só inverte a ordem deles. */
     fun aoContrario(destino: File) { val ida = File(c.cacheDir, "ida.mp4"); try { grava(ida, true); Tarefa.avisa(96, "Virando de trás para a frente…"); vira(ida, destino) } catch (e: Throwable) { destino.delete(); throw e } finally { ida.delete() } }
 
+    /** cópia pequena, sem som, só para a prévia */
+    fun copiaLeve(destino: File, diz: String) { recado = diz; try { grava(destino, false) } catch (e: Throwable) { destino.delete(); throw e } }
+    private var recado = "Gravando o vídeo…"
     private fun grava(saida: File, inteiros: Boolean): String {
         saida.delete(); val aac = File(c.cacheDir, "som.aac"); val s = misturaSom(f, aac, inteiros)!!; val (tw, th) = f.tela; val k = lado.toDouble() / min(tw, th); val w = (tw * k / 2).roundToInt() * 2; val h = (th * k / 2).roundToInt() * 2
         val orig = MediaFormat(); val (enc, esc, taxa) = abreEnc(w, h, fps, if (inteiros) 70_000_000 else 0, orig, inteiros, taxa); var placa: Placa? = null; var est: Estante? = null; var cima: Atelie? = null; var mux: MediaMuxer? = null; var muxou = false; val lido = RandomAccessFile(aac, "r")
@@ -41,7 +44,7 @@ class Revela(c: Context, private val f: Filme, private val lado: Int, private va
                     if (info.size > 0 && info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0) { if (!muxou) throw IOException("O gravador de vídeo não informou o formato."); val b = enc.getOutputBuffer(o); b.position(info.offset); b.limit(info.offset + info.size); somAte(info.presentationTimeUs); m.writeSampleData(fv, b, info) }
                     val ult = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0; enc.releaseOutputBuffer(o, false); if (ult) return } }
             val n = quadros; for (i in 0 until n) { if (Tarefa.parar) throw Parado(); val t = min(i.toDouble() / fps, max(0.0, f.total - .001)); e.vira(); if (!p.quadro(f, t, cc) { q, a, k -> e.pega(q, a, k) }) throw IOException("Um quadro do vídeo não chegou."); e.erro?.let { throw it }
-                if (inteiros) Novo.quadroInteiro(enc); p.manda(i * 1_000_000_000L / fps); escoa(false); Tarefa.avisa(9 + 88 * i / n, if (inteiros) "Lendo o clipe…" else "Gravando o vídeo…") }
+                if (inteiros) Novo.quadroInteiro(enc); p.manda(i * 1_000_000_000L / fps); escoa(false); Tarefa.avisa(9 + 88 * i / n, if (inteiros) "Lendo o clipe…" else recado) }
             enc.signalEndOfInputStream(); escoa(true); somAte(Long.MAX_VALUE); m.stop(); muxou = false
             return "${if (esc.mime == MediaFormat.MIMETYPE_VIDEO_HEVC) "H.265" else "H.264"} ${esc.w}x${esc.h}, $fps quadros, alvo de ${taxa / 1_000_000} Mb/s"
         } finally { try { enc.stop() } catch (_: Throwable) {}; enc.release(); est?.solta(); cima?.solta(); try { placa?.solta() } catch (_: Throwable) {}; lido.close(); aac.delete(); try { if (muxou) mux?.stop() } catch (_: Throwable) {}; try { mux?.release() } catch (_: Throwable) {} } }
