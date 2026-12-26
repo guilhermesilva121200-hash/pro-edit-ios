@@ -172,7 +172,7 @@ abstract class ViewGroup(c: Context) : View(c), ViewParent { open class LayoutPa
     protected fun measureChild(v: View, w: Int, h: Int) = measureChildWithMargins(v, w, 0, h, 0)
             protected fun measureChildren(w: Int, h: Int) { for (v in fs) if (v.visibility != GONE) measureChild(v, w, h) }
     // ---- toque ----
-    private var alvo: View? = null; private var naoPega = false; override fun requestDisallowInterceptTouchEvent(b: Boolean) { naoPega = b; parent_?.requestDisallowInterceptTouchEvent(b) }
+    internal var alvo: View? = null; private var naoPega = false; override fun requestDisallowInterceptTouchEvent(b: Boolean) { naoPega = b; parent_?.requestDisallowInterceptTouchEvent(b) }
     open fun onInterceptTouchEvent(e: MotionEvent) = false
     private fun manda(v: View, e: MotionEvent): Boolean = v.dispatchTouchEvent(e.pontos { x, y -> v.dentro(x + scrollX, y + scrollY) })
     override fun dispatchTouchEvent(e: MotionEvent): Boolean { val a = e.actionMasked; if (a == MotionEvent.ACTION_DOWN) { alvo = null; naoPega = false }; if (!isEnabled && false) return false
