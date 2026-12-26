@@ -11,7 +11,7 @@ class Modelo(val id: String, val nome: String, val desc: String, val grupo: Stri
 
 object Modelos {
     private fun c(s: String) = (0xFF000000 or s.toLong(16)).toInt()
-    private const val R = "Referências"; private const val E = "Essenciais"; private const val V = "Vendas"; private const val H = "Histórias"; private const val D = "Divertidos"
+    private const val R = "Assinaturas"; private const val E = "Essenciais"; private const val V = "Vendas"; private const val H = "Histórias"; private const val D = "Divertidos"
     val todos = listOf(
         Modelo("normal", "Normal", "Reels falado, limpo e com ritmo", E, "destaque", c("ffc400"), "Isso muda tudo", c("2a2a30"), c("0e0e12"), passagem = Passagem.FLASH, aCada = 6),
         Modelo("basico", "Básico", "Legenda simples e cortes limpos", E, "simples", c("ffffff"), "Simples assim", c("5b626c"), c("16181c")),
@@ -20,24 +20,24 @@ object Modelos {
         Modelo("icones", "Elegante", "Legenda discreta em cinza e branco", E, "cinza", c("ffffff"), "Menos e melhor", c("4c5a57"), c("101413"), calma = "simples", fortes = listOf("cinza", "umaserifa")),
         Modelo("podcast", "Podcast", "Conversa com corte de câmera e J-cut", E, "faixa", c("7c5cff"), "E aí eu percebi", c("4a3aa8"), c("12101f")),
         Modelo("aula", "Aula", "Explicação calma e clara", E, "limpa", c("35c2ff"), "Passo número um", c("1f6f9c"), c("0d1b26")),
-        Modelo("rcapa", "Capa de revista", "Palavra gigante com itálico colado nela", R, "capa", c("ffe2a8"), "O melhor bairro", c("93a4b8"), c("1a2029"), passagem = Passagem.VARRE, aCada = 5, calma = "discreta", fortes = listOf("capa")),
-        Modelo("rouro", "Viral aceso", "Itálico maiúsculo com a linha forte brilhando", R, "ouro", c("ffb52e"), "Se você ainda faz legenda", c("3a3427"), c("08080a"), passagem = Passagem.CLARAO, aCada = 4),
-        Modelo("rnegativo", "Letra negativa", "Itálico enorme com as cores invertidas", R, "negativa", c("ffffff"), "A gente faz diferente", c("8fa38c"), c("1c211f"), passagem = Passagem.ZOOM, aCada = 5, calma = "minima", fortes = listOf("negativa", "larganeg")),
-        Modelo("rluxo", "Alto padrão", "Título largo em negativo e legenda miúda", R, "larganeg", c("f1e4c8"), "Feito para morar", c("b9ab94"), c("1b1a18"), passagem = Passagem.LUZ, aCada = 5, calma = "discreta", fortes = listOf("larganeg", "negativa")),
-        Modelo("rcores", "Palavras coloridas", "Letras redondas, cada ideia de uma cor", R, "colorida", c("ff9a1f"), "Essa é a chave da sorte", c("a3b3ab"), c("28302c"), passagem = Passagem.CHICOTE, aCada = 4),
-        Modelo("rdoc", "Documentário", "Condensada branca com itálico neon", R, "neonita", c("b6ff3b"), "A maior empresa do Brasil", c("55604f"), c("0d100c"), passagem = Passagem.TREMOR, aCada = 5),
-        Modelo("ramarelo", "Amarelo direto", "Legenda larga amarela", R, "amarela", c("ffd21f"), "O que ninguém explica", c("4d4a38"), c("0f0e0a"), passagem = Passagem.IRIS, aCada = 5, calma = "amarela", fortes = listOf("dourada")),
-        Modelo("rsuico", "Suíço", "Contraste de tamanho, sem enfeite", R, "suica", c("ffffff"), "Você nunca vai", c("6a5a4c"), c("141110"), calma = "discreta", fortes = listOf("suica")),
-        Modelo("rnoir", "Podcast noir", "Serifa fina, vermelho aceso, clima de cinema", R, "noir", c("ff2d2d"), "O preço do silêncio", c("4a1a16"), c("080404"), passagem = Passagem.LUZ, aCada = 5, calma = "minima", fortes = listOf("noir")),
-        Modelo("razul", "Fina e acesa", "Linha fina branca e palavra azul que entra em foco", R, "azul", c("3d7bff"), "Encontre bons fornecedores", c("33456b"), c("0a0d16"), passagem = Passagem.CLARAO, aCada = 6, calma = "discreta", fortes = listOf("azul")),
-        Modelo("reditorial", "Editorial", "Serifa itálica com órbita pontilhada", R, "editorial", c("6f92ff"), "O poder da narrativa", c("2f55d8"), c("0b1233"), passagem = Passagem.CORTINA, aCada = 5, calma = "minima", fortes = listOf("editorial")),
-        Modelo("rminimo", "Mínimo", "Poucas palavras pequenas e muito espaço", R, "minima", c("ffffff"), "Menos é mais", c("8a8f96"), c("22252a")),
-        Modelo("rcena", "Cena", "A luz revela a palavra em serifa acesa", R, "dacena", c("ffb52b"), "O método chama-se análise", c("6d5a3c"), c("0d0b08"), passagem = Passagem.ZOOM, aCada = 5),
-        Modelo("podluz", "Podcast com brilho", "Legenda fina com a palavra forte acesa", R, "brilho", c("ffc928"), "Só a razão decide", c("5a4630"), c("0c0a08"), passagem = Passagem.CLARAO, aCada = 5, calma = "discreta", fortes = listOf("brilho", "expandida", "contraste")),
+        Modelo("rcapa", "Manchete", "Título de banca com o ponto laranja da marca", R, "capa", c("ffffff"), "O bairro certo", c("9a5a32"), c("1c120c"), passagem = Passagem.VARRE, aCada = 5, calma = "discreta", fortes = listOf("capa")),
+        Modelo("rouro", "Brasa", "Letra clássica em fogo, com fagulhas subindo", R, "ouro", c("ff7a1f"), "Quem faz com vontade", c("4a2010"), c("0d0705"), passagem = Passagem.CLARAO, aCada = 4),
+        Modelo("rnegativo", "Avesso", "Palavra redonda que inverte a cor do vídeo", R, "negativa", c("ffffff"), "Do nosso jeito", c("b07b9a"), c("241a2b"), passagem = Passagem.ZOOM, aCada = 5, calma = "minima", fortes = listOf("negativa")),
+        Modelo("rluxo", "Cobertura", "Letra de placa de prédio com filete dourado", R, "larganeg", c("e7c98b"), "Pensado para morar", c("6f6350"), c("15120e"), passagem = Passagem.LUZ, aCada = 5, calma = "discreta", fortes = listOf("larganeg")),
+        Modelo("rcores", "Feira", "Letra de barraca, cada ideia de uma cor", R, "colorida", c("ffb21a"), "Isso aqui é do bom", c("2f7d5b"), c("10261d"), passagem = Passagem.CHICOTE, aCada = 4),
+        Modelo("rdoc", "Arquivo", "Máquina de escrever com sinal de gravação", R, "neonita", c("ffcf8a"), "O que ficou guardado", c("5b5648"), c("12110d"), passagem = Passagem.TREMOR, aCada = 5),
+        Modelo("ramarelo", "Farol", "Bloco âmbar com uma régua do lado", R, "amarela", c("ffa21a"), "Presta atenção nisso", c("44392b"), c("100c07"), passagem = Passagem.IRIS, aCada = 5, calma = "amarela", fortes = listOf("dourada")),
+        Modelo("rsuico", "Enquadre", "Cantos de visor de câmera na palavra forte", R, "suica", c("ff7a1a"), "Olha esse detalhe", c("3c4654"), c("0e1116"), calma = "discreta", fortes = listOf("suica")),
+        Modelo("rnoir", "Meia-noite", "Letra de cartaz acesa no azul da noite", R, "noir", c("8fb0ff"), "A conversa que faltava", c("1f2c55"), c("05070f"), passagem = Passagem.LUZ, aCada = 5, calma = "minima", fortes = listOf("noir")),
+        Modelo("razul", "Maré", "A palavra chega em onda e deixa um rastro", R, "azul", c("19c8c0"), "Deixa a ideia correr", c("145a66"), c("07161b"), passagem = Passagem.CLARAO, aCada = 6, calma = "discreta", fortes = listOf("azul")),
+        Modelo("reditorial", "Constelação", "Itálico com estrelas acendendo em volta", R, "editorial", c("ffd98a"), "O começo de tudo", c("3a2f6b"), c("0c0a1c"), passagem = Passagem.CORTINA, aCada = 5, calma = "minima", fortes = listOf("editorial")),
+        Modelo("rminimo", "Sussurro", "Letra pequena e leve, quase sem aparecer", R, "minima", c("ffffff"), "fala baixinho", c("8a8178"), c("24201d")),
+        Modelo("rcena", "Holofote", "Um facho de luz acende em cima da palavra", R, "dacena", c("ffe0a3"), "Agora é a tua vez", c("3a2a3f"), c("0a070c"), passagem = Passagem.ZOOM, aCada = 5),
+        Modelo("podluz", "Rabisco", "Canetão com risco embaixo, feito à mão", R, "brilho", c("7ddc6a"), "Anota essa ideia", c("37503c"), c("0d140f"), passagem = Passagem.CLARAO, aCada = 5, calma = "discreta", fortes = listOf("brilho", "circulo", "sublinha")),
         Modelo("anuncio", "Anúncio", "Direto, sem respiro", V, "caixa", c("ff3b30"), "Só até sexta", c("ff5a36"), c("7a0c0c"), passagem = Passagem.ZOOM, aCada = 3),
         Modelo("produto", "Produto", "Marca-texto nos detalhes que vendem", V, "marca", c("00d1b2"), "Olha esse acabamento", c("15a08b"), c("071a17"), passagem = Passagem.CHICOTE, aCada = 3),
         Modelo("imovel", "Imóvel", "Elegante, no ritmo de um tour", V, "elegante", c("e8c27a"), "Três suítes com vista", c("c9a66b"), c("2b2419"), passagem = Passagem.LUZ, aCada = 5),
-        Modelo("lancamento", "Lançamento", "Letras grandes coladas e números gigantes", V, "colada", c("ffd66b"), "Se procuras terreno", c("7d9a6a"), c("14201a"), passagem = Passagem.VARRE, aCada = 5, calma = "redonda", fortes = listOf("colada", "dourada", "camadas")),
+        Modelo("lancamento", "Lançamento", "Letras largas empilhadas para anunciar novidade", V, "colada", c("ffb31a"), "Teu lote te espera", c("7d9a6a"), c("14201a"), passagem = Passagem.VARRE, aCada = 5, calma = "redonda", fortes = listOf("colada", "dourada", "camadas")),
         Modelo("institucional", "Institucional", "Palavra leve em cima, forte embaixo, risco de cor", V, "riscada", c("ff6b1a"), "Feito para durar", c("4b5563"), c("0d1016"), passagem = Passagem.CORTINA, aCada = 6, calma = "discreta", fortes = listOf("riscada", "contraste", "selecao")),
         Modelo("noticia", "Notícia", "Tarja de jornal", V, "tarja", c("d7263d"), "O que muda agora", c("1d3f72"), c("0a1526")),
         Modelo("historia", "Storytelling", "Gancho forte, suspense e virada", H, "uma", c("ff9f43"), "Ninguém esperava", c("b34700"), c("160c05"), passagem = Passagem.FLASH, aCada = 5),
@@ -45,7 +45,7 @@ object Modelos {
         Modelo("cinema", "Cinematográfico", "Barras de cinema, luz de filme e ritmo lento", H, "cinema", c("f2e3c6"), "Onde tudo começou", c("3b4a54"), c("0b0f12"), passagem = Passagem.LUZ, aCada = 3, barras = true),
         Modelo("motivacional", "Motivacional", "Preto e branco, frases grandes, impacto", H, "uma", c("ffffff"), "Levanta", c("555555"), c("050505"), passagem = Passagem.TREMOR, aCada = 3, pb = true),
         Modelo("humor", "Humor", "Tremor e zoom na cara", D, "contorno", c("ffe600"), "Não acredito nisso", c("ffcf33"), c("8a3ffc"), passagem = Passagem.TREMOR, aCada = 4),
-        Modelo("vice", "Neon City", "Pôr do sol, neon e clima de jogo", D, "neon", c("ff4fa3"), "Missão cumprida", c("ff6a88"), c("3a1c71"), passagem = Passagem.ZOOM, aCada = 4),
+        Modelo("vice", "Fliperama", "Neon, roxo e clima de arcade", D, "neon", c("ff4fa3"), "Fase vencida", c("ff6a88"), c("3a1c71"), passagem = Passagem.ZOOM, aCada = 4),
         Modelo("colagem", "Colagem", "Papel, caneta e pincel", D, "papel", c("f2c230"), "A história real", c("a8a49a"), c("2a2824"), passagem = Passagem.PERSIANA, aCada = 5, calma = "circulo", fortes = listOf("papel", "pincel", "cartaz")))
     val grupos = listOf(E, R, V, H, D)
     fun de(id: String) = todos.firstOrNull { it.id == id } ?: todos[0]

@@ -109,7 +109,7 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
         while (true) { val c = l.indices.filter { l[it].t.dur < op.curto }.flatMap { listOf(it - 1, it) }.filter { it in 0 until l.size - 1 && soPausa(it) && tira(it) < 1.0 }.minByOrNull { tira(it) } ?: break; une(c) }
     }
     private fun meio(i: Int) = (fala[i].ini + fala[i].fim) / 2
-    /** a transcrição em blocos, como no Premiere: uma frase por bloco, no máximo umas 14 palavras */
+    /** a transcrição em blocos, uma frase por bloco, no máximo umas 14 palavras */
     val blocos: List<IntRange> by lazy {
         val out = mutableListOf<IntRange>(); var a = 0
         for (i in fala.indices) { val n = i - a + 1; val fim = i == fala.lastIndex; val pausa = if (fim) 9.0 else fala[i + 1].ini - fala[i].fim; val f = fala[i].texto.last()

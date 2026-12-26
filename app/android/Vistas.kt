@@ -17,11 +17,11 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-// as cores do painel do Premiere
+// as cores do Pro Edit
 const val FUNDO = 0xFF151618.toInt(); const val PAINEL = 0xFF232528.toInt(); const val BOTAO = 0xFF2D3034.toInt(); const val FIO = 0xFF3B3E43.toInt()
 const val CLARO = 0xFFF1F1F4.toInt(); const val FRACO = 0xFFA4A8AE.toInt(); const val LARANJA = 0xFFEE7514.toInt(); const val LARANJA2 = 0xFFFFA04D.toInt(); const val VERMELHO = 0xFFFF7A7A.toInt()
 
-/** "Pro Edit" e "by Guilherme Erhardt" com a logo e as letras góticas, iguais às do plugin */
+/** "Pro Edit" e "by Guilherme Erhardt" com a logo e as letras góticas */
 @SuppressLint("ViewConstructor")
 class Letreiro(c: Context, private val partes: List<Triple<String, Fo, Int>>, private val tam: Float, private val meio: Boolean = false) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val dp = resources.displayMetrics.density; private val T = tam * dp
