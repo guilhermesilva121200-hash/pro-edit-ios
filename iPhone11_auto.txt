@@ -1,0 +1,79 @@
+== iPhone 11 auto
+> Automátic
+ok   projeto sem corte nem legenda ainda
+ok   prévia dos cortes andou 8.70 s em 2,6 s
+> Dinâmico
+> Efeitos sonoros
+> etapa Estilo
+> Mistura
+> Ajustes
+> Modelo
+> Só animada
+> Brutalismo
+> Muro
+> Lambe-lambe
+> etapa Motion
+> Modelo
+> Brutalismo
+> Motion Caixa de tipos
+> etapa Cor
+ok   placa cor: 308x550, 99% com imagem, 2 quadros, camada true <CAEAGLLayer: 0x60000178ab80>, cópia true
+> Fujifilm
+> Ajuste de cor
+> Automático
+> Cada cor separada
+> Família Laranja e pele
+> Tirar esta cor
+ok   placa cor2: 308x550, 99% com imagem, 6 quadros, camada true <CAEAGLLayer: 0x60000178ab80>, cópia true
+> Uma cor escolhida
+> Rodas de cor
+> Cada cor separada
+> Família Laranja e pele
+ok   ajuste de cor guardado
+> etapa Música
+> Escolher música
+     abrir a música levou 1.1 s
+> etapa Exportar
+> Montar meu vídeo
+     montar levou 33.0 s
+ok   montado: 41 palavras, 4 pedaços, 1 cartelas
+FALA: Oi, gente, hoje eu vou mostrar uma coisa muito importante para vocês. Quem quer ganhar dinheiro com vídeo precisa editar rápido. Esse aplicativo corta os silencios sozinho. E no final, ele coloca a legenda animada. Você economiza três horas por semana.
+MOTION: Dinheiro com vídeo precisa editar|rápido|(relogio)
+ok   prévia inteira andou 3.00 s em 3 s, 2 quadros
+ok   placa montado: 356x634, 99% com imagem, 7 quadros, camada true <CAEAGLLayer: 0x600001dec180>, cópia true
+> etapa Motion
+> Cartelas
+> Objeto Foguete
+> etapa Exportar
+> Exportar vídeo
+     exportar levou 218.6 s
+RUIM auto: não exportou
+> Timeline
+RUIM parou no meio: não achei "Timeline"
+kotlin.IllegalStateException: não achei "Timeline"
+    at 0   ProEdit                             0x102e5adcf        kfun:kotlin.Throwable#<init>(kotlin.String?){} + 43 
+    at 1   ProEdit                             0x102e587eb        kfun:kotlin.Exception#<init>(kotlin.String?){} + 39 
+    at 2   ProEdit                             0x102e588ef        kfun:kotlin.RuntimeException#<init>(kotlin.String?){} + 39 
+    at 3   ProEdit                             0x102e58a53        kfun:kotlin.IllegalStateException#<init>(kotlin.String?){} + 39 
+    at 4   ProEdit                             0x10312b7f3        kfun:br.proedit.ios.Robo#toca(kotlin.String;kotlin.Long){} + 1255 
+    at 5   ProEdit                             0x10312d32b        kfun:br.proedit.ios.Robo.auto#internal + 3535 
+    at 6   ProEdit                             0x10312c497        kfun:br.proedit.ios.Robo.roteiro#internal + 163 
+    at 7   ProEdit                             0x10312ff8b        kfun:br.proedit.ios.Robo.arma$lambda$4$lambda$3#internal + 335 
+    at 8   ProEdit                             0x1031353e7        kfun:br.proedit.ios.Robo.$arma$lambda$4$lambda$3$FUNCTION_REFERENCE$60.invoke#internal + 31 
+    at 9   ProEdit                             0x10313544b        kfun:br.proedit.ios.Robo.$arma$lambda$4$lambda$3$FUNCTION_REFERENCE$60.$<bridge-DNN>invoke(){}#internal + 35 
+    at 10  ProEdit                             0x1031cd8d7        kfun:kotlin.Function0#invoke(){}1:0-trampoline + 99 
+    at 11  ProEdit                             0x10316ec5b        kfun:java.lang.Thread.object-1.run#internal + 71 
+    at 12  ProEdit                             0x1031dd463        kfun:java.lang.Runnable#run(){}-trampoline + 91 
+    at 13  ProEdit                             0x10316d677        kfun:java.lang.Thread#run(){} + 79 
+    at 14  ProEdit                             0x1031df2e3        kfun:java.lang.Thread#run(){}-trampoline + 27 
+    at 15  ProEdit                             0x10316e803        kfun:java.lang.Thread.start$lambda$0#internal + 235 
+    at 16  ProEdit                             0x10316ec9b        kfun:java.lang.Thread.$start$lambda$0$FUNCTION_REFERENCE$2.invoke#internal + 31 
+    at 17  ProEdit                             0x10316ecff        kfun:java.lang.Thread.$start$lambda$0$FUNCTION_REFERENCE$2.$<bridge-DNN>invoke(){}#internal + 35 
+    at 18  ProEdit                             0x1031cd8d7        kfun:kotlin.Function0#invoke(){}1:0-trampoline + 99 
+    at 19  ProEdit                             0x103171c2f        _39396534646264632d323763362d346461622d393130662d3233383232313461333139652f55736572732f72756e6e65722f776f726b2f70726f2d656469742d696f732f70726f2d656469742d696f732f696f732f7372632f4a4c616e672e6b74_knbridge1 + 79 
+    at 20  Foundation                          0x181132d13        __NSThread__start__ + 715 
+    at 21  libsystem_pthread.dylib             0x103eea5ab        _pthread_start + 103 
+    at 22  libsystem_pthread.dylib             0x103ee5
+TELA: [Voltar, Etapa 6 de 6: Exportar, Prévia do vídeo, 0:12 / 0:19, Redes sociais, Redes sociais, 1080p · 30 FPS, Máxima, Máxima, 4K · 30 FPS, Leve, Leve, 720p, para mandar, 1080 x 1920 · 30 FPS · MP4 · 0:19 · perto de 55 MB, Mais opções, Mais opções, Resolução até 4K, 24 a 60 FPS, FPS suave, MP4 ou MOV, H.265 e taxa de bits, Ajustar na linha do tempo, Ajustar na linha do tempo, Leva tudo que tu escolheu para a edição manual, ›, ◆  Exportar vídeo, Fundo da pergunta, Não deu certo, Um quadro do vídeo não chegou., Ver detalhes, Entendi]
+COM 2 RUINS auto
+-- err

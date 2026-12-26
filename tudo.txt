@@ -1,0 +1,68 @@
+warning: refs/tags/v1.8.5 832416f42b085d4bbcc6577d9d3306c7cedc20db is not a commit!
+-rw-r--r--  1 runner  staff  2564008 Dec 26 14:55 /Users/runner/ferr/lib2-iphonesimulator/libw.a
+
+(KonanProperties) Downloading dependency: https://download.jetbrains.com/kotlin/native/resources/llvm/11.1.0-aarch64-macos/llvm-11.1.0-aarch64-macos-essentials-60.tar.gz (0/86612764). 
+(KonanProperties) Downloading dependency: https://download.jetbrains.com/kotlin/native/resources/llvm/11.1.0-aarch64-macos/llvm-11.1.0-aarch64-macos-essentials-60.tar.gz (32105844/86612764). 
+(KonanProperties) Downloading dependency: https://download.jetbrains.com/kotlin/native/resources/llvm/11.1.0-aarch64-macos/llvm-11.1.0-aarch64-macos-essentials-60.tar.gz (65602916/86612764). 
+(KonanProperties) Downloading dependency: https://download.jetbrains.com/kotlin/native/resources/llvm/11.1.0-aarch64-macos/llvm-11.1.0-aarch64-macos-essentials-60.tar.gz (86612764/86612764). Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-11.1.0-aarch64-macos-essentials-60.tar.gz into /Users/runner/.konan/dependencies
+
+(KonanProperties) Downloading dependency: https://download.jetbrains.com/kotlin/native/libffi-3.3-1-macos-arm64.tar.gz (0/17037). 
+(KonanProperties) Downloading dependency: https://download.jetbrains.com/kotlin/native/libffi-3.3-1-macos-arm64.tar.gz (17037/17037). Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz into /Users/runner/.konan/dependencies
+total 32728
+drwxr-xr-x   3 runner  staff        96 Dec 26 14:58 _CodeSignature
+drwxr-xr-x  10 runner  staff       320 Dec 26 14:58 .
+drwxr-xr-x   3 runner  staff        96 Dec 26 14:57 ..
+drwxr-xr-x   8 runner  staff       256 Dec 26 14:57 assets
+-rw-r--r--   1 runner  staff     40271 Dec 26 14:58 Assets.car
+-rw-r--r--   1 runner  staff      3975 Dec 26 14:57 Icone60x60@2x.png
+-rw-r--r--   1 runner  staff      5456 Dec 26 14:57 Icone60x60@3x.png
+-rw-r--r--   1 runner  staff      5047 Dec 26 14:57 Icone76x76@2x~ipad.png
+-rw-r--r--   1 runner  staff      1586 Dec 26 14:58 Info.plist
+-rwxr-xr-x   1 runner  staff  16687376 Dec 26 14:58 ProEdit
+
+real	3m4.558s
+user	2m57.804s
+sys	0m19.606s
+iPhone 11 com.apple.CoreSimulator.SimRuntime.iOS-26-2 DFAD33E5-043A-4F25-BBC1-09999F80FF3E
+br.proedit: 14165
+Child process terminated with signal 13: Broken pipe
+grep: /tmp/pe/err_auto.txt: No such file or directory
+    at 22  libsystem_pthread.dylib             0x103ee5
+TELA: [Voltar, Etapa 6 de 6: Exportar, Prévia do vídeo, 0:12 / 0:19, Redes sociais, Redes sociais, 1080p · 30 FPS, Máxima, Máxima, 4K · 30 FPS, Leve, Leve, 720p, para mandar, 1080 x 1920 · 30 FPS · MP4 · 0:19 · perto de 55 MB, Mais opções, Mais opções, Resolução até 4K, 24 a 60 FPS, FPS suave, MP4 ou MOV, H.265 e taxa de bits, Ajustar na linha do tempo, Ajustar na linha do tempo, Leva tudo que tu escolheu para a edição manual, ›, ◆  Exportar vídeo, Fundo da pergunta, Não deu certo, Um quadro do vídeo não chegou., Ver detalhes, Entendi]
+COM 2 RUINS auto
+br.proedit: 29191
+grep: /tmp/pe/err_paineis.txt: No such file or directory
+> Pronto
+> Fechar seleção
+SEM RUINS paineis
+-rw-r--r--  1 runner  staff  2559464 Dec 26 15:15 /Users/runner/ferr/lib2-iphoneos/libw.a
+total 16776
+drwxr-xr-x   3 runner  staff       96 Dec 26 15:19 _CodeSignature
+drwxr-xr-x  10 runner  staff      320 Dec 26 15:19 .
+drwxr-xr-x   3 runner  staff       96 Dec 26 15:19 ..
+drwxr-xr-x   8 runner  staff      256 Dec 26 15:19 assets
+-rw-r--r--   1 runner  staff    40271 Dec 26 15:19 Assets.car
+-rw-r--r--   1 runner  staff     3975 Dec 26 15:19 Icone60x60@2x.png
+-rw-r--r--   1 runner  staff     5456 Dec 26 15:19 Icone60x60@3x.png
+-rw-r--r--   1 runner  staff     5047 Dec 26 15:19 Icone76x76@2x~ipad.png
+-rw-r--r--   1 runner  staff     1559 Dec 26 15:19 Info.plist
+-rwxr-xr-x   1 runner  staff  8519824 Dec 26 15:19 ProEdit
+total 8168
+drwxr-xr-x   3 runner  staff       96 Dec 26 15:19 .
+drwxr-xr-x  12 runner  staff      384 Dec 26 14:55 ..
+-rw-r--r--   1 runner  staff  4181418 Dec 26 15:19 ProEdit.ipa
+
+real	4m21.762s
+user	4m27.370s
+sys	0m20.138s
+total 8168
+drwxr-xr-x   3 runner  staff       96 Dec 26 15:19 .
+drwxr-xr-x  12 runner  staff      384 Dec 26 14:55 ..
+-rw-r--r--   1 runner  staff  4181418 Dec 26 15:19 ProEdit.ipa
+
+real	24m6.923s
+user	7m37.296s
+sys	0m51.519s
+fim 51609a4ee1dcc58ea552102762244ecb95a6883e
