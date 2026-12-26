@@ -25,6 +25,7 @@
 <key>LSSupportsOpeningDocumentsInPlace</key><true/>
 <key>LSApplicationQueriesSchemes</key><array><string>photos-redirect</string></array>
 <key>NSMicrophoneUsageDescription</key><string>Para gravar a tua voz por cima do vídeo.</string>
+<key>NSPhotoLibraryUsageDescription</key><string>Para escolher os vídeos e fotos que tu vai editar.</string>
 <key>NSPhotoLibraryAddUsageDescription</key><string>Para guardar em Fotos os vídeos que tu exportar.</string>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 </dict></plist>
