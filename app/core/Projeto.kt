@@ -43,6 +43,10 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
     fun ligaMisto() { misto = true; if (basicas.isEmpty()) basicas = listOf(mod.calma?.takeIf { it in Enfase.BASICOS } ?: "simples"); if (fortes.isEmpty()) fortes = (mod.fortes + mod.legenda + (if (estilo.isEmpty()) emptyList() else listOf(estilo)) + listOf("destaque", "marca", "elegante")).filter { it in Enfase.ANIMADOS }.distinct().take(3) }
     /** legendas prontas para desenhar, cada uma com o estilo dela */
     fun plano(tr: List<Trecho>): Enfase.Plano { val ls = legendas(tr); if (misto) return Enfase.plano(ls, fala, vol, quanto / 100.0, ondes, forca, basicas, fortes); return Enfase.Plano(ls, Arte.estilos(ls, mod, estilo), BooleanArray(ls.size), IntArray(ls.size)) }
+    /** antes de montar: uma frase de exemplo, em volta, no estilo escolhido, para ver no próprio vídeo como a legenda vai ficar */
+    fun exemplo(t: Double, w: Int, h: Int, mede: (String, Fo, Float, Float) -> Float): List<Op> { if (!legendaLigada) return emptyList(); val u = t % 4.6; val a = listOf("É", "assim", "que", "a", "tua"); val b = listOf("legenda", "vai", "ficar"); fun l(ws: List<String>, de: Double, f: Int) = Legenda(ws.mapIndexed { i, s -> PalavraLegenda(s, de + i * .30, de + i * .30 + .26, i == f, i) })
+            val ls = listOf(l(a, .15, -1), l(b, 2.0, 0))
+        val es = if (misto) listOf(Estilos.de(basicas.firstOrNull() ?: "simples"), Estilos.de(fortes.firstOrNull() ?: mod.fortes.firstOrNull() ?: mod.legenda)) else Arte.estilos(ls, mod, estilo); val i = if (u < 1.95) 0 else 1; return Arte.desenhar(ls[i], es[i], u, w, h, visual, 1.0, mede) }
     /** a legenda onde esta palavra aparece está animada? */
     fun animada(i: Int): Boolean { val x = plano(pedacos().map { it.t }); val k = x.legs.indexOfFirst { l -> l.palavras.any { it.origem == i } }; return k >= 0 && x.animadas[k] }
     /** a pessoa decidiu: anima (com esta palavra em destaque) ou deixa básica */

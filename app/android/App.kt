@@ -26,7 +26,7 @@ class App : Application() {
     companion object {
         fun relato(e: Throwable): String {
             val w = StringWriter(); e.printStackTrace(PrintWriter(w))
-            return "Pro Edit 1.1 | ${Build.MANUFACTURER} ${Build.MODEL} | Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}) | ${Build.HARDWARE}\n$w".take(12000)
+            return "Pro Edit 1.4 | ${Build.MANUFACTURER} ${Build.MODEL} | Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}) | ${Build.HARDWARE}\n$w".take(12000)
         }
     }
 }

@@ -86,7 +86,7 @@ class Palco(c: Context, private val pr: Projeto) : ViewGroup(c) {
         val u = w / 100; val q = tinta; q.style = Paint.Style.FILL; q.shader = android.graphics.LinearGradient(0f, h * .78f, 0f, h, 0, 0xA6000000.toInt(), android.graphics.Shader.TileMode.CLAMP); q.color = -1; cv.drawRect(0f, h * .78f, w, h, q); q.shader = null
         val x = 92 * u; val g = 1.0f * u; val c = 0xE6FFFFFF.toInt(); Tracos.faz(cv, q, Tracos.ESTRELA, x, h * .60f, 8 * u, c, g); Tracos.faz(cv, q, Tracos.VICIO, x, h * .67f, 8 * u, c, g); Tracos.faz(cv, q, Tracos.PASSAGEM, x, h * .74f, 8 * u, c, g); q.style = Paint.Style.FILL; for (k in -1..1) cv.drawCircle(x + k * 2.6f * u, h * .81f, .8f * u, q)
         cv.drawCircle(8 * u, h * .885f, 3.6f * u, q); q.typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL); q.textSize = 4 * u; cv.drawText("seu_perfil", 14 * u, h * .892f, q); q.textSize = 3.6f * u; cv.drawText("Título do seu vídeo aqui… mais", 4.5f * u, h * .93f, q); cv.drawText("Áudio original", 4.5f * u, h * .96f, q) }
-    var semPlay = false; private var quer = false; private var espera = false; private var ate = Double.MAX_VALUE; private var pos = 0.0; private var t0 = 0L; private var p0 = 0.0; private var some = -1L
+    private val t9 = Novo.relogio(); var semPlay = false; private var quer = false; private var espera = false; private var ate = Double.MAX_VALUE; private var pos = 0.0; private var t0 = 0L; private var p0 = 0.0; private var some = -1L
     var aoAndar: (() -> Unit)? = null; var aoFalhar: ((String) -> Unit)? = null; private val tinta = Paint(Paint.ANTI_ALIAS_FLAG)
 
     private inner class Toca(val i: Int) : TextureView.SurfaceTextureListener {
@@ -114,8 +114,10 @@ class Palco(c: Context, private val pr: Projeto) : ViewGroup(c) {
     }
     private val ts = arrayOf(Toca(0), Toca(1)); private val ativo get() = ts[a]; private val outro get() = ts[1 - a]
 
+    /** etapa Estilo antes de montar: mostra uma legenda de exemplo em cima do vídeo */
+    var exemplo = false; set(v) { field = v; feita = -2; leg.invalidate() }
     private val leg = object : View(c) { override fun onDraw(cv: Canvas) {
-        if (width == 0) return
+        if (width == 0) return; if (exemplo && pr.cru) { val b = cam?.takeIf { it.w == width && it.h == height } ?: Camada(context, width, height).also { cam?.solta(); cam = it }; b.faz(pr.exemplo((Novo.relogio() - t9) / 1e9, width, height, b.pintor.mede)); if (b.temNeg) cv.drawBitmap(b.neg, 0f, 0f, Negativo); cv.drawBitmap(b.bmp, 0f, 0f, null); feita = -2; postInvalidateOnAnimation() }
         val t = cena.mapa.pronto(pos); if (cena.tr.any { pos >= it.ini - 0.05 && pos <= it.fim + 0.05 }) {
             val b = cam?.takeIf { it.w == width && it.h == height } ?: Camada(context, width, height).also { cam?.solta(); cam = it; feita = -2 }
             val ch = cena.chave(t); if (ch < 0 || ch != feita) { b.faz(cena.ops(t, width, height, b.pintor.mede)); feita = ch }

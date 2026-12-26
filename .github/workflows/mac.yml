@@ -18,6 +18,7 @@ jobs:
             git fetch -q origin trab || { sleep 10; continue; }; c=$(git rev-parse FETCH_HEAD)
             if [ "$c" != "$ult" ]; then ult=$c; ocioso=0; git reset -q --hard $c; [ -f ios/acabou ] && break; cp testes/* /tmp/pe/; rm -rf res; mkdir -p res saida
               ( time bash ios/ordem.sh ) > res/tudo.txt 2>&1 || true; echo "fim $c" >> res/tudo.txt
+              for g in $(find res -type f -size +40M); do ls -l $g >> res/tudo.txt; avconvert -s $g -o /tmp/menor.mp4 -p Preset960x540 --replace >/dev/null 2>&1 && mv /tmp/menor.mp4 $g || rm -f $g; done
               rm -rf /tmp/rr; mkdir /tmp/rr; cp -r res/* /tmp/rr/; if [ -f saida/ProEdit.ipa ]; then cp saida/ProEdit.ipa /tmp/rr/; fi
               (cd /tmp/rr; git init -q -b res; git add -A; git -c user.name=ci -c user.email=ci@local commit -qm "res $c"; git -c "http.https://github.com/.extraheader=$H" push -qf https://github.com/$GITHUB_REPOSITORY res:res) || echo "nao mandou"
             else ocioso=$((ocioso+1)); sleep 8; fi
