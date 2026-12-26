@@ -11,8 +11,14 @@ class Modelo(val id: String, val nome: String, val desc: String, val grupo: Stri
 
 object Modelos {
     private fun c(s: String) = (0xFF000000 or s.toLong(16)).toInt()
-    private const val R = "Assinaturas"; private const val E = "Essenciais"; private const val V = "Vendas"; private const val H = "Histórias"; private const val D = "Divertidos"
+    private const val R = "Assinaturas"; private const val E = "Essenciais"; private const val B = "Brutalismo"; private const val V = "Vendas"; private const val H = "Histórias"; private const val D = "Divertidos"
     val todos = listOf(
+        Modelo("bderretida", "Derretida", "Tinta borrada, letra colada na letra", B, "derretida", c("ff4326"), "Olha só isso", c("3a3a3d"), c("0b0b0c"), passagem = Passagem.FLASH, aCada = 5, fortes = listOf("derretida", "xerox")),
+        Modelo("blambe", "Lambe-lambe", "Cartaz colado no poste, letra altíssima", B, "lambe", c("2fa36b"), "Chegou a hora", c("55605a"), c("121614"), aCada = 4, fortes = listOf("lambe", "grito")),
+        Modelo("btipos", "Caixa de tipos", "Letras de carimbo, cada uma de um jeito", B, "tipos", c("e3301f"), "Palavra tem peso", c("6a4a44"), c("1a0f0e"), passagem = Passagem.TREMOR, aCada = 4, fortes = listOf("tipos", "caixote")),
+        Modelo("bparedao", "Paredão", "Bloco enorme com letrinha do lado", B, "paredao", c("ff2e1f"), "Isso muda tudo", c("4a4a4e"), c("0d0d0f"), aCada = 4, fortes = listOf("paredao", "grito")),
+        Modelo("brolo", "Rolo de tinta", "Pincelada enchendo a linha", B, "rolo", c("ff5b22"), "Rua na veia", c("5a463c"), c("120e0c"), passagem = Passagem.PERSIANA, aCada = 5, fortes = listOf("rolo", "retalho")),
+        Modelo("bmuro", "Muro", "Spray torto que escorre", B, "estencil", c("ffc400"), "Ninguém segura", c("54565c"), c("0f1012"), passagem = Passagem.TREMOR, aCada = 4, fortes = listOf("estencil", "derretida")),
         Modelo("normal", "Normal", "Reels falado, limpo e com ritmo", E, "destaque", c("ffc400"), "Isso muda tudo", c("2a2a30"), c("0e0e12"), passagem = Passagem.FLASH, aCada = 6),
         Modelo("basico", "Básico", "Legenda simples e cortes limpos", E, "simples", c("ffffff"), "Simples assim", c("5b626c"), c("16181c")),
         Modelo("limpo", "Limpo", "Só os cortes, sem efeitos", E, "limpa", c("ffffff"), "Sem distração", c("6b6f76"), c("1b1d20")),
@@ -47,7 +53,7 @@ object Modelos {
         Modelo("humor", "Humor", "Tremor e zoom na cara", D, "contorno", c("ffe600"), "Não acredito nisso", c("ffcf33"), c("8a3ffc"), passagem = Passagem.TREMOR, aCada = 4),
         Modelo("vice", "Fliperama", "Neon, roxo e clima de arcade", D, "neon", c("ff4fa3"), "Fase vencida", c("ff6a88"), c("3a1c71"), passagem = Passagem.ZOOM, aCada = 4),
         Modelo("colagem", "Colagem", "Papel, caneta e pincel", D, "papel", c("f2c230"), "A história real", c("a8a49a"), c("2a2824"), passagem = Passagem.PERSIANA, aCada = 5, calma = "circulo", fortes = listOf("papel", "pincel", "cartaz")))
-    val grupos = listOf(E, R, V, H, D)
+    val grupos = listOf(E, B, R, V, H, D)
     fun de(id: String) = todos.firstOrNull { it.id == id } ?: todos[0]
 }
 
@@ -55,7 +61,7 @@ object Modelos {
 fun entre(v: Double, menor: Double, padrao: Double, maior: Double) = if (v < 0) padrao + (padrao - menor) * v.coerceAtLeast(-1.0) else padrao + (maior - padrao) * v.coerceAtMost(1.0)
 
 /** O que a pessoa escolhe na etapa 1. zoom: 0 sem, 1 in e out, 2 só in, 3 só out. */
-data class Opcoes(val silencios: Boolean = true, val repeticoes: Boolean = true, val vicios: Boolean = true, val zoom: Int = 1, val suave: Boolean = true, val doModelo: Boolean = false, val jcut: Boolean = false,
+data class Opcoes(val silencios: Boolean = true, val repeticoes: Boolean = true, val vicios: Boolean = true, val zoom: Int = 1, val suave: Boolean = false, val doModelo: Boolean = false, val jcut: Boolean = false,
     val respiro: Double = 0.0, val forca: Double = 0.0, val mistura: Double = 0.0, val adianta: Double = 0.0) {
     /** respiro: para a esquerda corta mais seco, para a direita deixa mais pausa. A folga é o que sobra antes e depois da fala. */
     val ajustes get() = if (!silencios) Ajustes(pausaMax = 1e9, folgaAntes = 5.0, folgaDepois = 5.0, entreDestaques = 0.4)
@@ -129,6 +135,8 @@ class Cena(private val pr: Projeto) {
     val golpes = if (pr.sons) Impacto.sons(fortes, ef.passagens, pr.volSons, pr.escalaVoz, postas) else emptyList()
     /** a mesma imagem serve enquanto a chave não muda; -1 = está se mexendo */
     private fun cartela(t: Double) = postas.firstOrNull { t >= it.ini && t < it.fim }
+    /** a próxima legenda com textura: um nome para ela e tudo que ela desenha */
+    fun adiante(t: Double, w: Int, h: Int, mede: (String, Fo, Float, Float) -> Float): Pair<String, () -> List<Op>>? { if (!pr.legendaLigada) return null; val i = legs.indices.firstOrNull { legs[it].palavras.first().ini > t } ?: return null; if (!Brutos.eh(est[i]) || legs[i].palavras.first().ini > t + 5) return null; val v = pr.visual; return "$i ${est[i].id} ${v.cor} ${v.base} ${v.tam} ${v.x} $w" to { Brutos.adiante(legs[i], est[i], w, h, v, 1.0, mede) } }
     fun chave(t: Double): Int { if (ef.movendo(t) || cartela(t) != null) return -1; val i = if (pr.legendaLigada) Arte.qual(legs, t) else -1; return if (i < 0) 0 else if (Arte.mexendo(legs[i], est[i], t)) -1 else i + 1 }
     fun ops(t: Double, w: Int, h: Int, mede: (String, Fo, Float, Float) -> Float): List<Op> {
         val k = cartela(t); val i = if (pr.legendaLigada && (k == null || !pr.motionSemLegenda)) Arte.qual(legs, t) else -1

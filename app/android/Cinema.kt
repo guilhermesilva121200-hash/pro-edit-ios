@@ -33,7 +33,7 @@ class Cima(private val c: Context, val w: Int, val h: Int) {
     fun faz(f: Filme, ps0: List<Peca>, t: Double, escondida: Int = -1): Boolean {
         val ps = ps0.filter { it.id != escondida }
         val chave = System.identityHashCode(f).toString() + escondida + ps.joinToString("") { x -> val u = t - x.ini; val l = if (x.tipo == Tipo.TEXTO) legenda(x) else null; val anda = x.anima != 0 || x.pontos.isNotEmpty() || l != null && !Textos.eh(x.estilo) && Arte.mexendo(l, Estilos.de(x.estilo), u); " ${x.id}" + if (anda || ehMotion(x) || Objeto.eh(x.texto) && x.tipo == Tipo.FIGURA && !tri.de(x.texto).parado) ":$u" else "" }
-        if (chave == feita) return false; feita = chave; cam.bmp.eraseColor(0); cam.limpaNeg()
+        if (chave == feita) return false; feita = chave; adianta(f, t); cam.bmp.eraseColor(0); cam.limpaNeg()
         for (x in ps) { val u = t - x.ini; val q = x.forma(u); if (q.opac <= 0.003) continue; val ops = if (x.tipo == Tipo.TEXTO) ops(x, u) else emptyList(); poe(cv, x, q) { pinta(cv, x, ops, false, u) }; if (ops.any { it is Op.Texto && it.neg }) { val n = cam.abreNeg(); val k = Canvas(n); poe(k, x, q) { pinta(k, x, ops, true, u) } } }
         return true }
     private fun poe(k: Canvas, x: Peca, q: Pose, faz: () -> Unit) { k.save(); if (q.opac < .997) k.saveLayerAlpha(0f, 0f, w.toFloat(), h.toFloat(), (q.opac.coerceIn(0.0, 1.0) * 255).toInt(), 31)
@@ -42,7 +42,11 @@ class Cima(private val c: Context, val w: Int, val h: Int) {
     private fun meioDe(x: Peca) = if (x.tipo == Tipo.TEXTO && !Textos.eh(x.estilo)) Estilos.de(x.estilo).pos.toFloat() else .5f
     private fun pronto(x: Peca, caixa: FloatArray? = null) = Textos.desenhar(x.texto, Textos.de(x.estilo), Textos.Mudou(x.corTexto, x.corTexto2, x.cor, x.cor2, x.espLetra, Textos.fonteDe(x.fonte), x.alinha), w, h, 1.0, caixa, cam.pintor.mede)
     private fun ops(x: Peca, u: Double): List<Op> { val l = opsRetas(x, u); if (x.grau != 90.0) for (o in l) if (o is Op.Texto && o.cor2 != null && !o.deitado) o.ang = x.grau; return l }
-    private fun opsRetas(x: Peca, u: Double): List<Op> { if (Textos.eh(x.estilo)) return pronto(x); val l = legenda(x) ?: return emptyList(); return Arte.desenhar(l, Estilos.de(x.estilo), u, w, h, Visual(if (x.cor == 0) LARANJA else x.cor, if (x.cor2 == 0) null else x.cor2, if (x.corTexto == 0) -1 else x.corTexto, 0.0, 0.0, 0.0, x.espLetra), 1.0, cam.pintor.mede) }
+    private fun jeito(x: Peca) = Visual(if (x.cor == 0) LARANJA else x.cor, if (x.cor2 == 0) null else x.cor2, if (x.corTexto == 0) -1 else x.corTexto, 0.0, 0.0, 0.0, x.espLetra)
+    private fun opsRetas(x: Peca, u: Double): List<Op> { if (Textos.eh(x.estilo)) return pronto(x); val l = legenda(x) ?: return emptyList(); return Arte.desenhar(l, Estilos.de(x.estilo), u, w, h, jeito(x), 1.0, cam.pintor.mede) }
+    /** a próxima legenda com textura já vai sendo preparada */
+    private fun adianta(f: Filme, t: Double) { val x = f.camadas.filter { it.legenda && it.ini > t && it.ini < t + 5 && Brutos.eh(Estilos.de(it.estilo)) }.minByOrNull { it.ini } ?: return; val l = legenda(x) ?: return; Pintor.adianta(c, "${x.id} ${x.estilo} ${x.cor} ${x.corTexto} $w ${l.texto}", w, h) { Brutos.adiante(l, Estilos.de(x.estilo), w, h, jeito(x), 1.0, medeLado) } }
+    private val medeLado: (String, Fo, Float, Float) -> Float = Pintor(c).mede
     private fun pinta(k: Canvas, x: Peca, ops: List<Op>, neg: Boolean, u: Double) { if (ehMotion(x)) { val m = motionDe(x); cam.pintor.pinta(k, Motion.desenha(m, m.look, u, x.dur, w, h, m.extra, cam.pintor.mede), neg); return }; when (x.tipo) { Tipo.TEXTO -> cam.pintor.pinta(k, ops, neg); Tipo.FIGURA -> if (Objeto.eh(x.texto)) tri.pinta(k, x.texto, w / 2f, h / 2f, min(w, h) * LADO3D, u, x.cor, ampl, 1f, if (min(w, h) > 900) 720 else 480) else Figuras.pinta(k, p, x.texto, w / 2f, h / 2f, min(w, h) * .26f, if (x.cor == 0) LARANJA else x.cor); else -> for (r in x.tracos) risco(k, p, r, w, h) } }
     /** caixa da peça antes de girar, em volta do centro dela: esquerda, cima, direita, baixo, em fração da tela */
     fun caixa(x: Peca): FloatArray { if (ehMotion(x)) return if (motionDe(x).formato == 1) floatArrayOf(-.5f, .11f, .5f, .5f) else floatArrayOf(-.5f, -.5f, .5f, .5f); if (x.tipo == Tipo.FIGURA) { val a = min(w, h) * if (Objeto.eh(x.texto)) LADO3D / 2 * .94f else .13f; return floatArrayOf(-a / w, -a / h, a / w, a / h) }
@@ -50,6 +54,7 @@ class Cima(private val c: Context, val w: Int, val h: Int) {
         if (Textos.eh(x.estilo)) { val k = floatArrayOf(0f, 0f, 0f, 0f); pronto(x, k); return if (k[2] <= k[0]) floatArrayOf(-.2f, -.04f, .2f, .04f) else floatArrayOf(k[0] / w - .5f, k[1] / h - .5f, k[2] / w - .5f, k[3] / h - .5f) }
         val e = Estilos.de(x.estilo); val u = legenda(x)?.palavras?.last()?.fim?.let { max(it, 1.2) } ?: 1.0; var l = 1e9f; var c = 1e9f; var r = -1e9f; var b = -1e9f
         for (o in ops(x, u)) if (o is Op.Texto) { l = min(l, o.x); r = max(r, o.x + o.larg); c = min(c, o.y - o.tam * .85f); b = max(b, o.y + o.tam * .22f) }
+        for (o in ops(x, u)) if (o is Op.Bruto) { l = min(l, o.l); r = max(r, o.r); c = min(c, o.t); b = max(b, o.b) }
         if (l > r) return floatArrayOf(-.2f, -.04f, .2f, .04f); val m = w * .02f; return floatArrayOf((l - m) / w - .5f, (c - m) / h - e.pos.toFloat(), (r + m) / w - .5f, (b + m) / h - e.pos.toFloat()) }
     fun solta() = cam.solta()
     companion object { const val LADO3D = .42f

@@ -8,7 +8,7 @@ object Enfase {
     val ONDES = listOf("Palavras fortes", "Fim de ideia", "Números", "Perguntas", "Voz mais forte"); const val TODOS = 31
     /** estilos que servem de legenda básica, discretos e fáceis de ler */
     val BASICOS = listOf("simples", "limpa", "discreta", "soma", "acompanha", "cinza", "rodape", "minima", "cinema", "umaleve", "umafina", "redonda", "faixa", "bolha", "amarela", "flui", "foco").filter { id -> Estilos.todos.any { it.id == id } }
-    val ANIMADOS = Estilos.todos.map { it.id }.filter { it !in BASICOS }
+    val ANIMADOS = Estilos.vitrine.map { it.id }.filter { it !in BASICOS }
     private fun lista(s: String) = s.split(' ').map { normal(it) }.filter { it.isNotEmpty() }.toSet()
     private val FORTE = FORTES.map { normal(it) }.toSet() + lista("nunca jamais ninguém segredo segredos verdade mentira erro erros melhor pior maior menor único única grátis dinheiro lucro resultado resultados sucesso fracasso urgente atenção cuidado perigo proibido incrível absurdo impossível garantido garantia mudou transformou transformar transformação vida morte amor medo sonho sonhos deus família liberdade poder força coragem milhão milhões bilhão mil dobro triplo zero economizar economia ganhar perder vender comprar investir faturar crescer aumentar explodir viral chocante surpreendente exclusivo exclusiva imperdível promoção desconto lançamento novidade revelar descobrir descobri pare para-tudo inacreditável perfeito perfeita essencial fundamental importante principal decisivo definitivo")
     private val CHAMA = lista("clica clique segue siga comenta comente compartilha compartilhe salva salve link inscreva inscreve cadastre cadastra garanta garanto aproveita aproveite chama agende baixe assista")

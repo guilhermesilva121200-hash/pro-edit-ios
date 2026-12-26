@@ -185,10 +185,10 @@ class Exporta(c: Context, private val pr: Projeto, private val s: Saida, private
                     if (o == MediaCodec.INFO_TRY_AGAIN_LATER) { if (!fim) return; if (++vazias > 1000) throw IOException("O celular travou gravando o vídeo."); continue }; if (o < 0) continue
                     if (info.size > 0 && info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0) { if (!muxou) throw IOException("O gravador de vídeo não informou o formato."); val b = enc.getOutputBuffer(o); b.position(info.offset); b.limit(info.offset + info.size); somAte(info.presentationTimeUs); m.writeSampleData(fv, b, info) }
                     val ult = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0; enc.releaseOutputBuffer(o, false); if (ult) return } }
-            val n = max(1, (mi.total * fps).roundToInt()); var k = 0; var feita = -2
+            val n = max(1, (mi.total * fps).roundToInt()); var k = 0; var feita = -2; val tinta = pr.tinta
             for (q in 0 until n) { if (Tarefa.parar) throw Parado(); val t = min(q.toDouble() / fps, max(0.0, mi.total - .001)); while (k < ti.lastIndex && t >= mi.base[k + 1] - 1e-6) k++; val x = (ti[k].ini + t - mi.base[k]).coerceIn(0.0, max(0.0, meio.dur - .001))
                 e.vira(); val im = e.pega(fonte, x, "") ?: throw IOException("Um quadro do vídeo não chegou."); e.erro?.let { throw it }; val z = cena.ef.em(t); val chave = cena.chave(t); val nova = chave < 0 || chave != feita; if (nova) { cam.faz(cena.ops(t, esc.w, esc.h, cam.pintor.mede)); feita = chave }
-                p.automatico(im, t, z.zoom, z.tx(esc.w) / esc.w, z.ty(esc.w, esc.h) / esc.h, cena.m.pb, if (k > 0) z.mistura else 0.0, pr.op.suave && ti[k].fim - x < max(.09, 1.6 / fps), cam, nova, pr.lut, pr.lutForca)
+                p.automatico(im, t, z.zoom, z.tx(esc.w) / esc.w, z.ty(esc.w, esc.h) / esc.h, cena.m.pb, if (k > 0) z.mistura else 0.0, pr.op.suave && ti[k].fim - x < max(.09, 1.6 / fps), cam, nova, tinta)
                 p.manda(q * 1_000_000_000L / fps); escoa(false); Tarefa.avisa(8 + 90 * q / n, "Gravando o vídeo…") }
             enc.signalEndOfInputStream(); escoa(true); somAte(Long.MAX_VALUE); m.stop(); muxou = false
             return "${if (esc.mime == MediaFormat.MIMETYPE_VIDEO_HEVC) "H.265" else "H.264"} ${esc.w}x${esc.h}, $fps quadros, alvo de ${taxa / 1_000_000} Mb/s"

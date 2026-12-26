@@ -4,7 +4,7 @@ import kotlin.math.*
 
 enum class Fo(val arq: String, val desce: Float = 0f) { I2("i200"), I3("i300"), I4("i400"), I5("i500"), I6("i600"), I7("i700"), I8("i800"), I9("i900"), L9("l900"), L8("l800"), L7("l700"), M8("m800"), C9("c900"), C7("c700"), S9("s900"), S7("s700"),
     MI5("mi5"), MI8("mi8"), P3("p3"), P6("p6"), P8("p8"), DM("dm"), SE("se"), SEI("sei"), GV("gv"), MO("mo"), GO("go"),
-    AN("an"), BN("bn"), PA("pa"), LO("lo"), PM("pm"), BA("ba"), LG("lg"), MT("mt"), PS("ps"), PD("pd"), RI("ri"), CB("cb"), SH("sh"), BU("bu"), BS("bs"), AF("af"), SL("sl"), BO("bo"), OR("or"), CZ("cz"), RG("rg"), CH("ch") }
+    AN("an"), BN("bn"), PA("pa"), LO("lo"), PM("pm"), BA("ba"), LG("lg"), MT("mt"), PS("ps"), PD("pd"), RI("ri"), CB("cb"), SH("sh"), BU("bu"), BS("bs"), AF("af"), SL("sl"), BO("bo"), OR("or"), CZ("cz"), RG("rg"), CH("ch"), LE("le"), BW("bw"), AL("al"), ST("st") }
 enum class Forma { LINHA, PILHA, ESCADA, UMA, ENCHE, MISTO }
 enum class Entra(val d: Double) { SURGE(0.14), SOBE(0.30), PULA(0.26), FOCO(0.34), ESCREVE(0.30), ONDA(0.42), CAI(0.42), ESTAMPA(0.22), GLITCH(0.34), CORTA(0.34), ESTICA(0.34), LADO(0.34), CLAREIA(0.45), RAPIDO(0.16), DESCE(0.28), VARRE(0.5), ABRE(0.6) }
 enum class Pinta { NADA, CHEIA, CAIXA, MARCA, NEON, BRILHO, DEGRADE, VERTICAL, CLARO, CINZA, PALETA, TUDO, ETIQUETA, METAL, PREENCHE, ANDA, ACENDE, FOCO, NEG }
@@ -50,7 +50,12 @@ object Estilos {
         Estilo("dacena", "Holofote", Fo.I5, .046, Fo.BN, .200, P, Entra.CLAREIA, alta = 2, lead = 1.0, esp = .0, x = "cone"), Estilo("metal", "Título de metal", Fo.L7, .042, Fo.L9, .120, P, Entra.ABRE, Pinta.METAL, alta = 1, esp = .02, lead = 1.04), Estilo("pilula", "Pílula que anda", Fo.I7, .062, entra = Entra.SURGE, pinta = Pinta.ANDA, pos = .72, juntas = true, lead = 1.45),
         Estilo("blocos", "Blocos de cor", Fo.S9, .082, Fo.S9, .124, G, Entra.CORTA, Pinta.NADA, alta = 1, esp = -.01, lead = 1.22, porLinha = 13, x = "blocos"), Estilo("poster", "Pôster", Fo.C9, .130, Fo.SE, .150, Forma.ENCHE, Entra.CORTA, alta = 0, esp = -.02, lead = .86), Estilo("suspiro", "Suspiro", Fo.SE, .076, Fo.GV, .205, P, Entra.CLAREIA, Pinta.BRILHO, alta = -1, esp = 0.0, lead = .88),
         Estilo("trilho", "Abertura de filme", Fo.L7, .044, entra = Entra.ABRE, pos = .74, alta = 1, esp = .16, lead = 1.5, x = "trilho"), Estilo("flui", "Luz na fala", Fo.I7, .064, entra = Entra.SURGE, pinta = Pinta.PREENCHE, pos = .72, juntas = true, lead = 1.12), Estilo("eco", "Eco", Fo.I7, .054, Fo.L9, .112, P, Entra.SURGE, alta = 2, lead = 1.05, x = "eco"),
-        Estilo("foco", "Foco na palavra", Fo.I7, .064, entra = Entra.SURGE, pinta = Pinta.FOCO, pos = .73, juntas = true, lead = 1.12))
+        Estilo("foco", "Foco na palavra", Fo.I7, .064, entra = Entra.SURGE, pinta = Pinta.FOCO, pos = .73, juntas = true, lead = 1.12),
+        // brutalismo: blocos de cartaz no meio da tela
+        Estilo("derretida", "Derretida", Fo.I9, .13, pos = .50, x = "bruto:derretida"), Estilo("lambe", "Lambe-lambe", Fo.LE, .20, pos = .50, alta = 1, x = "bruto:lambe"), Estilo("tipos", "Caixa de tipos", Fo.AN, .16, pos = .50, alta = 1, x = "bruto:tipos"), Estilo("paredao", "Paredão", Fo.AN, .18, pos = .50, alta = 1, x = "bruto:paredao"), Estilo("rolo", "Rolo de tinta", Fo.LE, .16, pos = .50, alta = 1, x = "bruto:rolo"), Estilo("estencil", "Muro", Fo.AN, .18, pos = .50, alta = 1, x = "bruto:estencil"),
+        Estilo("xerox", "Xerox", Fo.I9, .14, pos = .50, alta = 1, x = "bruto:xerox"), Estilo("retalho", "Retalho", Fo.BW, .11, pos = .50, alta = 1, x = "bruto:retalho"), Estilo("grito", "Grito", Fo.LE, .30, forma = U, pos = .50, alta = 1, x = "bruto:grito"), Estilo("caixote", "Caixote", Fo.ST, .14, pos = .50, alta = 1, x = "bruto:caixote"))
+    /** a ordem das listas: os de rua primeiro */
+    val vitrine = todos.sortedBy { if (Brutos.eh(it)) 0 else 1 }
     private val por = todos.associateBy { it.id }
     fun de(id: String) = por[id] ?: por["destaque"]!!
 }
@@ -66,6 +71,10 @@ sealed class Op {
     class Abre(val recorte: List<FloatArray>?, val dx: Float = 0f, val dy: Float = 0f, val esc: Float = 1f, val alfa: Float = 1f, val gira: Float = 0f, val cx: Float = -1f, val cy: Float = -1f) : Op()
     object Fecha : Op()
     class Risco(val pts: FloatArray, val larg: Float, val cor: Int, val alfa: Float = 1f, val pontilhado: Boolean = false) : Op()
+    /** letra com textura de impressão: o texto s ocupa a caixa (do pé ao topo das maiúsculas). s vazio = só o papel ou a pincelada. env = quanto cada canto sobe ou desce */
+    class Bruto(val s: String, val fo: Fo, val l: Float, val t: Float, val r: Float, val b: Float, val cor: Int, val rude: Rude, val k: Int, val cap: Float = b - t, val esp: Float = 0f, val jogo: Boolean = false, val env: FloatArray? = null, val inclina: Float = 0f, val sombra: Float = 0f, val alfa: Float = 1f) : Op()
+    /** papel áspero por cima da cor lisa */
+    class Papel(val l: Float, val t: Float, val r: Float, val b: Float, val lado: Float, val alfa: Float) : Op()
     /** objeto 3D: s = o texto dele, tam = lado, u = segundos desde que entrou */
     class Solido(val s: String, val x: Float, val y: Float, val tam: Float, val u: Double, val cor: Int = 0) : Op()
     class Bola(val x: Float, val y: Float, val r: Float, val cor: Int, val alfa: Float, val furo: Boolean = false) : Op()   // furo = escurece tudo menos o círculo
@@ -88,7 +97,7 @@ object Arte {
     /** estilo de cada legenda: os modelos misturam um calmo na fala comum com os chamativos na palavra forte */
     fun estilos(ls: List<Legenda>, m: Modelo, fixo: String): List<Estilo> { if (fixo.isNotEmpty()) { val e = Estilos.de(fixo); return ls.map { e } }
         var n = 0; return ls.map { l -> Estilos.de(if (m.fortes.isEmpty()) m.legenda else if (l.palavras.any { it.destaque }) m.fortes[n++ % m.fortes.size] else m.calma ?: m.legenda) } }
-    fun mexendo(l: Legenda, e: Estilo, t: Double): Boolean = e.pinta == Pinta.PREENCHE || e.pinta == Pinta.ANDA || e.x.contains("eco") || e.x.contains("rec") || e.x.contains("ondinha") || e.x.contains("fagulha") || e.x.contains("estrelas") || t < l.palavras.last().ini + e.entra.d + 0.12 && (!e.juntas || e.pinta == Pinta.ACENDE || e.pinta == Pinta.FOCO || e.x.contains("segue") || t < l.ini + 0.4)
+    fun mexendo(l: Legenda, e: Estilo, t: Double): Boolean = if (Brutos.eh(e)) Brutos.mexendo(l, e, t) else e.pinta == Pinta.PREENCHE || e.pinta == Pinta.ANDA || e.x.contains("eco") || e.x.contains("rec") || e.x.contains("ondinha") || e.x.contains("fagulha") || e.x.contains("estrelas") || t < l.palavras.last().ini + e.entra.d + 0.12 && (!e.juntas || e.pinta == Pinta.ACENDE || e.pinta == Pinta.FOCO || e.x.contains("segue") || t < l.ini + 0.4)
 
     private class Pal(val i: Int, val s: String, val fo: Fo, var tam: Double, var w: Double, val hl: Boolean, val forte: Boolean) { var x = 0.0; var y = 0.0; var li = 0 }
     private class Lin(val ps: MutableList<Pal> = mutableListOf(), var w: Double = 0.0, var forte: Boolean = false) { val tam get() = ps.maxOf { it.tam } }
@@ -100,7 +109,7 @@ object Arte {
     private fun sai3(u: Double) = 1 - (1 - u.coerceIn(0.0, 1.0)).pow(3)
     private fun mola(u: Double): Double { if (u <= 0) return 0.0; if (u >= 1) return 1.0; return 1 - exp(-6.0 * u) * cos(8.5 * u) }
 
-    fun desenhar(l: Legenda, e: Estilo, t: Double, W: Int, H: Int, vis: Visual, escala: Double = 1.0, mede: (String, Fo, Float, Float) -> Float): List<Op> {
+    fun desenhar(l: Legenda, e: Estilo, t: Double, W: Int, H: Int, vis: Visual, escala: Double = 1.0, mede: (String, Fo, Float, Float) -> Float): List<Op> { if (Brutos.eh(e)) return Brutos.legenda(l, e, t, W, H, vis, escala, mede)
         val corDest = vis.cor; val pw = l.palavras; val n = pw.size; val U = min(W.toDouble(), H * 0.62) * entre(vis.tam, 0.5, 1.0, 1.8) * escala; val eEsp = (e.esp + entre(vis.esp, -0.08, 0.0, 0.30)).coerceAtLeast(-0.14); val max = W * (0.86 - 0.42 * abs(vis.x))   // para ir para o lado o texto estreita
         val hl = pw.indexOfFirst { it.destaque }; val x = e.x; val out = mutableListOf<Op>()
         fun caso(s: String, forte: Boolean): String { val q = s.trimEnd('.', ',', ';', ':', '…').ifEmpty { s }; return if (e.alta == 1 || e.alta == 2 && forte) q.uppercase() else if (e.alta == -1) q.lowercase() else q }

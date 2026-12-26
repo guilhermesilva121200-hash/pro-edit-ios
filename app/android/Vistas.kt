@@ -68,7 +68,7 @@ class Linha(c: Context) : View(c) {
 @SuppressLint("ViewConstructor")
 class Palco(c: Context, private val pr: Projeto) : ViewGroup(c) {
     private val dp = resources.displayMetrics.density
-    private var vw = 9; private var vh = 16; private var k = 0; private var a = 0; private var dois = true; private var feita = -2; private var tinta1 = "false 0 0.0"
+    private var vw = 9; private var vh = 16; private var k = 0; private var a = 0; private var dois = true; private var feita = -2; private var tinta1 = ""
     var tr: List<Trecho> = emptyList(); private var cena = Cena(pr); private val toques = Toques(); private var ouviu = -1.0; private var cam: Camada? = null
     var tocando = false; private set
     /** arrastar a legenda no vídeo: (andou x, andou y em fração do quadro, fase 0 começou, 1 andando, 2 soltou) */
@@ -116,14 +116,15 @@ class Palco(c: Context, private val pr: Projeto) : ViewGroup(c) {
 
     /** etapa Estilo antes de montar: mostra uma legenda de exemplo em cima do vídeo */
     var exemplo = false; set(v) { field = v; feita = -2; leg.invalidate() }
+    private val medeLado: (String, Fo, Float, Float) -> Float by lazy { Pintor(context).mede }
     private val leg = object : View(c) { override fun onDraw(cv: Canvas) {
         if (width == 0) return; if (exemplo && pr.cru) { val b = cam?.takeIf { it.w == width && it.h == height } ?: Camada(context, width, height).also { cam?.solta(); cam = it }; b.faz(pr.exemplo((Novo.relogio() - t9) / 1e9, width, height, b.pintor.mede)); if (b.temNeg) cv.drawBitmap(b.neg, 0f, 0f, Negativo); cv.drawBitmap(b.bmp, 0f, 0f, null); feita = -2; postInvalidateOnAnimation() }
         val t = cena.mapa.pronto(pos); if (cena.tr.any { pos >= it.ini - 0.05 && pos <= it.fim + 0.05 }) {
             val b = cam?.takeIf { it.w == width && it.h == height } ?: Camada(context, width, height).also { cam?.solta(); cam = it; feita = -2 }
-            val ch = cena.chave(t); if (ch < 0 || ch != feita) { b.faz(cena.ops(t, width, height, b.pintor.mede)); feita = ch }
+            val ch = cena.chave(t); if (ch < 0 || ch != feita) { b.faz(cena.ops(t, width, height, b.pintor.mede)); feita = ch; cena.adiante(t, width, height, medeLado)?.let { Pintor.adianta(context, it.first, width, height, it.second) } }
             if (b.temNeg) cv.drawBitmap(b.neg, 0f, 0f, Negativo); cv.drawBitmap(b.bmp, 0f, 0f, null) }
         if (guia) tela(cv, width.toFloat(), height.toFloat()); if (linhaMeio) { tinta.style = Paint.Style.FILL; tinta.color = LARANJA; cv.drawRect(width / 2f - dp / 2, 0f, width / 2f + dp / 2, height.toFloat(), tinta) }
-        if (!tocando && !quer && !semPlay && !puxa) { val canto = aoArrastar != null; val r = if (canto) 17 * dp else min(34 * dp, width * .2f); val x = if (canto) r + 8 * dp else width / 2f; val y = if (canto) r + 8 * dp else height / 2f; tinta.style = Paint.Style.FILL; tinta.color = 0x99000000.toInt(); cv.drawCircle(x, y, r, tinta); tinta.color = LARANJA; val q = android.graphics.Path(); q.moveTo(x - r * .32f, y - r * .46f); q.lineTo(x + r * .52f, y); q.lineTo(x - r * .32f, y + r * .46f); q.close(); cv.drawPath(q, tinta) }
+        if (!tocando && !quer && !semPlay && !puxa) { val canto = aoArrastar != null || exemplo && pr.cru; val r = if (canto) 17 * dp else min(34 * dp, width * .2f); val x = if (canto) r + 8 * dp else width / 2f; val y = if (canto) r + 8 * dp else height / 2f; tinta.style = Paint.Style.FILL; tinta.color = 0x99000000.toInt(); cv.drawCircle(x, y, r, tinta); tinta.color = LARANJA; val q = android.graphics.Path(); q.moveTo(x - r * .32f, y - r * .46f); q.lineTo(x + r * .52f, y); q.lineTo(x - r * .32f, y + r * .46f); q.close(); cv.drawPath(q, tinta) }
     } }
     private val quadro = android.widget.FrameLayout(c).apply { addView(ts[0].tex); addView(ts[1].tex); addView(leg) }
 
@@ -134,8 +135,8 @@ class Palco(c: Context, private val pr: Projeto) : ViewGroup(c) {
 
     /** mudou alguma escolha: refaz tudo e continua de onde estava */
     fun mudou() { cena = Cena(pr); tr = cena.tr; ouviu = -1.0; if (cena.golpes.isNotEmpty()) toques.prepara(cena.golpes.map { it.som }.toSet()); feita = -2; k = trechoDe(pos)
-        val ch = "${cena.m.pb} ${pr.lut} ${pr.lutForca}"; if (ch != tinta1) { tinta1 = ch; val m = android.graphics.ColorMatrix(); if (cena.m.pb) m.setSaturation(0f); if (pr.lut > 0) { val k = Cor.matriz(pr.lut, pr.lutForca); m.postConcat(android.graphics.ColorMatrix(FloatArray(20) { val l = it / 5; val c = it % 5; if (l == 3) (if (c == 3) 1f else 0f) else if (c == 3) 0f else if (c == 4) (k[l * 4 + 3] * 255).toFloat() else k[l * 4 + c].toFloat() })) }
-            val liso = !cena.m.pb && pr.lut == 0; for (t in ts) t.tex.setLayerType(LAYER_TYPE_HARDWARE, if (liso) null else Paint().apply { colorFilter = android.graphics.ColorMatrixColorFilter(m) }) }
+        val tt = pr.tinta; val ch = "${cena.m.pb} ${pr.lut} ${pr.lutForca} ${Cor.chave(tt)}"; if (ch != tinta1) { tinta1 = ch; val m = android.graphics.ColorMatrix(); if (cena.m.pb) m.setSaturation(0f); if (!Cor.neutra(tt)) { val k = Cor.matriz(tt); m.postConcat(android.graphics.ColorMatrix(FloatArray(20) { val l = it / 5; val c = it % 5; if (l == 3) (if (c == 3) 1f else 0f) else if (c == 3) 0f else if (c == 4) (k[l * 4 + 3] * 255).toFloat() else k[l * 4 + c].toFloat() })) }
+            val liso = !cena.m.pb && Cor.neutra(tt); for (t in ts) t.tex.setLayerType(LAYER_TYPE_HARDWARE, if (liso) null else Paint().apply { colorFilter = android.graphics.ColorMatrixColorFilter(m) }) }
         if (!espera) prepara(); mostra() }
     private fun trechoDe(t: Double) = tr.indexOfFirst { t < it.fim - 0.02 }.let { if (it < 0) max(0, tr.lastIndex) else it }
     private fun mostra() { val q = cena.ef.em(cena.mapa.pronto(pos)); for (t in ts) { val x = t.tex; val w = x.width; val h = x.height; if (w > 0) { x.pivotX = w * .5f; x.pivotY = h * .4f; x.scaleX = q.zoom.toFloat(); x.scaleY = q.zoom.toFloat(); x.translationX = q.tx(w).toFloat(); x.translationY = q.ty(w, h).toFloat() } }; leg.invalidate() }

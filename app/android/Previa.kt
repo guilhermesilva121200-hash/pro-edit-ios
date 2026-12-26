@@ -14,7 +14,15 @@ import kotlin.math.min
 /** Prévia completa da automática: LUT, música, efeitos sonoros e legenda, tudo tocando junto pelo mesmo motor da edição manual */
 @SuppressLint("ViewConstructor")
 class Previa(private val a: Main, private val pr: Projeto, private val meio: Meio, private val troca: (Passagem) -> Int) : FrameLayout(a) {
-    private fun faz() = Filme.doAutomatico(pr, meio, troca).also { f -> if (semCor) for (p in f.principal) p.filtro = 0 }
+    private fun faz() = Filme.doAutomatico(pr, meio, troca).also { f -> val x = sem; if (x != null) { f.camadas.removeAll { it.tipo != Tipo.SOM }; for (p in f.principal) x(p) } else if (limpo || pr.grade.v[Peca.UMA + 10] > .5) f.camadas.removeAll { it.tipo != Tipo.SOM }; if (semCor) for (p in f.principal) { p.filtro = 0; for (i in Cor.TUDO) p.v[i] = Peca.PADRAO[i] } }
+    /** enquanto o dedo mexe na cor, a legenda e as cartelas saem da frente */
+    var limpo = false
+    private var sem: ((Peca) -> Unit)? = null; private var aoCor: ((Int) -> Unit)? = null; val pegando get() = aoCor != null
+    /** espera um toque no vídeo e devolve a cor que está ali. x = o que desligar na imagem enquanto a pessoa escolhe */
+    fun pega(x: ((Peca) -> Unit)?, ao: ((Int) -> Unit)?) { if (cine.tocando) pausa(); sem = x; aoCor = ao; capa.visibility = if (ao == null) VISIBLE else INVISIBLE; mudou() }
+    private fun tocou(x: Float, y: Float) { val f = aoCor ?: return; var a = x; var b = y; var v: View = cine; while (v !== this) { a -= v.left; b -= v.top; v = v.parent as? View ?: break }; if (a < 0 || b < 0 || a >= cine.width || b >= cine.height) return; val m = cine.getBitmap(108, 108 * max(1, cine.height) / max(1, cine.width)); pega(null, null); if (m != null) f(Conta.media(m, a.toDouble() / cine.width, b.toDouble() / cine.height)) }
+    private var tx = 0f; private var ty = 0f
+    @SuppressLint("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { if (aoCor != null) { if (e.actionMasked == MotionEvent.ACTION_UP) tocou(e.x, e.y); return true }; tx = e.x; ty = e.y; return super.onTouchEvent(e) }
     private var semCor = false; private var filme = faz(); private val cine = Cinema(a); private val dp = resources.displayMetrics.density; var aoAndar: (() -> Unit)? = null; var aoSom: (() -> Unit)? = null
     /** play pequeno no canto, para não tampar o que está sendo ajustado */
     var canto = false

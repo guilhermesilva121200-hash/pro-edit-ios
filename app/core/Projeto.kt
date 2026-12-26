@@ -27,6 +27,10 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
     fun usaNoModo(id: String) { val k = modo; modelo = Modelos.de(id).id; if (k == 2) { estilo = ""; basicas = emptyList(); fortes = emptyList(); ligaMisto() } else { misto = false; estilo = estiloNoModo(mod, k) } }
     /** LUT do vídeo inteiro: não toca na legenda */
     var lut = 0; var lutForca = 0.0
+    /** o ajuste de cor do vídeo inteiro: os mesmos números da edição manual */
+    val grade = Peca(0, Tipo.VIDEO); val corMexida get() = lut > 0 || Cor.mexida(grade)
+    /** LUT e ajuste numa peça só */
+    val tinta get() = grade.copia().also { it.filtro = lut; it.fForca = lutForca }
     /** música de fundo: arquivo, de que ponto dela começa, volume na tela e quanto demora para entrar e sair */
     var musica = ""; var nomeMusica = ""; var musDur = 0.0; var musDe = 0.0; var musVol = 30; var musEntra = 1.0; var musSai = 2.5; var musNivel = -14.0
     /** volume da fala em dB, nas partes em que a pessoa está mesmo falando; música e efeitos se ajustam a ela */
@@ -43,10 +47,11 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
     fun ligaMisto() { misto = true; if (basicas.isEmpty()) basicas = listOf(mod.calma?.takeIf { it in Enfase.BASICOS } ?: "simples"); if (fortes.isEmpty()) fortes = (mod.fortes + mod.legenda + (if (estilo.isEmpty()) emptyList() else listOf(estilo)) + listOf("destaque", "marca", "elegante")).filter { it in Enfase.ANIMADOS }.distinct().take(3) }
     /** legendas prontas para desenhar, cada uma com o estilo dela */
     fun plano(tr: List<Trecho>): Enfase.Plano { val ls = legendas(tr); if (misto) return Enfase.plano(ls, fala, vol, quanto / 100.0, ondes, forca, basicas, fortes); return Enfase.Plano(ls, Arte.estilos(ls, mod, estilo), BooleanArray(ls.size), IntArray(ls.size)) }
-    /** antes de montar: uma frase de exemplo, em volta, no estilo escolhido, para ver no próprio vídeo como a legenda vai ficar */
-    fun exemplo(t: Double, w: Int, h: Int, mede: (String, Fo, Float, Float) -> Float): List<Op> { if (!legendaLigada) return emptyList(); val u = t % 4.6; val a = listOf("É", "assim", "que", "a", "tua"); val b = listOf("legenda", "vai", "ficar"); fun l(ws: List<String>, de: Double, f: Int) = Legenda(ws.mapIndexed { i, s -> PalavraLegenda(s, de + i * .30, de + i * .30 + .26, i == f, i) })
-            val ls = listOf(l(a, .15, -1), l(b, 2.0, 0))
-        val es = if (misto) listOf(Estilos.de(basicas.firstOrNull() ?: "simples"), Estilos.de(fortes.firstOrNull() ?: mod.fortes.firstOrNull() ?: mod.legenda)) else Arte.estilos(ls, mod, estilo); val i = if (u < 1.95) 0 else 1; return Arte.desenhar(ls[i], es[i], u, w, h, visual, 1.0, mede) }
+    /** antes de montar: frases de exemplo, no estilo escolhido, para ver no próprio vídeo como a legenda vai ficar. Elas dão a volta enquanto o vídeo toca */
+    fun exemplos(ate: Double): List<Pair<Legenda, Estilo>> { if (!legendaLigada) return emptyList(); val o = ArrayList<Pair<Legenda, Estilo>>(); var t = .15; var n = 0; while (t < ate && n < 400) { val (s, f) = FRASES[n % FRASES.size]; val ws = s.split(' '); val l = Legenda(ws.mapIndexed { i, w -> PalavraLegenda(w, t + i * .30, t + i * .30 + .27, i == f, n * 5 + i) }); o += l to l.estiloDeExemplo(f >= 0, n); t += ws.size * .30 + .60; n++ }; return o }
+    private fun Legenda.estiloDeExemplo(forte: Boolean, n: Int): Estilo = if (misto) (if (forte) Estilos.de((fortes.ifEmpty { mod.fortes }.ifEmpty { listOf(mod.legenda) }).let { it[n / 2 % it.size] }) else Estilos.de(basicas.firstOrNull() ?: "simples")) else if (estilo.isNotEmpty()) Estilos.de(estilo) else Estilos.de(if (mod.fortes.isEmpty()) mod.legenda else if (forte) mod.fortes[n / 2 % mod.fortes.size] else mod.calma ?: mod.legenda)
+    /** o exemplo que está na tela em t segundos */
+    fun exemplo(t: Double, w: Int, h: Int, mede: (String, Fo, Float, Float) -> Float): List<Op> { val ls = exemplos(volta + .1); if (ls.isEmpty()) return emptyList(); val u = t % volta; val i = Arte.qual(ls.map { it.first }, u); if (i < 0) return emptyList(); return Arte.desenhar(ls[i].first, ls[i].second, u, w, h, visual, 1.0, mede) }
     /** a legenda onde esta palavra aparece está animada? */
     fun animada(i: Int): Boolean { val x = plano(pedacos().map { it.t }); val k = x.legs.indexOfFirst { l -> l.palavras.any { it.origem == i } }; return k >= 0 && x.animadas[k] }
     /** a pessoa decidiu: anima (com esta palavra em destaque) ou deixa básica */
@@ -151,7 +156,7 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
         append(estado())
         append("s "); for (x in vol) append((x * 2).toInt()).append(' '); append('\n')
     }
-    private fun escolhas() = "m $modelo ${estilo.ifEmpty { "-" }}\no ${op.salvar()}\na $cor $corTexto $tamanho $altura $lado $espaco ${if (legendaLigada) 1 else 0}\nx ${if (misto) 1 else 0} $quanto $ondes ${basicas.joinToString(",").ifEmpty { "-" }} ${fortes.joinToString(",").ifEmpty { "-" }}\nz ${if (sons) 1 else 0} $volSons\nl $lut $lutForca\nk $livre $livre2 $grau $livreTexto\ny $musDe $musDur $musVol $musEntra $musSai $musNivel ${Peca.prende(musica).ifEmpty { "-" }} ${limpo(nomeMusica)}\nh ${if (motionLigado) 1 else 0} ${if (motionVisto) 1 else 0} $motionQuanto ${if (motionSemLegenda) 1 else 0} ${motionLook.salvar()}\n" + motion.joinToString("") { "b ${limpo(it.salvar())}\n" }
+    private fun escolhas() = "m $modelo ${estilo.ifEmpty { "-" }}\no ${op.salvar()}\na $cor $corTexto $tamanho $altura $lado $espaco ${if (legendaLigada) 1 else 0}\nx ${if (misto) 1 else 0} $quanto $ondes ${basicas.joinToString(",").ifEmpty { "-" }} ${fortes.joinToString(",").ifEmpty { "-" }}\nz ${if (sons) 1 else 0} $volSons\nl $lut $lutForca\ng ${Cor.TUDO.filter { grade.v[it] != 0.0 && it != Peca.UMA + 10 }.joinToString(" ") { "$it=${grade.v[it]}" }}\nk $livre $livre2 $grau $livreTexto\ny $musDe $musDur $musVol $musEntra $musSai $musNivel ${Peca.prende(musica).ifEmpty { "-" }} ${limpo(nomeMusica)}\nh ${if (motionLigado) 1 else 0} ${if (motionVisto) 1 else 0} $motionQuanto ${if (motionSemLegenda) 1 else 0} ${motionLook.salvar()}\n" + motion.joinToString("") { "b ${limpo(it.salvar())}\n" }
     /** tudo que muda na edição: é também o que o "desfazer" guarda */
     fun estado(): String = buildString {
         append(escolhas())
@@ -176,6 +181,7 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
             "h" -> { motionLigado = p[1] == "1"; motionVisto = p[2] == "1"; motionQuanto = p[3].toInt(); motionSemLegenda = p[4] == "1"; motionLook = Look.ler(p[5]) }
             "b" -> motion += Cartela.ler(l.drop(2))
             "l" -> { lut = p[1].toInt().coerceIn(0, Cor.FILTROS.lastIndex); lutForca = p[2].toDouble().coerceIn(-1.0, 1.0) }
+            "g" -> { for (i in Cor.TUDO) grade.v[i] = 0.0; for (x in p.drop(1)) if ('=' in x) { val i = x.substringBefore('=').toInt(); if (i in Cor.TUDO) grade.v[i] = x.substringAfter('=').toDouble() } }
             "k" -> { livre = p[1].toInt(); livre2 = p[2].toInt(); grau = p[3].toDouble(); livreTexto = p[4].toInt() }
             "y" -> { musDe = p[1].toDouble(); musDur = p[2].toDouble(); musVol = p[3].toInt().coerceIn(0, 100); musEntra = p[4].toDouble(); musSai = p[5].toDouble(); musNivel = p[6].toDouble(); musica = if (p[7] == "-") "" else Peca.solta(p[7]); nomeMusica = p.drop(8).joinToString(" ") }
             "r" -> forca[p[1].toInt()] = p[2].toInt()
@@ -183,6 +189,7 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
         }
     }
     companion object {
+        private val FRASES = listOf("É assim que a tua" to -1, "legenda vai ficar" to 0, "Muda o estilo" to 2, "e vê aqui na hora" to -1); private val volta = FRASES.sumOf { it.first.split(' ').size * .30 + .60 }
         private fun limpo(s: String) = s.replace('\n', ' ').replace('\r', ' ')
         fun abrir(s: String): Projeto {
             val ls = s.lines(); require(ls[0] == "proedit 1") { "projeto de outra versão" }
@@ -196,7 +203,7 @@ class Projeto(val fala: List<Palavra>, volume: FloatArray, val duracao: Double) 
             }
             return Projeto(ws, vol, d[0].toDouble()).apply {
                 video = v; nome = n; segundosTranscricao = d[1].toDouble();
-                ls.forEach { if (it.length > 1 && it[0] in "moaectifxrzlkyhb" && it[1] == ' ') linha(it) }; refazMotor()
+                ls.forEach { if (it.length > 1 && it[0] in "moaectifxrzlkyhbg" && it[1] == ' ') linha(it) }; refazMotor()
             }
         }
     }

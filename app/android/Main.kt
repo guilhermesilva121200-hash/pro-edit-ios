@@ -143,7 +143,7 @@ class Main : Activity() {
                 setOnClickListener { AlertDialog.Builder(this@Main).setMessage("Apagar a edição de \"$nome\"? O vídeo original continua no celular.").setPositiveButton("Apagar") { _, _ -> f.delete(); miniatura(f).delete(); inicio() }.setNegativeButton("Voltar", null).show() } }) {
                 setPadding(d(10), d(10), d(4), d(10)); background = GradientDrawable().apply { setColor(PAINEL); setCornerRadius(16 * dp); setStroke(d(1), 0xFF383A3F.toInt()) }; getChildAt(1).layoutParams = lp(0, CABE, 1f, 12, 0, 6); setOnClickListener { if (man) abreManual(f) else abre(f) } }, lp(TUDO, CABE, 0f, 0, 0, 0, 8))
         }
-        mostra(coluna { addView(ScrollView(this@Main).apply { addView(col) }, lp(TUDO, 0, 1f)); addView(Letreiro.assina(this@Main).apply { setOnClickListener { val a = getSharedPreferences("aj", 0); relato("Sobre este celular", "Pro Edit 1.4 | ${android.os.Build.MODEL}\n${a.getString("medida", "ainda sem medidas")}\n${a.getString("ultima", "")}") } }, lp(TUDO, CABE, 0f, 0, 6, 0, 10)) }, null)
+        mostra(coluna { addView(ScrollView(this@Main).apply { addView(col) }, lp(TUDO, 0, 1f)); addView(Letreiro.assina(this@Main).apply { setOnClickListener { val a = getSharedPreferences("aj", 0); relato("Sobre este celular", "Pro Edit 1.5 | ${android.os.Build.MODEL}\n${a.getString("medida", "ainda sem medidas")}\n${a.getString("ultima", "")}") } }, lp(TUDO, CABE, 0f, 0, 6, 0, 10)) }, null)
     }
     private fun comeca(k: Int) { when (k) { 0 -> escolhe(1, "video/*"); 1 -> traz(3, "video/*", "image/*"); else -> resumo = Resumo(this).also { it.abre() } } }
     /** os três modos explicados em três passos cada */
@@ -234,9 +234,9 @@ class Main : Activity() {
     private var musMexida = false
     /** o que foi escolhido, para conferir antes de montar. Tocar numa linha volta para aquela etapa */
     private fun conferePlano() { val p = pr ?: return; val pa = novoPalco(); val o = p.op; val col = coluna { setPadding(d(12), d(4), d(12), d(18)) }; fun l(ic: Int, n: String, s: String, e: Int) = opcaoSeta(ic, n, s) { abreEtapa(e) }
-        val ritmo = if (o.respiro < -.4) "Dinâmico" else if (o.respiro > .4) "Calmo" else "Equilibrado"; val tira = listOfNotNull("silêncios".takeIf { o.silencios }, "repetições".takeIf { o.repeticoes }, "vícios".takeIf { o.vicios }); val leg = if (!p.legendaLigada) "Sem legenda" else p.mod.nome + listOf(" · só básica", " · só animada", " · mistura")[p.modo]
+        val ritmo = if (o.respiro < -.4) "Dinâmico" else if (o.respiro > .4) "Calmo" else "Equilibrado"; val tira = listOfNotNull("silêncios".takeIf { o.silencios }, "repetições".takeIf { o.repeticoes }, "vícios".takeIf { o.vicios }); val leg = if (!p.legendaLigada) "Sem legenda" else (if (p.misto || p.estilo.isEmpty()) p.mod.nome else Estilos.de(p.estilo).nome) + listOf(" · só básica", " · só animada", " · mistura")[p.modo]
         col.addView(titulo("Tudo pronto para montar"), lp(TUDO, CABE, 0f, 2, 10, 0, 3)); col.addView(texto("O app ouve a tua fala, corta, legenda e aplica o que tu escolheu. Depois dá para mudar qualquer coisa.", 13.5f, FRACO).apply { setLineSpacing(0f, 1.1f) }, lp(TUDO, CABE, 0f, 2, 0, 2, 10))
-        col.addView(grupo(l(Tracos.TESOURA, "Cortes", ritmo + (if (tira.isEmpty()) " · não tira nada" else " · tira ${tira.joinToString(", ")}") + (if (o.zoom > 0) " · com zoom" else "") + (if (p.sons) " · com efeitos" else ""), 0), l(Tracos.LEGENDA, "Estilo", leg, 1), l(Tracos.VARINHA, "Motion", if (p.motionQuanto == 0) "Sem motion" else Motion.de(p.motionLook.modelo).nome + " · " + listOf("", "pouco", "médio", "bastante")[p.motionQuanto], 2), l(Tracos.FILTRO, "Cor", if (p.lut == 0) "Cor original" else Cor.FILTROS[p.lut].nome, 3), l(Tracos.MUSICA, "Música", p.nomeMusica.ifEmpty { "Sem música" }, 4)), lp(TUDO, CABE))
+        col.addView(grupo(l(Tracos.TESOURA, "Cortes", ritmo + (if (tira.isEmpty()) " · não tira nada" else " · tira ${tira.joinToString(", ")}") + (if (o.zoom > 0) " · com zoom" else "") + (if (p.sons) " · com efeitos" else ""), 0), l(Tracos.LEGENDA, "Estilo", leg, 1), l(Tracos.VARINHA, "Motion", if (p.motionQuanto == 0) "Sem motion" else Motion.de(p.motionLook.modelo).nome + " · " + listOf("", "pouco", "médio", "bastante")[p.motionQuanto], 2), l(Tracos.FILTRO, "Cor", (if (p.lut == 0) (if (p.corMexida) "" else "Cor original") else Cor.FILTROS[p.lut].nome) + (if (Cor.mexida(p.grade)) (if (p.lut > 0) " · com ajuste de cor" else "Com ajuste de cor") else ""), 3), l(Tracos.MUSICA, "Música", p.nomeMusica.ifEmpty { "Sem música" }, 4)), lp(TUDO, CABE))
         mostra(coluna { addView(trilha(5)); addView(moldura(pa, false), lp(TUDO, 0, 3.05f)); addView(ScrollView(this@Main).apply { addView(col) }, lp(TUDO, 0, 6.5f)); addView(rodape(null, "◆  Montar meu vídeo") { montar() }) }) { abreEtapa(4) } }
     private fun transcreve(u: Uri) {
         if (Tarefa.rodando) return
@@ -263,7 +263,7 @@ class Main : Activity() {
     /** mexida de deslizante: guarda o desfazer quando começa, atualiza o vídeo enquanto anda e salva quando solta */
     private var antesDaBarra = ""
     private fun arrasta(f: Int, pesado: Boolean = false, faz: Projeto.() -> Unit) { val p = pr ?: return; if (f == 0) { antesDaBarra = p.estado(); return }; p.faz(); if (!pesado || f == 2) { palco?.mudou(); previa?.mudou() }; if (f == 2) { if (p.estado() != antesDaBarra) guardaDesfazer(antesDaBarra); salva() } }
-    private fun novoPalco(): Palco { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); Tarefa.escuta = null; fechaPrevias(); painel = FrameLayout(this); aoRefazer = null; blocos.clear(); ultBloco = null; val pa = Palco(this, pr!!); palco = pa; pa.aoFalhar = { avisa(it) }; pa.mudou(); return pa }
+    private fun novoPalco(): Palco { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); Tarefa.escuta = null; fechaPrevias(); painel = FrameLayout(this); aoRefazer = null; blocos.clear(); ultBloco = null; val pa = Palco(this, pr!!); palco = pa; pa.exemplo = pr!!.cru; pa.aoFalhar = { avisa(it) }; pa.mudou(); return pa }
 
     private val provas by lazy { Toques() }
     /** antes de montar ainda não existe corte: toca dois exemplos */
@@ -314,7 +314,7 @@ class Main : Activity() {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun editor() { noMapa = -1; mapa = null
-        val p = pr ?: return; editando = null; val pa = novoPalco(); pa.exemplo = p.cru; val baixo = FrameLayout(this); val abas = linha { }; barra = abas
+        val p = pr ?: return; editando = null; val pa = novoPalco();  val baixo = FrameLayout(this); val abas = linha { }; barra = abas
         lista = coluna { setPadding(d(10), d(4), d(10), d(20)) }
         for (r in p.blocos) {
             val h = texto("", 12f, FRACO); val tv = texto("", 17f).apply { setLineSpacing(d(5).toFloat(), 1f) }; val cx = linha(h, tv) { setGravity(Gravity.TOP); setPadding(d(12), d(11), d(10), d(11)); h.setPadding(0, d(4), 0, 0); h.layoutParams = lp(d(42), CABE); tv.layoutParams = lp(0, CABE, 1f) }
@@ -543,7 +543,7 @@ class Main : Activity() {
     /** as etapas de cor, música e exportar precisam das medidas do vídeo; elas são lidas uma vez só */
     private var aqui = 0
     private fun comMeio(faz: (Meio) -> Unit) { val p = pr ?: return; val m = meioAuto; if (m != null && m.fonte == p.video) { faz(m); return }; val vez = ++aqui; val c = applicationContext; fundo({ Traz.video(c, Uri.parse(p.video)) }) { x -> meioAuto = x; saidaAuto.fps = 0; if (vez == aqui && pr === p) faz(x) } }
-    private fun novaPrevia(m: Meio): Previa { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); Tarefa.escuta = null; fechaPrevias(); painel = FrameLayout(this); aoRefazer = null; blocos.clear(); ultBloco = null; return Previa(this, pr!!, m) { trocaDe(it) }.also { previa = it } }
+    private fun novaPrevia(m: Meio): Previa { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); Tarefa.escuta = null; fechaPrevias(); painel = FrameLayout(this); aoRefazer = null; blocos.clear(); ultBloco = null; return Previa(this, pr!!, m) { trocaDe(it) }.also { v -> previa = v; val p = pr!!; v.canto = p.legendaLigada && Estilos.de(p.estilo.ifEmpty { p.mod.legenda }).pos > .36 && Estilos.de(p.estilo.ifEmpty { p.mod.legenda }).pos < .64 } }
 
     // ---------- etapa 3: motion graphics ----------
     private var abaMotion = 0; private var qualMotion = -1; private var oficina: OficinaMotion? = null
@@ -571,19 +571,25 @@ class Main : Activity() {
     private fun abs1(x: Double) = kotlin.math.abs(x)
 
     // ---------- etapa 4: a cor do vídeo ----------
-    private var abaLut = 0; private val tinturas = HashMap<String, android.graphics.Bitmap>()
+    private var abaLut = 0; private val tinturas = HashMap<String, android.graphics.Bitmap>(); private var abaCor = 0
     private fun corDoVideo() = comMeio { m -> val p = pr!!; val pv = novaPrevia(m); val col = coluna { setPadding(d(12), 0, d(12), d(18)) }; val sc = ScrollView(this).apply { addView(col) }; if (p.lut > 0) abaLut = Cor.ABAS.indexOf(Cor.aba(Cor.FILTROS[p.lut])).coerceAtLeast(0)
-        val compara = Redondo(this, Redondo.LUT, "Segure para comparar com o original", true).apply { ligado = p.lut > 0; aoSegurar = { on -> pv.original(on) }; setOnClickListener { avisa("Segure para ver sem o LUT.") } }; var foto: android.graphics.Bitmap? = null; val base = Peca(0, Tipo.VIDEO).also { it.fonte = p.video }; val vai = rodape(null, "") { abreEtapa(4) }; rodapeTela = vai; val hora = min(m.dur * .35, max(0.0, m.dur - .5)); val vistos = ArrayList<Pair<Int, Cromo>>()
-        fun pinta(tenta: Int) { if (previa !== pv) return; val b = foto ?: Miniaturas.pega(this, base, hora); if (b == null) { if (tenta < 40) sc.postDelayed({ pinta(tenta + 1) }, 200); return }; foto = b; val falta = vistos.filter { it.second.b == null }.map { it.first }; if (falta.isEmpty()) return; fundo({ Tintura.faz(b, falta) }) { l -> if (tinturas.size > 200) tinturas.clear(); for ((i, x) in l) { tinturas["${p.video} $i"] = x; for ((k, v) in vistos) if (k == i) v.b = x } } }
-        fun monta() { val y = sc.scrollY; col.removeAllViews(); vistos.clear(); compara.ligado = p.lut > 0; ((vai as LinearLayout).getChildAt(0) as TextView).text = if (p.lut == 0) "◆  Seguir sem LUT" else "◆  Escolher a música"
-            fun poe(i: Int, c: Cromo) = c.apply { b = tinturas["${p.video} $i"]; vistos += i to this; setOnClickListener { mexe { lut = i }; salva() } }
-            col.addView(texto("O LUT muda só o vídeo: a legenda fica com a cor dela.", 13f, FRACO), lp(TUDO, CABE, 0f, 4, 6, 4, 2))
+        val compara = Redondo(this, Redondo.LUT, "Segure para comparar com o original", true).apply { ligado = p.corMexida; aoSegurar = { on -> pv.original(on) }; setOnClickListener { avisa("Segure para ver sem a cor.") } }; var foto: android.graphics.Bitmap? = null; val base = Peca(0, Tipo.VIDEO).also { it.fonte = p.video }; val vai = rodape(null, "") { abreEtapa(4) }; rodapeTela = vai; val hora = min(m.dur * .35, max(0.0, m.dur - .5)); val vistos = ArrayList<Pair<Int, Cromo>>(); val abas = linha { }
+        fun rodapeCerto() { compara.ligado = p.corMexida; ((vai as LinearLayout).getChildAt(0) as TextView).text = if (!p.corMexida) "◆  Seguir sem mexer na cor" else "◆  Escolher a música" }
+        fun pinta(tenta: Int) { if (previa !== pv) return; val b = foto ?: Miniaturas.pega(this, base, hora); if (b == null) { if (tenta < 40) sc.postDelayed({ pinta(tenta + 1) }, 200); return }; val novo = foto == null; foto = b; if (novo && abaCor == 1) { aoRefazer?.invoke(); return }; val falta = vistos.filter { it.second.b == null }.map { it.first }; if (falta.isEmpty()) return; fundo({ Tintura.faz(b, falta) }) { l -> if (tinturas.size > 200) tinturas.clear(); for ((i, x) in l) { tinturas["${p.video} $i"] = x; for ((k, v) in vistos) if (k == i) v.b = x } } }
+        fun luts() { fun poe(i: Int, c: Cromo) = c.apply { b = tinturas["${p.video} $i"]; vistos += i to this; setOnClickListener { mexe { lut = i }; salva() } }
             if (p.lut > 0) col.addView(grupo(desliza(Tracos.FILTRO, "Força de ${Cor.FILTROS[p.lut].nome}", p.lutForca, { "%.0f%%".format(Cor.forca(it) * 100) }) { v, f -> arrasta(f) { lutForca = v } }), lp(TUDO, CABE, 0f, 0, 8))
-            col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; val h = this; addView(linha { Cor.ABAS.forEachIndexed { i, n -> addView(botao(n, BOTAO, if (i == abaLut) CLARO else FRACO) { abaLut = i; rolou = h.scrollX; monta() }.apply { textSize = 13.5f; minHeight = d(38); setPadding(d(13), d(5), d(13), d(5)); if (i == abaLut) background = vidro(true) }, lp(CABE, CABE, 0f, if (i == 0) 0 else 7)) } }); post { scrollTo(rolou, 0) } }, lp(TUDO, CABE, 0f, 0, 10, 0, 2))
-            val ids = listOf(0) + Cor.FILTROS.indices.filter { it > 0 && Cor.aba(Cor.FILTROS[it]) == Cor.ABAS[abaLut] }; for (k in ids.indices step 4) col.addView(linha { setGravity(Gravity.TOP); for (z in k until k + 4) { val i = ids.getOrNull(z); addView(if (i == null) View(this@Main) else poe(i, Cromo(this@Main, if (i == 0) "Original" else Cor.FILTROS[i].nome, 1.2f, p.lut == i)), lp(0, if (i == null) 1 else CABE, 1f, if (z == k) 0 else 7)) } }, lp(TUDO, CABE, 0f, 0, 9))
-            pinta(0); sc.post { sc.scrollTo(0, y) } }
-        rolou = 0; monta(); aoRefazer = { monta() }
-        mostra(coluna { addView(trilha(3)); addView(moldura(pv, false, compara), lp(TUDO, 0, 4.6f)); addView(sc, lp(TUDO, 0, 5.4f)); addView(vai) }) { abreEtapa(2) }; pv.vai(min(1.0, pv.total / 3)) }
+            col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; val h = this; addView(linha { Cor.ABAS.forEachIndexed { i, n -> addView(botao(n, BOTAO, if (i == abaLut) CLARO else FRACO) { abaLut = i; rolou = h.scrollX; aoRefazer?.invoke() }.apply { textSize = 13.5f; minHeight = d(38); setPadding(d(13), d(5), d(13), d(5)); if (i == abaLut) background = vidro(true) }, lp(CABE, CABE, 0f, if (i == 0) 0 else 7)) } }); post { scrollTo(rolou, 0) } }, lp(TUDO, CABE, 0f, 0, 8, 0, 2))
+            val ids = listOf(0) + Cor.FILTROS.indices.filter { it > 0 && Cor.aba(Cor.FILTROS[it]) == Cor.ABAS[abaLut] }; for (k in ids.indices step 4) col.addView(linha { setGravity(Gravity.TOP); for (z in k until k + 4) { val i = ids.getOrNull(z); addView(if (i == null) View(this@Main) else poe(i, Cromo(this@Main, if (i == 0) "Original" else Cor.FILTROS[i].nome, 1.2f, p.lut == i)), lp(0, if (i == null) 1 else CABE, 1f, if (z == k) 0 else 7)) } }, lp(TUDO, CABE, 0f, 0, 9)) }
+        val casa = object : CasaCor { override fun peca() = p.grade
+            override fun valor(i: Int) = p.grade.v[i]
+            override fun poe(i: Int, x: Double) { p.grade.v[i] = x }; override fun fase(k: Int) { pv.limpo = k < 2; arrasta(k) { }; if (k > 0) rodapeCerto() }; override fun muda(faz: (Peca) -> Unit) { mexe { faz(grade) }; salva() }; override fun refaz() { aoRefazer?.invoke() }; override val pegando get() = pv.pegando
+            override fun pega(sem: (Peca) -> Unit, ao: (Int) -> Unit) { if (pv.pegando) pv.pega(null, null) else pv.pega(sem, ao); refaz() }; override fun quadro() = foto
+            override fun luts(c: LinearLayout) { c.addView(grupo(opcaoSeta(Tracos.FILTRO, "LUT", if (p.lut > 0) Cor.FILTROS[p.lut].nome else "Escolher na aba LUTs") { abaCor = 0; sc.scrollTo(0, 0); refaz() }), lp(TUDO, CABE, 0f, 0, 8)) } }
+        val grade = Grade(this, casa)
+        fun monta() { val y = sc.scrollY; col.removeAllViews(); vistos.clear(); rodapeCerto(); abas.removeAllViews(); abas.addView(escolha(listOf("LUTs", "Ajuste de cor"), abaCor) { if (it != abaCor) { abaCor = it; if (pv.pegando) pv.pega(null, null); p.grade.v[Peca.UMA + 10] = 0.0; pv.mudou(); sc.scrollTo(0, 0); aoRefazer?.invoke() } }, lp(TUDO, CABE))
+            if (abaCor == 0) luts() else grade.monta(col); val h = grade.rolaPara; grade.rolaPara = null; pinta(0); sc.post { sc.scrollTo(0, if (h != null) max(0, h.top - d(6)) else y) } }
+        rolou = 0; monta(); aoRefazer = { monta() }; fun sai(k: Int) { p.grade.v[Peca.UMA + 10] = 0.0; abreEtapa(k) }
+        mostra(coluna { addView(trilha(3)); addView(moldura(pv, false, compara), lp(TUDO, 0, 4.6f)); addView(abas); addView(sc, lp(TUDO, 0, 5.4f)); addView(vai) }) { sai(2) }; pv.vai(min(1.4, pv.total / 3)) }
 
     // ---------- etapa 5: a música ----------
     private val analises = HashMap<String, Musica>(); private var vezMusica = 0
