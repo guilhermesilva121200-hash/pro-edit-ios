@@ -1,0 +1,25 @@
+name: win
+on: { push: { branches: [win] }, workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: { group: win, cancel-in-progress: false }
+jobs:
+  sessao:
+    runs-on: windows-2022
+    timeout-minutes: 340
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: win }
+      - name: trabalha
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "Pro Edit"; git config user.email "ci@local"; git config core.autocrlf false
+          H=$(git config --get http.https://github.com/.extraheader || true); ult=""; ocioso=0; mkdir -p /c/pe
+          while [ $ocioso -lt 220 ]; do
+            git fetch -q origin win || { sleep 10; continue; }; c=$(git rev-parse FETCH_HEAD)
+            if [ "$c" != "$ult" ]; then ult=$c; ocioso=0; git reset -q --hard $c; [ -f win/acabou ] && break; rm -rf res; mkdir -p res
+              ( time bash win/ordem.sh ) > res/tudo.txt 2>&1 || true; echo "fim $c" >> res/tudo.txt
+              rm -rf /c/pe/rr; mkdir /c/pe/rr; cp -r res/* /c/pe/rr/
+              (cd /c/pe/rr; git init -q -b resw; git add -A; git -c user.name=ci -c user.email=ci@local commit -qm "res $c"; git -c "http.https://github.com/.extraheader=$H" push -qf https://github.com/$GITHUB_REPOSITORY resw:resw) || echo "nao mandou"
+            else ocioso=$((ocioso+1)); sleep 8; fi
+          done
