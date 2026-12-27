@@ -76,7 +76,7 @@ G(void,textura)(A,jint w,jint h,jintArray p,jboolean novo){jint*d=(*e)->GetPrimi
 JNIEXPORT void JNICALL Java_pc_Janela_escura(JNIEnv *e, jclass c, jstring t, jboolean s) {
 #ifdef _WIN32
     const jchar *w = (*e)->GetStringChars(e, t, 0); jsize n = (*e)->GetStringLength(e, t); WCHAR b[128]; if (n > 127) n = 127; for (jsize i = 0; i < n; i++) b[i] = w[i]; b[n] = 0; (*e)->ReleaseStringChars(e, t, w);
-    HWND h = FindWindowW(L"SunAwtFrame", b); HMODULE d = LoadLibraryW(L"dwmapi.dll"); if (!h || !d) return; typedef HRESULT(WINAPI * F)(HWND, DWORD, LPCVOID, DWORD); F f = (F)(void *)GetProcAddress(d, "DwmSetWindowAttribute"); BOOL v = s ? TRUE : FALSE; if (f && f(h, 20, &v, sizeof v) != 0) f(h, 19, &v, sizeof v);
+    HWND h = FindWindowW(L"SunAwtFrame", b); HMODULE d = LoadLibraryW(L"dwmapi.dll"); if (!h || !d) return; typedef HRESULT(WINAPI * F)(HWND, DWORD, LPCVOID, DWORD); F f = (F)(void *)GetProcAddress(d, "DwmSetWindowAttribute"); BOOL v = s ? TRUE : FALSE; if (f && f(h, 20, &v, sizeof v) != 0) f(h, 19, &v, sizeof v); SetWindowPos(h, 0, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
 #endif
 }
 JNIEXPORT jboolean JNICALL Java_pc_Janela_avx2(JNIEnv *e, jclass c) { __builtin_cpu_init(); return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma"); }
