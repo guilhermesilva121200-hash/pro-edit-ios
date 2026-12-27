@@ -1,0 +1,3 @@
+precision highp float; varying vec2 u; uniform sampler2D s; uniform mat3 m; uniform sampler2D k; uniform vec2 px; uniform float inv; uniform vec2 bo;
+vec3 le(vec2 p){ return texture2D(s, (m * vec3(clamp(p, vec2(.001), vec2(.999)), 1.)).xy).rgb; } float a(vec2 p){ float z = texture2D(k, p).r; return inv > .5 ? 1. - z : z; }
+void main(){ float z = a(u); vec3 c = le(u); if (z > .004 && z < .985) { vec4 d = vec4(0.); for (int i = 0; i < 12; i++) { float g = float(i) * 2.39996; vec2 q = u + vec2(cos(g), sin(g)) * px * (1. + float(i) * .55); float f = a(q); f *= f; f *= f; d += vec4(le(q) * f, f); } if (d.a > .02) c = mix(c, d.rgb / d.a, (1. - z) * min(1., d.a * 2.) * .85); } z = clamp((z - bo.x) / (bo.y - bo.x), 0., 1.); gl_FragColor = vec4(c * z, z); }

@@ -1,0 +1,1 @@
+precision highp float; varying vec2 u; uniform sampler2D s; uniform mat3 m; uniform vec2 d; vec3 l(vec2 p){ return texture2D(s, (m * vec3(clamp(p, 0., 1.), 1.)).xy).rgb; } void main(){ gl_FragColor = vec4((l(u + d) + l(u - d) + l(u + vec2(d.x, -d.y)) + l(u + vec2(-d.x, d.y))) * .25, 1.); }

@@ -1,0 +1,1 @@
+precision highp float; varying vec2 u; uniform sampler2D s; uniform vec2 d; void main(){ gl_FragColor = (texture2D(s, u + d) + texture2D(s, u - d) + texture2D(s, u + vec2(d.x, -d.y)) + texture2D(s, u + vec2(-d.x, d.y))) * .25; }

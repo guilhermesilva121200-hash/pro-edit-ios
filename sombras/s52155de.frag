@@ -1,0 +1,1 @@
+precision highp float; varying vec2 u; uniform sampler2D s; uniform float l; void main(){ gl_FragColor = vec4(texture2D(s, u).rgb * l, 1.); }

@@ -1,0 +1,1 @@
+precision highp float; varying vec2 u; uniform vec3 a; uniform vec3 b; void main(){ gl_FragColor = vec4(mix(a, b, clamp(u.y * .8 + u.x * .2, 0., 1.)), 1.); }
