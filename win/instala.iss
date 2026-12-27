@@ -2,8 +2,8 @@
 [Setup]
 AppId={{6E1C2B7A-3D54-4B0E-9A61-50C2F1E7ED17}
 AppName=Pro Edit
-AppVersion={#VER}
-AppVerName=Pro Edit {#VER}
+AppVersion={#VERSAO}
+AppVerName=Pro Edit {#VERSAO}
 AppPublisher=Guilherme Erhardt
 DefaultDirName={localappdata}\Programs\Pro Edit
 PrivilegesRequired=lowest
