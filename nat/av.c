@@ -49,10 +49,11 @@ static void pula(Ext *x, int64_t us, int f) { int64_t t = av_rescale_q(us, US, x
 J(void, vai)(A, jlong h, jlong us, jint m) { Ext *x = P(Ext, h); if (x->sel < 0) return; if (m == 1) { pula(x, us, 0); return; } pula(x, us, AVSEEK_FLAG_BACKWARD); if (m == 2) { int64_t a = tq(x); if (a >= 0 && a < us) { pula(x, us, 0); int64_t b = tq(x); if (b < 0 || b - us > us - a) pula(x, us, AVSEEK_FLAG_BACKWARD); } } }
 
 // ---------- decodificador ----------
+static volatile int placaRuim;   // a placa já falhou uma vez: daí em diante o processador lê
 typedef struct { AVCodecContext *c; AVBufferRef *hw; enum AVPixelFormat pf; AVPacket *p; SwrContext *s; int fim; } Dec;
 static enum AVPixelFormat escolhePf(AVCodecContext *c, const enum AVPixelFormat *l) { Dec *d = c->opaque; for (const enum AVPixelFormat *q = l; *q != AV_PIX_FMT_NONE; q++) if (*q == d->pf) return *q; for (const enum AVPixelFormat *q = l; *q != AV_PIX_FMT_NONE; q++) { const AVPixFmtDescriptor *x = av_pix_fmt_desc_get(*q); if (x && !(x->flags & AV_PIX_FMT_FLAG_HWACCEL)) return *q; } return l[0]; }
 J(jlong, decAbre)(A, jlong par, jint fios, jboolean placa) { AVCodecParameters *p = P(AVCodecParameters, par); if (!p) return 0; const AVCodec *cd = avcodec_find_decoder(p->codec_id); if (!cd) return 0; Dec *d = calloc(1, sizeof *d); d->pf = AV_PIX_FMT_NONE; d->p = av_packet_alloc(); d->c = avcodec_alloc_context3(cd); avcodec_parameters_to_context(d->c, p); d->c->pkt_timebase = US; d->c->opaque = d; d->c->thread_count = fios;
-    if (placa && p->codec_type == AVMEDIA_TYPE_VIDEO) {
+    if (placa && !placaRuim && p->codec_type == AVMEDIA_TYPE_VIDEO) {
 #ifdef _WIN32
         enum AVHWDeviceType ts[] = {AV_HWDEVICE_TYPE_D3D11VA, AV_HWDEVICE_TYPE_DXVA2};
 #else
@@ -66,7 +67,7 @@ J(void, decLimpa)(A, jlong h) { Dec *d = P(Dec, h); avcodec_flush_buffers(d->c);
 J(jint, decPoe)(A, jlong h, jobject b, jint o, jint n, jlong us) { Dec *d = P(Dec, h); int r; if (n <= 0) r = avcodec_send_packet(d->c, 0); else { if (av_new_packet(d->p, n) < 0) return -1; memcpy(d->p->data, (char *)(*e)->GetDirectBufferAddress(e, b) + o, n); d->p->pts = us; r = avcodec_send_packet(d->c, d->p); av_packet_unref(d->p); } return r == AVERROR(EAGAIN) ? 1 : r == AVERROR_EOF ? 0 : r; }
 /** devolve o quadro (0 nada ainda, -1 acabou); q[0] = instante, q[1] = largura ou amostras, q[2] = altura ou taxa, q[3] = canais */
 J(jlong, decTira)(A, jlong h, jlongArray q) { Dec *d = P(Dec, h); AVFrame *f = av_frame_alloc(); int r = avcodec_receive_frame(d->c, f); if (r < 0) { av_frame_free(&f); return r == AVERROR_EOF ? -1 : 0; }
-    if (f->format == d->pf && d->hw) { AVFrame *g = av_frame_alloc(); if (av_hwframe_transfer_data(g, f, 0) < 0) { av_frame_free(&g); av_frame_free(&f); return 0; } av_frame_copy_props(g, f); av_frame_free(&f); f = g; }
+    if (f->format == d->pf && d->hw) { AVFrame *g = av_frame_alloc(); if (av_hwframe_transfer_data(g, f, 0) < 0) { placaRuim = 1; av_frame_free(&g); av_frame_free(&f); return 0; } av_frame_copy_props(g, f); av_frame_free(&f); f = g; }
     int64_t t = f->best_effort_timestamp != AV_NOPTS_VALUE ? f->best_effort_timestamp : f->pts; jlong v[4] = {t == AV_NOPTS_VALUE ? 0 : t, d->c->codec_type == AVMEDIA_TYPE_AUDIO ? f->nb_samples : f->width, d->c->codec_type == AVMEDIA_TYPE_AUDIO ? f->sample_rate : f->height, f->ch_layout.nb_channels}; (*e)->SetLongArrayRegion(e, q, 0, 4, v); return (jlong)(intptr_t)f; }
 J(void, solta)(A, jlong h) { AVFrame *f = P(AVFrame, h); av_frame_free(&f); }
 /** som do quadro em 16 bits intercalado; devolve quantos bytes escreveu */
