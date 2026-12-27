@@ -27,18 +27,45 @@ G(void,glUniform3f)(A,jint l,jfloat a,jfloat b,jfloat d){glUniform3f(l,a,b,d);} 
 G(void,glUniformMatrix3fv)(A,jint l,jint n,jboolean t,jfloatArray v,jint o){jfloat x[9];(*e)->GetFloatArrayRegion(e,v,o,9,x);glUniformMatrix3fv(l,n,t,x);} G(void,glUseProgram)(A,jint a){glUseProgram(a);} G(void,glViewport)(A,jint a,jint b,jint d,jint f){glViewport(a,b,d,f);}
 G(void,vap)(A,jint i,jint n,jint t,jboolean z,jint s,jobject b,jint off){glVertexAttribPointer(i,n,t,z,s,(char*)P(e,b)+off);} G(void,glReadPixels)(A,jint w,jint h,jobject b){glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P(e,b));} G(void,rp)(A,jint x,jint y,jint w,jint h,jobject b){glReadPixels(x,y,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P(e,b));} G(void,glDeleteFramebuffers)(A,jint n,jintArray v,jint o){jint x[8];(*e)->GetIntArrayRegion(e,v,o,n,x);glDeleteFramebuffers(n,(GLuint*)x);} G(jint,glGetError)(A){return glGetError();}
 
-static EGLDisplay D;static EGLConfig C;
-static void abreTela(void){
+/* No Windows cada contexto tem a própria ligação com a placa (um aparelho D3D11 só dele): o ANGLE não aguenta dois fios desenhando no mesmo. No Linux uma serve para todos */
 #ifdef _WIN32
-D=eglGetDisplay(EGL_DEFAULT_DISPLAY);
+#include <windows.h>
+#endif
+typedef struct{EGLContext c;EGLDisplay d;EGLConfig f;void*dc;}Liga;static Liga ligas[64];static __thread EGLDisplay D;static __thread EGLConfig C;static EGLDisplay D0;static EGLConfig C0;
+static int prepara(EGLDisplay d,EGLConfig*c){EGLint a,b,n=0;if(!d||!eglInitialize(d,&a,&b))return 0;EGLint q[]={EGL_SURFACE_TYPE,EGL_PBUFFER_BIT,EGL_RENDERABLE_TYPE,EGL_OPENGL_ES2_BIT,EGL_RED_SIZE,8,EGL_GREEN_SIZE,8,EGL_BLUE_SIZE,8,EGL_ALPHA_SIZE,8,EGL_NONE};eglBindAPI(EGL_OPENGL_ES_API);return eglChooseConfig(d,q,c,1,&n)&&n>0;}
+#ifdef _WIN32
+static CRITICAL_SECTION sec;static volatile LONG temSec;
+static void tranca(void){if(InterlockedCompareExchange(&temSec,1,0)==0){InitializeCriticalSection(&sec);temSec=2;}while(temSec!=2)Sleep(0);EnterCriticalSection(&sec);}
+#define SOLTA LeaveCriticalSection(&sec)
 #else
-D=eglGetPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA,EGL_DEFAULT_DISPLAY,0);
+#include <pthread.h>
+static pthread_mutex_t sec=PTHREAD_MUTEX_INITIALIZER;
+#define tranca() pthread_mutex_lock(&sec)
+#define SOLTA pthread_mutex_unlock(&sec)
+#endif
+#define E(r,n) JNIEXPORT r JNICALL Java_android_opengl_EGL14_##n
+E(jboolean,ini)(A){
+#ifdef _WIN32
+return 1;
+#else
+tranca();if(!D0){EGLDisplay d=eglGetPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA,EGL_DEFAULT_DISPLAY,0);if(prepara(d,&C0))D0=d;}SOLTA;return D0!=0;
 #endif
 }
-#define E(r,n) JNIEXPORT r JNICALL Java_android_opengl_EGL14_##n
-E(jboolean,ini)(A){abreTela();EGLint a,b,n=0;if(!eglInitialize(D,&a,&b))return 0;EGLint q[]={EGL_SURFACE_TYPE,EGL_PBUFFER_BIT,EGL_RENDERABLE_TYPE,EGL_OPENGL_ES2_BIT,EGL_RED_SIZE,8,EGL_GREEN_SIZE,8,EGL_BLUE_SIZE,8,EGL_ALPHA_SIZE,8,EGL_NONE};eglBindAPI(EGL_OPENGL_ES_API);return eglChooseConfig(D,q,&C,1,&n)&&n>0;}
-E(jlong,ctx)(A){eglBindAPI(EGL_OPENGL_ES_API);EGLint q[]={EGL_CONTEXT_CLIENT_VERSION,2,EGL_NONE};return (jlong)eglCreateContext(D,C,0,q);} E(jlong,sup)(A,jint w,jint h){EGLint q[]={EGL_WIDTH,w,EGL_HEIGHT,h,EGL_NONE};return (jlong)eglCreatePbufferSurface(D,C,q);}
-E(jboolean,cur)(A,jlong s,jlong x){eglBindAPI(EGL_OPENGL_ES_API);return eglMakeCurrent(D,(EGLSurface)s,(EGLSurface)s,(EGLContext)x);} E(void,del)(A,jlong s,jlong x){if(s)eglDestroySurface(D,(EGLSurface)s);if(x)eglDestroyContext(D,(EGLContext)x);} E(void,flush)(A){glFinish();}
+E(jlong,ctx)(A){void*dc=0;tranca();
+#ifdef _WIN32
+D=0;for(int k=0;k<3&&!D;k++){dc=CreateCompatibleDC(0);EGLAttrib q[]={0x3203,0x3208,0x3209,k==1?0x320B:0x320A,EGL_NONE};EGLDisplay d=k==2?eglGetDisplay(EGL_DEFAULT_DISPLAY):eglGetPlatformDisplay(0x3202,dc,q);if(prepara(d,&C))D=d;else{DeleteDC(dc);dc=0;}}
+#else
+D=D0;C=C0;
+#endif
+if(!D){SOLTA;return 0;}EGLint q[]={EGL_CONTEXT_CLIENT_VERSION,2,EGL_NONE};eglBindAPI(EGL_OPENGL_ES_API);EGLContext x=eglCreateContext(D,C,0,q);if(x)for(int i=0;i<64;i++)if(!ligas[i].c){ligas[i]=(Liga){x,D,C,dc};break;}SOLTA;return (jlong)x;}
+static Liga*de(jlong x){for(int i=0;i<64;i++)if(x&&ligas[i].c==(EGLContext)x)return &ligas[i];return 0;}
+E(jlong,sup)(A,jint w,jint h){EGLint q[]={EGL_WIDTH,w,EGL_HEIGHT,h,EGL_NONE};return (jlong)eglCreatePbufferSurface(D,C,q);}
+E(jboolean,cur)(A,jlong s,jlong x){tranca();Liga*l=de(x);if(l){D=l->d;C=l->f;}SOLTA;if(!D)return x==0;eglBindAPI(EGL_OPENGL_ES_API);return eglMakeCurrent(D,(EGLSurface)s,(EGLSurface)s,(EGLContext)x);}
+E(void,del)(A,jlong s,jlong x){tranca();if(s&&D)eglDestroySurface(D,(EGLSurface)s);Liga*l=de(x);if(l){eglDestroyContext(l->d,l->c);
+#ifdef _WIN32
+eglTerminate(l->d);if(l->dc)DeleteDC(l->dc);if(D==l->d)D=0;
+#endif
+l->c=0;}SOLTA;} E(void,flush)(A){glFinish();}
 
 /* o que esta desenhado agora, em pe, do jeito que a tela do Java quer (0xAARRGGBB) */
 E(void,quadro)(A,jint w,jint h,jintArray o){size_t n=(size_t)w*h;uint32_t*t=malloc(n*4);glBindFramebuffer(GL_FRAMEBUFFER,0);glPixelStorei(GL_PACK_ALIGNMENT,4);glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,t);uint32_t*d=(*e)->GetPrimitiveArrayCritical(e,o,0);for(int y=0;y<h;y++){uint32_t*a=t+(size_t)(h-1-y)*w,*b=d+(size_t)y*w;for(int x=0;x<w;x++){uint32_t v=a[x];b[x]=0xff000000u|(v&255)<<16|(v&0xff00)|(v>>16&255);}}(*e)->ReleasePrimitiveArrayCritical(e,o,d,0);free(t);}
@@ -46,9 +73,6 @@ E(jstring,placa)(A){const char*r=(const char*)glGetString(GL_RENDERER);return (*
 G(void,textura)(A,jint w,jint h,jintArray p,jboolean novo){jint*d=(*e)->GetPrimitiveArrayCritical(e,p,0);size_t n=(size_t)w*h;uint32_t*t=malloc(n*4);for(size_t i=0;i<n;i++){uint32_t c=(uint32_t)d[i];t[i]=(c&0xff00ff00u)|(c>>16&255)|(c&255)<<16;}(*e)->ReleasePrimitiveArrayCritical(e,p,d,JNI_ABORT);if(novo)glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,w,h,0,GL_RGBA,GL_UNSIGNED_BYTE,t);else glTexSubImage2D(GL_TEXTURE_2D,0,0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,t);free(t);}
 
 /* a barra de título escura do Windows 10 e 11 */
-#ifdef _WIN32
-#include <windows.h>
-#endif
 JNIEXPORT void JNICALL Java_pc_Janela_escura(JNIEnv *e, jclass c, jstring t, jboolean s) {
 #ifdef _WIN32
     const jchar *w = (*e)->GetStringChars(e, t, 0); jsize n = (*e)->GetStringLength(e, t); WCHAR b[128]; if (n > 127) n = 127; for (jsize i = 0; i < n; i++) b[i] = w[i]; b[n] = 0; (*e)->ReleaseStringChars(e, t, w);

@@ -3,7 +3,7 @@
 R=$PWD; P=/c/pe; J="$JAVA_HOME_21_X64"; export PATH="/c/mingw64/bin:$J/bin:$PATH"; W=$(cygpath -w $P)
 bash win/pecas.sh $R
 echo "== nativo"; D=$P/ProEdit; NUM=$(cat win/num); rm -rf $D; B=$D/base; mkdir -p $B/java $B/nativo $B/recursos
-gcc -O2 -shared -D_WIN32_WINNT=0x0A00 -I"$J/include" -I"$J/include/win32" -Iwin/inc -I$P/ff/include nat/av.c nat/gl.c -o $B/nativo/proedit.dll -L$P/ff/lib $P/ang/libEGL.dll $P/ang/libGLESv2.dll -lavcodec -lavformat -lavutil -lswscale -lswresample -static-libgcc -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic 2>&1 | grep -E "error|undefined|cannot" | head -30
+gcc -O2 -shared -D_WIN32_WINNT=0x0A00 -I"$J/include" -I"$J/include/win32" -Iwin/inc -I$P/ff/include nat/av.c nat/gl.c -o $B/nativo/proedit.dll -L$P/ff/lib $P/ang/libEGL.dll $P/ang/libGLESv2.dll -lavcodec -lavformat -lavutil -lswscale -lswresample -lgdi32 -luser32 -static-libgcc -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic 2>&1 | grep -E "error|undefined|cannot" | head -30
 strip $B/nativo/proedit.dll; cp $P/ang/*.dll $B/nativo/; cp $P/ff/bin/{avcodec,avformat,avutil,swscale,swresample}*.dll $B/nativo/; cp win/fala.exe win/fala0.exe $P/corte.exe $P/rosto.exe $B/nativo/; ls -la $B/nativo | awk '{print $5,$9}'
 cp java/*.jar $B/java/; rmdir $B/recursos; rm -rf /c/pe/rj; mkdir /c/pe/rj; cp -r recursos /c/pe/rj/assets; (cd /c/pe/rj; jar cf0 rec.jar assets); cp /c/pe/rj/rec.jar $B/java/recursos.jar; echo $NUM > $B/num
 [ -d $P/run ] || "$J/bin/jlink" --add-modules java.base,java.desktop,java.net.http,java.management,jdk.management,java.naming,java.logging,jdk.crypto.ec,jdk.crypto.mscapi,jdk.unsupported,jdk.charsets,jdk.localedata --include-locales=pt,en --strip-debug --no-header-files --no-man-pages --compress zip-6 --generate-cds-archive --output $P/run
