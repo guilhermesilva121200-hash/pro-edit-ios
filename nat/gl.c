@@ -57,11 +57,12 @@ D=0;for(int k=0;k<3&&!D;k++){dc=CreateCompatibleDC(0);EGLAttrib q[]={0x3203,0x32
 #else
 D=D0;C=C0;
 #endif
-if(!D){SOLTA;return 0;}EGLint q[]={EGL_CONTEXT_CLIENT_VERSION,2,EGL_NONE};eglBindAPI(EGL_OPENGL_ES_API);EGLContext x=eglCreateContext(D,C,0,q);if(x)for(int i=0;i<64;i++)if(!ligas[i].c){ligas[i]=(Liga){x,D,C,dc};break;}SOLTA;return (jlong)x;}
-static Liga*de(jlong x){for(int i=0;i<64;i++)if(x&&ligas[i].c==(EGLContext)x)return &ligas[i];return 0;}
+if(!D){SOLTA;return 0;}EGLint q[]={EGL_CONTEXT_CLIENT_VERSION,2,EGL_NONE};eglBindAPI(EGL_OPENGL_ES_API);EGLContext x=eglCreateContext(D,C,0,q);/* o ANGLE dá o mesmo número (1, 2…) a contextos de aparelhos diferentes: quem identifica é a posição na lista, nunca o número dele */
+int n=-1;if(x)for(int i=0;i<64;i++)if(!ligas[i].c){ligas[i]=(Liga){x,D,C,dc};n=i;break;}SOLTA;return n+1;}
+static Liga*de(jlong x){return x>0&&x<=64&&ligas[x-1].c?&ligas[x-1]:0;}
 E(jlong,sup)(A,jint w,jint h){EGLint q[]={EGL_WIDTH,w,EGL_HEIGHT,h,EGL_NONE};return (jlong)eglCreatePbufferSurface(D,C,q);}
-E(jboolean,cur)(A,jlong s,jlong x){tranca();Liga*l=de(x);if(l){D=l->d;C=l->f;}SOLTA;if(!D)return x==0;eglBindAPI(EGL_OPENGL_ES_API);return eglMakeCurrent(D,(EGLSurface)s,(EGLSurface)s,(EGLContext)x);}
-E(void,del)(A,jlong s,jlong x){tranca();if(s&&D)eglDestroySurface(D,(EGLSurface)s);Liga*l=de(x);if(l){eglDestroyContext(l->d,l->c);
+E(jboolean,cur)(A,jlong s,jlong x){tranca();Liga*l=de(x);EGLContext k=l?l->c:0;if(l){D=l->d;C=l->f;}SOLTA;if(!D)return x==0;eglBindAPI(EGL_OPENGL_ES_API);return eglMakeCurrent(D,l?(EGLSurface)s:0,l?(EGLSurface)s:0,k);}
+E(void,del)(A,jlong s,jlong x){tranca();Liga*l=de(x);EGLDisplay q=l?l->d:D;if(s&&q)eglDestroySurface(q,(EGLSurface)s);if(l){eglDestroyContext(l->d,l->c);
 #ifdef _WIN32
 eglTerminate(l->d);if(l->dc)DeleteDC(l->dc);if(D==l->d)D=0;
 #endif
