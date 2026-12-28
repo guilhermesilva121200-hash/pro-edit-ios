@@ -31,7 +31,7 @@ G(void,vap)(A,jint i,jint n,jint t,jboolean z,jint s,jobject b,jint off){glVerte
 #ifdef _WIN32
 #include <windows.h>
 #endif
-typedef struct{EGLContext c;EGLDisplay d;EGLConfig f;void*dc;}Liga;static Liga ligas[64];static __thread EGLDisplay D;static __thread EGLConfig C;static EGLDisplay D0;static EGLConfig C0;
+typedef struct{EGLContext c;EGLDisplay d;EGLConfig f;void*dc;void*w;}Liga;static Liga ligas[64];static __thread EGLDisplay D;static __thread EGLConfig C;static EGLDisplay D0;static EGLConfig C0;
 static int prepara(EGLDisplay d,EGLConfig*c){EGLint a,b,n=0;if(!d||!eglInitialize(d,&a,&b))return 0;EGLint q[]={EGL_SURFACE_TYPE,EGL_PBUFFER_BIT,EGL_RENDERABLE_TYPE,EGL_OPENGL_ES2_BIT,EGL_RED_SIZE,8,EGL_GREEN_SIZE,8,EGL_BLUE_SIZE,8,EGL_ALPHA_SIZE,8,EGL_NONE};eglBindAPI(EGL_OPENGL_ES_API);return eglChooseConfig(d,q,c,1,&n)&&n>0;}
 #ifdef _WIN32
 static CRITICAL_SECTION sec;static volatile LONG temSec;
@@ -51,20 +51,22 @@ return 1;
 tranca();if(!D0){EGLDisplay d=eglGetPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA,EGL_DEFAULT_DISPLAY,0);if(prepara(d,&C0))D0=d;}SOLTA;return D0!=0;
 #endif
 }
-E(jlong,ctx)(A){void*dc=0;tranca();
+E(jlong,ctx)(A){void*dc=0;void*jan=0;tranca();
 #ifdef _WIN32
-D=0;for(int k=0;k<3&&!D;k++){dc=CreateCompatibleDC(0);EGLAttrib q[]={0x3203,0x3208,0x3209,k==1?0x320B:0x320A,EGL_NONE};EGLDisplay d=k==2?eglGetDisplay(EGL_DEFAULT_DISPLAY):eglGetPlatformDisplay(0x3202,dc,q);if(prepara(d,&C))D=d;else{DeleteDC(dc);dc=0;}}
+D=0;/* o ANGLE só abre um aparelho separado para a tela de uma janela de verdade: cada contexto ganha uma escondida */
+for(int k=0;k<3&&!D;k++){jan=CreateWindowExA(0,"STATIC","",WS_POPUP,0,0,8,8,0,0,0,0);dc=GetDC(jan);EGLAttrib q[]={0x3203,0x3208,0x3209,k==1?0x320B:0x320A,EGL_NONE};EGLDisplay d=k==2?eglGetDisplay(EGL_DEFAULT_DISPLAY):eglGetPlatformDisplay(0x3202,dc,q);if(prepara(d,&C))D=d;else{ReleaseDC(jan,dc);DestroyWindow(jan);dc=0;jan=0;}}
 #else
 D=D0;C=C0;
 #endif
 if(!D){SOLTA;return 0;}EGLint q[]={EGL_CONTEXT_CLIENT_VERSION,2,EGL_NONE};eglBindAPI(EGL_OPENGL_ES_API);EGLContext x=eglCreateContext(D,C,0,q);/* o ANGLE dá o mesmo número (1, 2…) a contextos de aparelhos diferentes: quem identifica é a posição na lista, nunca o número dele */
-int n=-1;if(x)for(int i=0;i<64;i++)if(!ligas[i].c){ligas[i]=(Liga){x,D,C,dc};n=i;break;}SOLTA;return n+1;}
+int n=-1;if(x)for(int i=0;i<64;i++)if(!ligas[i].c){ligas[i]=(Liga){x,D,C,dc,jan};n=i;break;}SOLTA;return n+1;}
 static Liga*de(jlong x){return x>0&&x<=64&&ligas[x-1].c?&ligas[x-1]:0;}
+void*pe_contexto(jlong x){Liga*l=de(x);return l?l->c:0;}
 E(jlong,sup)(A,jint w,jint h){EGLint q[]={EGL_WIDTH,w,EGL_HEIGHT,h,EGL_NONE};return (jlong)eglCreatePbufferSurface(D,C,q);}
 E(jboolean,cur)(A,jlong s,jlong x){tranca();Liga*l=de(x);EGLContext k=l?l->c:0;if(l){D=l->d;C=l->f;}SOLTA;if(!D)return x==0;eglBindAPI(EGL_OPENGL_ES_API);return eglMakeCurrent(D,l?(EGLSurface)s:0,l?(EGLSurface)s:0,k);}
 E(void,del)(A,jlong s,jlong x){tranca();Liga*l=de(x);EGLDisplay q=l?l->d:D;if(s&&q)eglDestroySurface(q,(EGLSurface)s);if(l){eglDestroyContext(l->d,l->c);
 #ifdef _WIN32
-eglTerminate(l->d);if(l->dc)DeleteDC(l->dc);if(D==l->d)D=0;
+eglTerminate(l->d);if(l->dc)ReleaseDC(l->w,l->dc);if(l->w)DestroyWindow(l->w);if(D==l->d)D=0;
 #endif
 l->c=0;}SOLTA;} E(void,flush)(A){glFinish();}
 
