@@ -3,3 +3,4 @@ Arrasta o efeito até a camada, ou dá dois cliques nele
 Controles de cada efeito, com animação por pontos
 Cria tuas pré-definições: botão direito no nome do efeito
 50 prontas: tremor de câmera, entradas, estilos, texto e voz
+Corrige a prévia que podia estragar ou fechar o app com amostras abertas
