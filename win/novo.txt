@@ -1,4 +1,4 @@
-Projeto: escolha vários arquivos com Shift, Ctrl ou arrastando o quadrado, e leve todos juntos para a linha do tempo.
-Dois cliques num arquivo abrem ele só na prévia, em abas. Na linha do tempo ele só entra arrastando.
-Procurar, ordenar (nome, data, tamanho, duração) e filtrar os arquivos do projeto, em grade ou em lista.
-Importar usa a janela do Windows e aceita vários arquivos de uma vez.
+Corrigido: o projeto agora salva de verdade a cada mudança. O que tinha ficado preso volta sozinho ao abrir.
+Projeto: escolha vários arquivos com Shift, Ctrl ou o quadrado, importe vários de uma vez, procure, ordene e filtre.
+Dois cliques num arquivo abrem ele só na prévia, em abas. Na linha do tempo ele entra arrastando.
+Exportação numa janela por cima da edição, com o fundo desfocado.
