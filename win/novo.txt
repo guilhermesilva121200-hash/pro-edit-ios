@@ -1,7 +1,2 @@
-Leva o projeto para o Adobe Premiere: cortes editáveis e o resto já pronto
-Prender na cena: texto ou imagem segue um rosto, um objeto ou fica colado na parede em 3D
-Atalhos iguais aos do Premiere, com teclado na tela, tudo mudável e conjuntos salvos
-Dividir e apagar para um lado, escolher tudo à direita, manter o vazio e imã
-182 efeitos sonoros novos, reverberação de grande salão e final com eco
-Motion: 26 cenas novas, degradê no texto de todos os modelos e Quanto surpreender com desenho
-Painéis novos: Histórico, Marcadores, Informações e Nível do som
+Conserta a importação, a exportação, a prévia e o som, que não abriam em alguns computadores
+Escolher vários arquivos de uma vez também em Sobrepor e em Som

@@ -14,8 +14,9 @@
 #include <time.h>
 static bool le(unsigned char* p, size_t n){ while (n) { ssize_t k = _read(0, p, (unsigned)(n > 1 << 20 ? 1 << 20 : n)); if (k <= 0) return false; p += k; n -= k; } return true; }
 static bool manda(const unsigned char* p, size_t n){ while (n) { ssize_t k = _write(1, p, (unsigned)(n > 1 << 20 ? 1 << 20 : n)); if (k <= 0) return false; p += k; n -= k; } return true; }
+#include "objeto.h"
 static void troca(std::string& s, const std::string& a, int v){ std::string b = std::to_string(v); size_t i = 0; while ((i = s.find(a, i)) != std::string::npos) { size_t f = i + a.size(); if (f < s.size() && s[f] >= '0' && s[f] <= '9') { i = f; continue; } s.replace(i, a.size(), b); i += b.size(); } }
-int main(int n, char** a){ _setmode(0, _O_BINARY); _setmode(1, _O_BINARY); SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS); if (n < 6) return 2; int w = atoi(a[3]), h = atoi(a[4]), fios = atoi(a[5]); const int W = 2 * w, H = 2 * h;
+int main(int n, char** a){ _setmode(0, _O_BINARY); _setmode(1, _O_BINARY); SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS); if (n > 1 && !strcmp(a[1], "objeto")) return ob::roda(n, a); if (n < 6) return 2; int w = atoi(a[3]), h = atoi(a[4]), fios = atoi(a[5]); const int W = 2 * w, H = 2 * h;
   if (w % 16 || h % 16 || w < 64 || h < 64) return 3;
   FILE* f = fopen(a[1], "rb"); if (!f) return 4; std::string t; char b[4096]; size_t k; while ((k = fread(b, 1, sizeof b, f)) > 0) t.append(b, k); fclose(f);
   for (int d = 16; d >= 1; d /= 2) { troca(t, "@h" + std::to_string(d), H / d); troca(t, "@w" + std::to_string(d), W / d); } troca(t, "@H", H); troca(t, "@W", W); if (t.find('@') != std::string::npos) return 5;
