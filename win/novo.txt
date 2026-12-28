@@ -1,3 +1,4 @@
+A atualização volta a abrir o programa sozinha, já na versão nova
 Tela cheia de verdade: o vídeo pega o monitor todo (tecla F, Esc volta)
 Clicar num lugar vazio tira a seleção da camada
 Editar direto na prévia: a camada acende no mouse, dois cliques num texto escrevem ali mesmo
