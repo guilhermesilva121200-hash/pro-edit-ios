@@ -1,0 +1,1 @@
+precision highp float; varying vec2 u; uniform sampler2D s; uniform float l; void main(){ vec4 c = texture2D(s, u); float y = max(c.r, max(c.g, c.b)); gl_FragColor = c * smoothstep(l - .12, l + .18, y); }
