@@ -1,11 +1,9 @@
-Criar sequência: escolhe o tamanho, a resolução e o FPS antes de começar
-Texto e motion aparecem e exportam mesmo sem nenhum vídeo na linha do tempo
-Clicar numa peça já abre os ajustes principais dela
-Elementos gráficos (47 formas) e caneta para desenhar a tua
-Mascarar: pessoa, fundo, objeto ou desenho com a caneta, e a máscara segue o movimento
-Marcar take: escolhe o pedaço bom antes de pôr na linha do tempo (teclas I e O)
-Editar pelo texto: apaga a palavra e ela some do vídeo
-Estabilizar vídeo tremido
-Sincronizar pelo som e Multicâmera
-A música abaixa sozinha quando alguém fala
-Gráficos de cor: luz, RGB, vetor e histograma
+Tela cheia de verdade: o vídeo pega o monitor todo (tecla F, Esc volta)
+Clicar num lugar vazio tira a seleção da camada
+Editar direto na prévia: a camada acende no mouse, dois cliques num texto escrevem ali mesmo
+Relógio e keyframes ao lado de cada número, com uma linha do tempo pequena embaixo
+Painel Curvas novo: gráfico grande, 30 curvas prontas, busca e as tuas guardadas
+Letras em lista, com busca, favoritas e as que já estão instaladas no computador
+Botão direito numa camada: Remover atributos, para uma ou várias ao mesmo tempo
+Início com Criar projeto em primeiro lugar
+Formato celular no computador sem esticar: só a linha do tempo vai de ponta a ponta
