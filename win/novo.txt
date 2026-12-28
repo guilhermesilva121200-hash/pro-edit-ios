@@ -7,3 +7,4 @@ Letras em lista, com busca, favoritas e as que já estão instaladas no computad
 Botão direito numa camada: Remover atributos, para uma ou várias ao mesmo tempo
 Início com Criar projeto em primeiro lugar
 Formato celular no computador sem esticar: só a linha do tempo vai de ponta a ponta
+Espaço de cor da câmera: S-Log3, S-Log2, C-Log, V-Log, F-Log, N-Log, D-Log, LogC e outros, reconhecido sozinho quando o arquivo diz
