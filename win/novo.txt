@@ -1,2 +1,11 @@
-Conserta a importação, a exportação, a prévia e o som, que não abriam em alguns computadores
-Escolher vários arquivos de uma vez também em Sobrepor e em Som
+Criar sequência: escolhe o tamanho, a resolução e o FPS antes de começar
+Texto e motion aparecem e exportam mesmo sem nenhum vídeo na linha do tempo
+Clicar numa peça já abre os ajustes principais dela
+Elementos gráficos (47 formas) e caneta para desenhar a tua
+Mascarar: pessoa, fundo, objeto ou desenho com a caneta, e a máscara segue o movimento
+Marcar take: escolhe o pedaço bom antes de pôr na linha do tempo (teclas I e O)
+Editar pelo texto: apaga a palavra e ela some do vídeo
+Estabilizar vídeo tremido
+Sincronizar pelo som e Multicâmera
+A música abaixa sozinha quando alguém fala
+Gráficos de cor: luz, RGB, vetor e histograma

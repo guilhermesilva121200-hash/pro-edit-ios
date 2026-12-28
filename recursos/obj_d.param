@@ -1,0 +1,209 @@
+7767517
+207 244
+Input Input_0 0 1 in0 0=32 1=32 2=256
+Input Input_1 0 1 in1 0=256 1=2
+Input Input_2 0 1 in2 0=32 1=32 2=256
+MemoryData MemoryData_3 0 1 t4 0=256 1=5
+Concat Concat_4 2 1 t4 in1 t5 0=0
+Split sp_t5 1 9 t5 t5_0 t5_1 t5_2 t5_3 t5_4 t5_5 t5_6 t5_7 t5_8
+Reshape Reshape_5 1 1 in0 t6 0=1024 1=256
+Permute Permute_6 1 1 t6 t7 0=1
+Split sp_t7 1 4 t7 t7_0 t7_1 t7_2 t7_3
+Reshape Reshape_7 1 1 in2 t8 0=1024 1=256
+Permute Permute_8 1 1 t8 t9 0=1
+Split sp_t9 1 5 t9 t9_0 t9_1 t9_2 t9_3 t9_4
+InnerProduct InnerProduct_9 1 1 t5_0 t10 0=256 1=1 2=65536
+InnerProduct InnerProduct_10 1 1 t5_1 t11 0=256 1=1 2=65536
+InnerProduct InnerProduct_11 1 1 t5_2 t12 0=256 1=1 2=65536
+Reshape Reshape_12 1 1 t10 t13 0=32 1=8 2=7
+Permute Permute_13 1 1 t13 t14 0=2
+Reshape Reshape_14 1 1 t11 t15 0=32 1=8 2=7
+Permute Permute_15 1 1 t15 t16 0=2
+Reshape Reshape_16 1 1 t12 t17 0=32 1=8 2=7
+Permute Permute_17 1 1 t17 t18 0=2
+BinaryOp BinaryOp_18 1 1 t14 t19 0=2 1=1 2=1.767767e-01
+MatMul MatMul_19 2 1 t19 t16 t20 0=1
+Softmax Softmax_20 1 1 t20 t21 0=2 1=1
+MatMul MatMul_21 2 1 t21 t18 t22 0=0
+Permute Permute_22 1 1 t22 t23 0=2
+Reshape Reshape_23 1 1 t23 t24 0=256 1=7
+InnerProduct InnerProduct_24 1 1 t24 t25 0=256 1=1 2=65536
+LayerNorm LayerNorm_25 1 1 t25 t26 0=256 1=1.000000e-05 2=1
+Split sp_t26 1 2 t26 t26_0 t26_1
+BinaryOp BinaryOp_26 2 1 t26_0 t5_3 t27 0=0
+BinaryOp BinaryOp_27 2 1 t7_0 t9_0 t28 0=0
+InnerProduct InnerProduct_28 1 1 t27 t29 0=128 1=1 2=32768
+InnerProduct InnerProduct_29 1 1 t28 t30 0=128 1=1 2=32768
+InnerProduct InnerProduct_30 1 1 t7_1 t31 0=128 1=1 2=32768
+Reshape Reshape_31 1 1 t29 t32 0=16 1=8 2=7
+Permute Permute_32 1 1 t32 t33 0=2
+Reshape Reshape_33 1 1 t30 t34 0=16 1=8 2=1024
+Permute Permute_34 1 1 t34 t35 0=2
+Reshape Reshape_35 1 1 t31 t36 0=16 1=8 2=1024
+Permute Permute_36 1 1 t36 t37 0=2
+BinaryOp BinaryOp_37 1 1 t33 t38 0=2 1=1 2=2.500000e-01
+MatMul MatMul_38 2 1 t38 t35 t39 0=1
+Softmax Softmax_39 1 1 t39 t40 0=2 1=1
+MatMul MatMul_40 2 1 t40 t37 t41 0=0
+Permute Permute_41 1 1 t41 t42 0=2
+Reshape Reshape_42 1 1 t42 t43 0=128 1=7
+InnerProduct InnerProduct_43 1 1 t43 t44 0=256 1=1 2=32768
+BinaryOp BinaryOp_44 2 1 t26_1 t44 t45 0=0
+LayerNorm LayerNorm_45 1 1 t45 t46 0=256 1=1.000000e-05 2=1
+Split sp_t46 1 2 t46 t46_0 t46_1
+InnerProduct InnerProduct_46 1 1 t46_0 t47 0=2048 1=1 2=524288
+ReLU ReLU_47 1 1 t47 t48
+InnerProduct InnerProduct_48 1 1 t48 t49 0=256 1=1 2=524288
+BinaryOp BinaryOp_49 2 1 t46_1 t49 t50 0=0
+LayerNorm LayerNorm_50 1 1 t50 t51 0=256 1=1.000000e-05 2=1
+Split sp_t51 1 5 t51 t51_0 t51_1 t51_2 t51_3 t51_4
+BinaryOp BinaryOp_51 2 1 t7_2 t9_1 t52 0=0
+BinaryOp BinaryOp_52 2 1 t51_0 t5_4 t53 0=0
+InnerProduct InnerProduct_53 1 1 t52 t54 0=128 1=1 2=32768
+InnerProduct InnerProduct_54 1 1 t53 t55 0=128 1=1 2=32768
+InnerProduct InnerProduct_55 1 1 t51_1 t56 0=128 1=1 2=32768
+Reshape Reshape_56 1 1 t54 t57 0=16 1=8 2=1024
+Permute Permute_57 1 1 t57 t58 0=2
+Reshape Reshape_58 1 1 t55 t59 0=16 1=8 2=7
+Permute Permute_59 1 1 t59 t60 0=2
+Reshape Reshape_60 1 1 t56 t61 0=16 1=8 2=7
+Permute Permute_61 1 1 t61 t62 0=2
+BinaryOp BinaryOp_62 1 1 t58 t63 0=2 1=1 2=2.500000e-01
+MatMul MatMul_63 2 1 t63 t60 t64 0=1
+Softmax Softmax_64 1 1 t64 t65 0=2 1=1
+MatMul MatMul_65 2 1 t65 t62 t66 0=0
+Permute Permute_66 1 1 t66 t67 0=2
+Reshape Reshape_67 1 1 t67 t68 0=128 1=1024
+InnerProduct InnerProduct_68 1 1 t68 t69 0=256 1=1 2=32768
+BinaryOp BinaryOp_69 2 1 t7_3 t69 t70 0=0
+LayerNorm LayerNorm_70 1 1 t70 t71 0=256 1=1.000000e-05 2=1
+Split sp_t71 1 4 t71 t71_0 t71_1 t71_2 t71_3
+BinaryOp BinaryOp_71 2 1 t51_2 t5_5 t72 0=0
+Split sp_t72 1 2 t72 t72_0 t72_1
+InnerProduct InnerProduct_72 1 1 t72_0 t73 0=256 1=1 2=65536
+InnerProduct InnerProduct_73 1 1 t72_1 t74 0=256 1=1 2=65536
+InnerProduct InnerProduct_74 1 1 t51_3 t75 0=256 1=1 2=65536
+Reshape Reshape_75 1 1 t73 t76 0=32 1=8 2=7
+Permute Permute_76 1 1 t76 t77 0=2
+Reshape Reshape_77 1 1 t74 t78 0=32 1=8 2=7
+Permute Permute_78 1 1 t78 t79 0=2
+Reshape Reshape_79 1 1 t75 t80 0=32 1=8 2=7
+Permute Permute_80 1 1 t80 t81 0=2
+BinaryOp BinaryOp_81 1 1 t77 t82 0=2 1=1 2=1.767767e-01
+MatMul MatMul_82 2 1 t82 t79 t83 0=1
+Softmax Softmax_83 1 1 t83 t84 0=2 1=1
+MatMul MatMul_84 2 1 t84 t81 t85 0=0
+Permute Permute_85 1 1 t85 t86 0=2
+Reshape Reshape_86 1 1 t86 t87 0=256 1=7
+InnerProduct InnerProduct_87 1 1 t87 t88 0=256 1=1 2=65536
+BinaryOp BinaryOp_88 2 1 t51_4 t88 t89 0=0
+LayerNorm LayerNorm_89 1 1 t89 t90 0=256 1=1.000000e-05 2=1
+Split sp_t90 1 2 t90 t90_0 t90_1
+BinaryOp BinaryOp_90 2 1 t90_0 t5_6 t91 0=0
+BinaryOp BinaryOp_91 2 1 t71_0 t9_2 t92 0=0
+InnerProduct InnerProduct_92 1 1 t91 t93 0=128 1=1 2=32768
+InnerProduct InnerProduct_93 1 1 t92 t94 0=128 1=1 2=32768
+InnerProduct InnerProduct_94 1 1 t71_1 t95 0=128 1=1 2=32768
+Reshape Reshape_95 1 1 t93 t96 0=16 1=8 2=7
+Permute Permute_96 1 1 t96 t97 0=2
+Reshape Reshape_97 1 1 t94 t98 0=16 1=8 2=1024
+Permute Permute_98 1 1 t98 t99 0=2
+Reshape Reshape_99 1 1 t95 t100 0=16 1=8 2=1024
+Permute Permute_100 1 1 t100 t101 0=2
+BinaryOp BinaryOp_101 1 1 t97 t102 0=2 1=1 2=2.500000e-01
+MatMul MatMul_102 2 1 t102 t99 t103 0=1
+Softmax Softmax_103 1 1 t103 t104 0=2 1=1
+MatMul MatMul_104 2 1 t104 t101 t105 0=0
+Permute Permute_105 1 1 t105 t106 0=2
+Reshape Reshape_106 1 1 t106 t107 0=128 1=7
+InnerProduct InnerProduct_107 1 1 t107 t108 0=256 1=1 2=32768
+BinaryOp BinaryOp_108 2 1 t90_1 t108 t109 0=0
+LayerNorm LayerNorm_109 1 1 t109 t110 0=256 1=1.000000e-05 2=1
+Split sp_t110 1 2 t110 t110_0 t110_1
+InnerProduct InnerProduct_110 1 1 t110_0 t111 0=2048 1=1 2=524288
+ReLU ReLU_111 1 1 t111 t112
+InnerProduct InnerProduct_112 1 1 t112 t113 0=256 1=1 2=524288
+BinaryOp BinaryOp_113 2 1 t110_1 t113 t114 0=0
+LayerNorm LayerNorm_114 1 1 t114 t115 0=256 1=1.000000e-05 2=1
+Split sp_t115 1 4 t115 t115_0 t115_1 t115_2 t115_3
+BinaryOp BinaryOp_115 2 1 t71_2 t9_3 t116 0=0
+BinaryOp BinaryOp_116 2 1 t115_0 t5_7 t117 0=0
+InnerProduct InnerProduct_117 1 1 t116 t118 0=128 1=1 2=32768
+InnerProduct InnerProduct_118 1 1 t117 t119 0=128 1=1 2=32768
+InnerProduct InnerProduct_119 1 1 t115_1 t120 0=128 1=1 2=32768
+Reshape Reshape_120 1 1 t118 t121 0=16 1=8 2=1024
+Permute Permute_121 1 1 t121 t122 0=2
+Reshape Reshape_122 1 1 t119 t123 0=16 1=8 2=7
+Permute Permute_123 1 1 t123 t124 0=2
+Reshape Reshape_124 1 1 t120 t125 0=16 1=8 2=7
+Permute Permute_125 1 1 t125 t126 0=2
+BinaryOp BinaryOp_126 1 1 t122 t127 0=2 1=1 2=2.500000e-01
+MatMul MatMul_127 2 1 t127 t124 t128 0=1
+Softmax Softmax_128 1 1 t128 t129 0=2 1=1
+MatMul MatMul_129 2 1 t129 t126 t130 0=0
+Permute Permute_130 1 1 t130 t131 0=2
+Reshape Reshape_131 1 1 t131 t132 0=128 1=1024
+InnerProduct InnerProduct_132 1 1 t132 t133 0=256 1=1 2=32768
+BinaryOp BinaryOp_133 2 1 t71_3 t133 t134 0=0
+LayerNorm LayerNorm_134 1 1 t134 t135 0=256 1=1.000000e-05 2=1
+Split sp_t135 1 3 t135 t135_0 t135_1 t135_2
+BinaryOp BinaryOp_135 2 1 t115_2 t5_8 t136 0=0
+BinaryOp BinaryOp_136 2 1 t135_0 t9_4 t137 0=0
+InnerProduct InnerProduct_137 1 1 t136 t138 0=128 1=1 2=32768
+InnerProduct InnerProduct_138 1 1 t137 t139 0=128 1=1 2=32768
+InnerProduct InnerProduct_139 1 1 t135_1 t140 0=128 1=1 2=32768
+Reshape Reshape_140 1 1 t138 t141 0=16 1=8 2=7
+Permute Permute_141 1 1 t141 t142 0=2
+Reshape Reshape_142 1 1 t139 t143 0=16 1=8 2=1024
+Permute Permute_143 1 1 t143 t144 0=2
+Reshape Reshape_144 1 1 t140 t145 0=16 1=8 2=1024
+Permute Permute_145 1 1 t145 t146 0=2
+BinaryOp BinaryOp_146 1 1 t142 t147 0=2 1=1 2=2.500000e-01
+MatMul MatMul_147 2 1 t147 t144 t148 0=1
+Softmax Softmax_148 1 1 t148 t149 0=2 1=1
+MatMul MatMul_149 2 1 t149 t146 t150 0=0
+Permute Permute_150 1 1 t150 t151 0=2
+Reshape Reshape_151 1 1 t151 t152 0=128 1=7
+InnerProduct InnerProduct_152 1 1 t152 t153 0=256 1=1 2=32768
+BinaryOp BinaryOp_153 2 1 t115_3 t153 t154 0=0
+LayerNorm LayerNorm_154 1 1 t154 t155 0=256 1=1.000000e-05 2=1
+Permute Permute_155 1 1 t135_2 t156 0=1
+Reshape Reshape_156 1 1 t156 t157 0=32 1=32 2=256
+Deconvolution Deconvolution_157 1 1 t157 t158 0=64 1=2 3=2 5=1 6=65536
+Permute Permute_158 1 1 t158 t159 0=3
+LayerNorm LayerNorm_159 1 1 t159 t160 0=64 1=1.000000e-06 2=1
+Permute Permute_160 1 1 t160 t161 0=4
+GELU GELU_161 1 1 t161 t162 0=0
+Deconvolution Deconvolution_162 1 1 t162 t163 0=32 1=2 3=2 5=1 6=8192
+GELU GELU_163 1 1 t163 t164 0=0
+Reshape Reshape_164 1 1 t164 t165 0=16384 1=32
+Slice Slice_165 1 3 t155 t166 t167 t168 -23300=3,1,4,-233 1=0
+Slice Slice_166 1 4 t167 t169 t170 t171 t172 -23300=4,1,1,1,-233 1=0
+InnerProduct InnerProduct_167 1 1 t169 t173 0=256 1=1 2=65536
+ReLU ReLU_168 1 1 t173 t174
+InnerProduct InnerProduct_169 1 1 t174 t175 0=256 1=1 2=65536
+ReLU ReLU_170 1 1 t175 t176
+InnerProduct InnerProduct_171 1 1 t176 t177 0=32 1=1 2=8192
+InnerProduct InnerProduct_172 1 1 t170 t178 0=256 1=1 2=65536
+ReLU ReLU_173 1 1 t178 t179
+InnerProduct InnerProduct_174 1 1 t179 t180 0=256 1=1 2=65536
+ReLU ReLU_175 1 1 t180 t181
+InnerProduct InnerProduct_176 1 1 t181 t182 0=32 1=1 2=8192
+InnerProduct InnerProduct_177 1 1 t171 t183 0=256 1=1 2=65536
+ReLU ReLU_178 1 1 t183 t184
+InnerProduct InnerProduct_179 1 1 t184 t185 0=256 1=1 2=65536
+ReLU ReLU_180 1 1 t185 t186
+InnerProduct InnerProduct_181 1 1 t186 t187 0=32 1=1 2=8192
+InnerProduct InnerProduct_182 1 1 t172 t188 0=256 1=1 2=65536
+ReLU ReLU_183 1 1 t188 t189
+InnerProduct InnerProduct_184 1 1 t189 t190 0=256 1=1 2=65536
+ReLU ReLU_185 1 1 t190 t191
+InnerProduct InnerProduct_186 1 1 t191 t192 0=32 1=1 2=8192
+Concat Concat_187 4 1 t177 t182 t187 t192 t193 0=0
+MatMul MatMul_188 2 1 t193 t165 t194 0=0
+Reshape Reshape_189 1 1 t194 out0 0=128 1=128 2=4
+InnerProduct InnerProduct_190 1 1 t166 t196 0=256 1=1 2=65536
+ReLU ReLU_191 1 1 t196 t197
+InnerProduct InnerProduct_192 1 1 t197 t198 0=256 1=1 2=65536
+ReLU ReLU_193 1 1 t198 t199
+InnerProduct InnerProduct_194 1 1 t199 out1 0=4 1=1 2=1024
