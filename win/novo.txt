@@ -1,3 +1,7 @@
-Primeira versão para computador
-Tela com painéis que tu arruma como quiser
-Tudo que tem no celular
+Surpreender: o motion lê a tua fala e escolhe entre 22 cenas, sem repetir
+Motion separado em Modelo, Texto e Ajustes, com alinhar em todos
+Legenda automática na edição manual, com a transcrição para corrigir
+Tela inicial nova, com os projetos ocupando a direita
+Edição manual abre vazia: importa pelo + ou pelo painel Projeto
+Ajustes por número: clica, arrasta para os lados e vai sem limite
+Destaques dão preferência aos verbos
