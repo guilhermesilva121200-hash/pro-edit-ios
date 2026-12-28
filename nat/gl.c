@@ -83,3 +83,24 @@ JNIEXPORT void JNICALL Java_pc_Janela_escura(JNIEnv *e, jclass c, jstring t, jbo
 #endif
 }
 JNIEXPORT jboolean JNICALL Java_pc_Janela_avx2(JNIEnv *e, jclass c) { __builtin_cpu_init(); return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma"); }
+
+#ifdef _WIN32
+#define COBJMACROS
+#include <initguid.h>
+#include <shobjidl.h>
+#include <shlobj.h>
+static wchar_t *largo(JNIEnv *e, jstring s) { int n = (*e)->GetStringLength(e, s); wchar_t *w = calloc(n + 1, sizeof *w); (*e)->GetStringRegion(e, s, 0, n, (jchar *)w); return w; }
+/** a janela deste programa com esse título (pode haver outra igual, de outro processo) */
+static HWND minha(const wchar_t *t) { HWND h = 0; while ((h = FindWindowExW(0, h, 0, t))) { DWORD p = 0; GetWindowThreadProcessId(h, &p); if (p == GetCurrentProcessId() && IsWindowVisible(h)) return h; } return 0; }
+JNIEXPORT jobjectArray JNICALL Java_pc_Janela_arquivos(JNIEnv *e, jclass k, jstring dona, jstring tit, jstring nome, jstring finais, jstring pasta, jboolean varios) {
+    HRESULT ci = CoInitializeEx(0, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE); IFileOpenDialog *d = 0; jobjectArray r = 0; jclass S = (*e)->FindClass(e, "java/lang/String");
+    if (SUCCEEDED(CoCreateInstance(&CLSID_FileOpenDialog, 0, CLSCTX_INPROC_SERVER, &IID_IFileOpenDialog, (void **)&d))) {
+        wchar_t *wd = largo(e, dona), *wt = largo(e, tit), *wn = largo(e, nome), *wf = largo(e, finais), *wp = largo(e, pasta); DWORD o = 0; IFileOpenDialog_GetOptions(d, &o); IFileOpenDialog_SetOptions(d, o | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST | FOS_PATHMUSTEXIST | (varios ? FOS_ALLOWMULTISELECT : 0)); IFileOpenDialog_SetTitle(d, wt);
+        if (*wf) { COMDLG_FILTERSPEC fs[2] = {{wn, wf}, {L"Todos os arquivos", L"*.*"}}; IFileOpenDialog_SetFileTypes(d, 2, fs); IFileOpenDialog_SetFileTypeIndex(d, 1); }
+        if (*wp) { IShellItem *i = 0; if (SUCCEEDED(SHCreateItemFromParsingName(wp, 0, &IID_IShellItem, (void **)&i))) { IFileOpenDialog_SetFolder(d, i); IShellItem_Release(i); } }
+        HRESULT h = IFileOpenDialog_Show(d, *wd ? minha(wd) : 0);
+        if (SUCCEEDED(h)) { IShellItemArray *l = 0; DWORD n = 0; if (SUCCEEDED(IFileOpenDialog_GetResults(d, &l))) { IShellItemArray_GetCount(l, &n); r = (*e)->NewObjectArray(e, n, S, 0); for (DWORD j = 0; j < n; j++) { IShellItem *i = 0; wchar_t *c = 0; if (SUCCEEDED(IShellItemArray_GetItemAt(l, j, &i))) { if (SUCCEEDED(IShellItem_GetDisplayName(i, SIGDN_FILESYSPATH, &c))) { jstring x = (*e)->NewString(e, (jchar *)c, (jsize)wcslen(c)); (*e)->SetObjectArrayElement(e, r, j, x); (*e)->DeleteLocalRef(e, x); CoTaskMemFree(c); } IShellItem_Release(i); } } IShellItemArray_Release(l); } }
+        else if (h == HRESULT_FROM_WIN32(ERROR_CANCELLED)) r = (*e)->NewObjectArray(e, 0, S, 0);
+        free(wd); free(wt); free(wn); free(wf); free(wp); IFileOpenDialog_Release(d); }
+    if (SUCCEEDED(ci)) CoUninitialize(); return r; }
+#endif

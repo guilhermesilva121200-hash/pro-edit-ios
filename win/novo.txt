@@ -1,11 +1,4 @@
-A atualização volta a abrir o programa sozinha, já na versão nova
-Tela cheia de verdade: o vídeo pega o monitor todo (tecla F, Esc volta)
-Clicar num lugar vazio tira a seleção da camada
-Editar direto na prévia: a camada acende no mouse, dois cliques num texto escrevem ali mesmo
-Relógio e keyframes ao lado de cada número, com uma linha do tempo pequena embaixo
-Painel Curvas novo: gráfico grande, 30 curvas prontas, busca e as tuas guardadas
-Letras em lista, com busca, favoritas e as que já estão instaladas no computador
-Botão direito numa camada: Remover atributos, para uma ou várias ao mesmo tempo
-Início com Criar projeto em primeiro lugar
-Formato celular no computador sem esticar: só a linha do tempo vai de ponta a ponta
-Espaço de cor da câmera: S-Log3, S-Log2, C-Log, V-Log, F-Log, N-Log, D-Log, LogC e outros, reconhecido sozinho quando o arquivo diz
+Projeto: escolha vários arquivos com Shift, Ctrl ou arrastando o quadrado, e leve todos juntos para a linha do tempo.
+Dois cliques num arquivo abrem ele só na prévia, em abas. Na linha do tempo ele só entra arrastando.
+Procurar, ordenar (nome, data, tamanho, duração) e filtrar os arquivos do projeto, em grade ou em lista.
+Importar usa a janela do Windows e aceita vários arquivos de uma vez.
