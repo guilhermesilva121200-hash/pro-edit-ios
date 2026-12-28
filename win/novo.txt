@@ -1,6 +1,7 @@
-Painel Efeitos: 90 efeitos de vídeo com amostra e 49 de áudio
-Arrasta o efeito até a camada, ou dá dois cliques nele
-Controles de cada efeito, com animação por pontos
-Cria tuas pré-definições: botão direito no nome do efeito
-50 prontas: tremor de câmera, entradas, estilos, texto e voz
-Corrige a prévia que podia estragar ou fechar o app com amostras abertas
+Leva o projeto para o Adobe Premiere: cortes editáveis e o resto já pronto
+Prender na cena: texto ou imagem segue um rosto, um objeto ou fica colado na parede em 3D
+Atalhos iguais aos do Premiere, com teclado na tela, tudo mudável e conjuntos salvos
+Dividir e apagar para um lado, escolher tudo à direita, manter o vazio e imã
+182 efeitos sonoros novos, reverberação de grande salão e final com eco
+Motion: 26 cenas novas, degradê no texto de todos os modelos e Quanto surpreender com desenho
+Painéis novos: Histórico, Marcadores, Informações e Nível do som
