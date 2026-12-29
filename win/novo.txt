@@ -1,4 +1,5 @@
-Ajustes só com o essencial: posição e tamanho, opacidade, velocidade e volume.
-Com a camada escolhida, clique numa ferramenta: ela abre nos ajustes, fica ali e sai no ×.
-Agulha, régua, botões e linhas do tempo maiores. A agulha é fácil de pegar.
-Keyframes com régua quadro a quadro, aproximar e afastar.
+Motion: 44 animações novas e 3 estilos. O app escolhe pela fala e tudo dá para ajustar.
+Keyframes sempre ao lado dos valores, em todas as propriedades, também no volume.
+Modos de mistura em toda camada, rampa de velocidade com mapinha e desfoque de movimento no texto.
+Pesquisa com Alt+Q, texto com Ctrl+T, zoom na prévia e ferramentas em categorias.
+Conserto: no jeito "Igual ao celular", o projeto agora salva todas as mudanças.
