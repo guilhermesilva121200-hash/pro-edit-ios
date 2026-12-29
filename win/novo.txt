@@ -1,5 +1,5 @@
-Motion: 44 animações novas e 3 estilos. O app escolhe pela fala e tudo dá para ajustar.
-Keyframes sempre ao lado dos valores, em todas as propriedades, também no volume.
-Modos de mistura em toda camada, rampa de velocidade com mapinha e desfoque de movimento no texto.
-Pesquisa com Alt+Q, texto com Ctrl+T, zoom na prévia e ferramentas em categorias.
+Prévia: zoom em porcentagem e botão para centralizar, ao lado da tela cheia.
+Chave de ferro na prévia: réguas, linhas-guia, margens de segurança, do Reels e do Stories, terços e centro.
+Ferramentas: o nome da categoria aparece com o mouse em cima do ícone.
+Conserto: ícones empilhados ao escolher uma categoria de ferramentas.
 Conserto: no jeito "Igual ao celular", o projeto agora salva todas as mudanças.
