@@ -1,4 +1,4 @@
-Corrigido: o projeto agora salva de verdade a cada mudança. O que tinha ficado preso volta sozinho ao abrir.
-Projeto: escolha vários arquivos com Shift, Ctrl ou o quadrado, importe vários de uma vez, procure, ordene e filtre.
-Dois cliques num arquivo abrem ele só na prévia, em abas. Na linha do tempo ele entra arrastando.
-Exportação numa janela por cima da edição, com o fundo desfocado.
+Ajustes só com o essencial: posição e tamanho, opacidade, velocidade e volume.
+Com a camada escolhida, clique numa ferramenta: ela abre nos ajustes, fica ali e sai no ×.
+Agulha, régua, botões e linhas do tempo maiores. A agulha é fácil de pegar.
+Keyframes com régua quadro a quadro, aproximar e afastar.
