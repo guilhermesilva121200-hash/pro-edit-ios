@@ -1,1 +1,1 @@
-Conserto: se o antivírus tirar o programa de voz da pasta, a transcrição e a legenda automática continuam funcionando.
+Exportar abre numa janela, com vídeo, projeto e Premiere, e tu escolhe a pasta de cada um. Antes de criar as legendas dá para escolher letras por linha, uma ou duas linhas, pontuação, duração mínima e intervalo. 16 animações de entrada e 16 de saída para as legendas. A legenda aparada à mão começa e termina exatamente onde tu puser.
