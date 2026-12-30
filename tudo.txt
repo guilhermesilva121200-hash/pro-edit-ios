@@ -1,0 +1,440 @@
+ffmpeg-master-latest-linux64-lgpl-shared.tar.xz
+ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz
+ffmpeg-master-latest-win64-lgpl-shared.zip
+ffmpeg-master-latest-winarm64-lgpl-shared.zip
+ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz
+ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz
+ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip
+ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip
+ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz
+ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz
+ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip
+ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip
+ffmpeg ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip
+total 13512
+drwxr-xr-x 1 runneradmin 197121       0 Dec 30 14:41 .
+drwxr-xr-x 1 runneradmin 197121       0 Dec 30 14:41 ..
+-rwxr-xr-x 1 runneradmin 197121 4916728 Jan  1  1980 d3dcompiler_47.dll
+-rwxr-xr-x 1 runneradmin 197121  493056 Jan  1  1980 libEGL.dll
+-rwxr-xr-x 1 runneradmin 197121 8417792 Jan  1  1980 libGLESv2.dll
+Note: switching to 'a6d3ef5a0bb59fb496c553c3ef54d141642b4fc5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[100%] Linking CXX static library libncnn.a
+[100%] Built target ncnn
+-rwxr-xr-x 1 runneradmin 197121 5570560 Dec 30 14:44 corte.exe
+-rwxr-xr-x 1 runneradmin 197121 5560832 Dec 30 14:44 rosto.exe
+-rw-r--r-- 1 runneradmin 197121 264464607 Dec 30 14:44 voz.bin
+== nativo
+ 
+0 .
+0 ..
+95317504 avcodec-62.dll
+20126208 avformat-62.dll
+3032064 avutil-60.dll
+5570560 corte.exe
+4916728 d3dcompiler_47.dll
+1902592 fala.exe
+1686528 fala0.exe
+493056 libEGL.dll
+8417792 libGLESv2.dll
+55808 libwinpthread-1.dll
+77312 proedit.dll
+5560832 rosto.exe
+749056 swresample-6.dll
+12526592 swscale-9.dll
+== o que cada peça precisa
+conferido
+Created CDS archive successfully
+== dois fios
+deu 3000
+fio 1 dc 000000000601079C display 000002315F746E40 ok 1 1.5 erro 3000
+fio 1 contexto 0000000000000001 surf 0000000000000001 atual 1 0000000000000001
+fio 1 antes viewport 64 64 cor 255 0 0 erro 0 ctx 0000000000000001
+deu 3000
+fio 2 dc 00000000000107A6 display 000002316311C090 ok 1 1.5 erro 3000
+fio 2 contexto 0000000000000002 surf 0000000000000001 atual 1 0000000000000002
+fio 2 viewport 32 32 cor 0 255 0 erro 0 ctx 0000000000000002
+fio 1 com o outro vivo viewport 64 64 cor 255 0 0 erro 0 ctx 0000000000000001
+fio 1 limpou viewport 64 64 cor 255 0 0 erro 0 ctx 0000000000000001
+fio 2 acabou
+fio 1 depois do fim do outro viewport 64 64 cor 255 0 0 erro 0 ctx 0000000000000001
+1.5 (ANGLE 2.1.23876 git hash: fffbc739779a)
+saiu 0
+== sombreadores
+ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756) | OpenGL ES 3.0.0 (ANGLE 2.1.23876 git hash: fffbc739779a)
+sombras/s44666e9c.frag 0 desenha 0: C:\fakepath(72,1): warning X4000: use of potentially uninitialized variable (f_fx)
+sombras/s4f52b418.frag 0 desenha 0: C:\fakepath(105,1): warning X4000: use of potentially uninitialized variable (f_f)
+sombras/s585f0921.frag 0 desenha 0: C:\fakepath(91,7-53): warning X3557: loop only executes for 1 iteration(s), consider removing [loop]
+sombras/s6f71de44.frag 0 desenha 0: C:\fakepath(103,1): warning X4000: use of potentially uninitialized variable (f_f)
+== salva28@mesa
+> Pular
+> Criar projeto
+[AVHWFramesContext @ 0000027c9b40e100] Could not create the surfaces
+[AVHWFramesContext @ 0000027c9b40e100] Error creating an internal frame pool
+[h264 @ 0000027c9a4f9ec0] Failed setup for format dxva2_vld: hwaccel initialisation returned error.
+> Pronto
+ok   salvou
+[AVHWFramesContext @ 0000027c9b40ce40] Could not create the surfaces
+[AVHWFramesContext @ 0000027c9b40ce40] Error creating an internal frame pool
+[h264 @ 0000027c9a4fb140] Failed setup for format dxva2_vld: hwaccel initialisation returned error.
+ok   a segunda gravação vale: 2 partes
+ok   sem arquivo temporário sobrando
+ok   fechar guarda
+ok   resgatou 2
+SEM RUINS
+== pacote 2.9.6 (17, base 1)
+ProEdit.exe
+ProEdit.ico
+app
+base
+runtime
+284M	im/ProEdit
+total 127452
+drwxr-xr-x 1 runneradmin 197121         0 Dec 30 14:45 .
+drwxr-xr-x 1 runneradmin 197121         0 Dec 30 14:45 ..
+-rwxr-xr-x 1 runneradmin 197121 130504724 Dec 30 14:46 ProEdit-Instalar.exe
+num 17
+versao 2.9.6
+base 1
+instala ProEdit-Instalar.exe
+novo Edição mais solta: dar play não trava mais e a prévia acompanha o ponteiro com o dobro de imagens por segundo. Clicar na transição escolhe só ela: dá para apagar ou puxar as beiras para m
+arq 0b7beb3466ac1afd65ebcd7fcf13316cbca6e264a363a20391a5ecac1636b4dd 7811116 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/0b7beb3466-app.jar java/app.jar
+arq 2e80face2a1f3e6266fb025dcb8d6775fa695a9cdea3cbe1cf1af16cf26faaea 2786829 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/2e80face2a-casca.jar java/casca.jar
+arq f31cc53f105a7e48c093683bbd5437561d1233920513774b470805641bedbc09 1747660 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/f31cc53f10-kotlin.jar java/kotlin.jar
+arq e5402ba1418bf270c785da03fa0191385b769f6de8c4532a16f688bb6ee59d98 46053035 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/e5402ba141-recursos.jar java/recursos.
+arq cf95e4cd0ac8e5367c407fe387ba927307b0f9fbe4363f747c2c852f1ed16373 95317504 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/cf95e4cd0a-avcodec-62.dll nativo/avcod
+arq e037ff3b95c200cb7feb55cfcb6178e5932417553ecf309c3d47b85fd00159f8 20126208 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/e037ff3b95-avformat-62.dll nativo/avfo
+arq 2bdf6aa77626dcdea7682893f8d813141dfa00f90ee90af9e0c1cbcacb63e932 3032064 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/2bdf6aa776-avutil-60.dll nativo/avutil-
+arq 6393365001b8cbdf2260ab4be527141387caef70237b5f083f586341185c499f 5570560 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/6393365001-corte.exe nativo/corte.exe
+arq af7b99be1b8770c0e4d18e43b04e81d11bdeb667fa6b07ade7a88f4c5676bf9a 4916728 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/af7b99be1b-d3dcompiler_47.dll nativo/d3
+arq ae4b18bee013be53f85380d887fd205bea092eaac331745e923cc87d11119c36 1902592 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/ae4b18bee0-fala.exe nativo/fala.exe
+arq 33b124d8b1523c72a326e44ca0735761673d65055fb8419d4500c2ceb7a9e1c5 1686528 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/33b124d8b1-fala0.exe nativo/fala0.exe
+arq d9d2f5b5fae60a63523f92c07539dd93893ff7d9ffa41f0bb57caca4be9f2220 493056 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/d9d2f5b5fa-libEGL.dll nativo/libEGL.dll
+arq 4b4dcbc7bb19449ec89d2bf06e7b05af9352a4e6f97f4444183dc3080e6c0f1d 8417792 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/4b4dcbc7bb-libGLESv2.dll nativo/libGLES
+arq f5042e8e3d21edce20c1bc99445f551b89212403164e9388d2c6f48d6d6bcb78 55808 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/f5042e8e3d-libwinpthread-1.dll nativo/lib
+arq 5f73ab04b1fcd6251564f3fb838edf054bb8a04b882c54dfead29d76af6f379e 77312 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/5f73ab04b1-proedit.dll nativo/proedit.dll
+arq 6f1715ddd092c27bbb1ed9c57ad7dd100126cddb6b9e45057006130b772f9e5f 5560832 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/6f1715ddd0-rosto.exe nativo/rosto.exe
+arq 79eb8ebd80b097f89124aa720a9e468adbad0ede6b76d0bd0f881fe6f20be65e 749056 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/79eb8ebd80-swresample-6.dll nativo/swres
+arq 7cf85597f4cc98ed6a47f032ad7c49693e866a2eedf6a7e9079a2ff0ca35d8e7 12526592 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/7cf85597f4-swscale-9.dll nativo/swscal
+arq 54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5 3 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/54183f4323-num num
+arq 6843971fbb276d198452d3e8d137b7e00a1db106a65c5c1869012b437258c6b0 130504724 https://github.com/guilhermesilva121200-hash/pro-edit-ios/releases/download/windows/ProEdit-Instalar.exe ProEdit-Instalar
+== instalado
+saiu 0
+ProEdit.exe
+ProEdit.ico
+app
+base
+runtime
+unins000.dat
+unins000.exe
+288M	/c/Users/runneradmin/AppData/Local/Programs/Pro Edit
+Pro Edit.lnk
+java.awt.Rectangle[x=0,y=0,width=1024,height=768]
+ProEdit.exe                   4724 Console                    2      6,164 K
+ProEdit.exe                   6084 Console                    2    243,652 K
+aberto.lock
+ajustes
+arquivos
+cache
+janelas: 2
+SUCCESS: The process "ProEdit.exe" with PID 6084 has been terminated.
+== edição com o que foi instalado, num computador sem ferramentas
+> Pular
+> Criar projeto
+[AVHWFramesContext @ 00000255f5d74080] Could not create the surfaces
+[AVHWFramesContext @ 00000255f5d74080] Error creating an internal frame pool
+[h264 @ 00000255f2120700] Failed setup for format dxva2_vld: hwaccel initialisation returned error.
+peças 2
+> Pronto
+tempo 6.410913467407227
+ok   clique na régua anda
+[AVHWFramesContext @ 00000255f13ed900] Could not create the surfaces
+[AVHWFramesContext @ 00000255f13ed900] Error creating an internal frame pool
+[h264 @ 00000255f2120340] Failed setup for format dxva2_vld: hwaccel initialisation returned error.
+ok   Ctrl+K divide: 3
+ok   Ctrl+Z
+tocando na mesa: 60 quadros por segundo, 2,4 ms cada
+[AVHWFramesContext @ 00000255f1d9a900] Could not create the surfaces
+[AVHWFramesContext @ 00000255f1d9a900] Error creating an internal frame pool
+[h264 @ 00000255f211fc00] Failed setup for format dxva2_vld: hwaccel initialisation returned error.
+ok   virou aba: V0.5500(H0.2150(V0.5400(T1[midia ajustes fx],T0[ferr]),H0.5800(T0[previa],T0[curvas])),T0[tempo])
+[AVHWFramesContext @ 00000255f696a140] Could not create the surfaces
+[AVHWFramesContext @ 00000255f696a140] Error creating an internal frame pool
+[h264 @ 00000255f211de80] Failed setup for format dxva2_vld: hwaccel initialisation returned error.
+V0.5500(H0.2150(V0.5400(T1[midia ajustes fx],T0[ferr]),T0[curvas]),H0.5000(T0[tempo],T0[previa]))
+SEM RUINS
+> Exportar
+[hevc_nvenc @ 000001eb6e3099c0] Cannot load nvcuda.dll
+[hevc_qsv @ 000001eb6e307880] Error creating a MFX session: -9.
+[hevc_qsv @ 000001eb6e307880] The current mfx implementation is not supported, try next mfx implementation.
+[hevc_qsv @ 000001eb6e307880] Error creating a MFX session: -9.
+[AMF @ 000001eb7157f9c0] DLL amfrt64.dll failed to open
+[hevc_amf @ 000001eb6de43d40] Failed to create  hardware device context (AMF) : Unknown error occurred
+[hevc_mf @ 000001eb6e307880] could not find any MFT for the given media type
+[hevc_mf @ 000001eb6e307880] could not create MFT
+[h264_nvenc @ 000001eb6e307880] Cannot load nvcuda.dll
+[h264_qsv @ 000001eb6e309600] Error creating a MFX session: -9.
+[h264_qsv @ 000001eb6e309600] The current mfx implementation is not supported, try next mfx implementation.
+[h264_qsv @ 000001eb6e309600] Error creating a MFX session: -9.
+[AMF @ 000001eb71132b40] DLL amfrt64.dll failed to open
+[h264_amf @ 000001eb73c8fec0] Failed to create  hardware device context (AMF) : Unknown error occurred
+[h264_mf @ 000001eb6e308b00] could not find any MFT for the given media type
+[h264_mf @ 000001eb6e308b00] could not create MFT
+> Exportar vídeo
+[AVHWFramesContext @ 000001eb6dd2f6c0] Could not create the surfaces
+[AVHWFramesContext @ 000001eb6dd2f6c0] Error creating an internal frame pool
+[h264 @ 000001eb6e307880] Failed setup for format dxva2_vld: hwaccel initialisation returned error.
+exportou em 9,0 s
+ProEdit_20261230_144728.mp4 11816138
+ok   arquivo na pasta Vídeos
+SEM RUINS
+== atualização de mentira
+ok   lista 200
+nova 99 9.9 base 1 20 peças; esta é 17
+ok   baixou tudo
+instala: null
+ok   peças no lugar
+SEM RUINS
+3
+GET /w2.txt HTTP/1.1
+GET /nova-casca.jar HTTP/1.1
+GET /nova-num HTTP/1.1
+99
+java.awt.Rectangle[x=0,y=0,width=1024,height=768]
+java
+nativo
+num
+pronto
+SUCCESS: The process "ProEdit.exe" with PID 5856 has been terminated.
+== a versão velha demora a fechar
+segurando true
+java nativo num pronto tentando 
+ok   esperou e abriu a nova (2)
+java.awt.Rectangle[x=0,y=0,width=1024,height=768]
+ok   abrir duas vezes não estraga
+SUCCESS: The process "ProEdit.exe" with PID 4224 has been terminated.
+== versão estragada volta sozinha
+java
+nativo
+num
+pronto
+ruim
+tentando
+ProEdit.exe                   6388 Console                    2    265,312 K
+java
+nativo
+num
+pronto
+ruim
+tentando
+java.awt.Rectangle[x=0,y=0,width=1024,height=768]
+SUCCESS: The process "ProEdit.exe" with PID 6388 has been terminated.
+== publica
+0141381832-corte.exe
+040ea88d0a-swscale-9.dll
+06e9d52c17-num
+07b08c89c8-casca.jar
+09df49c354-casca.jar
+0b2a61cf06-app.jar
+0b7beb3466-app.jar
+0bfc11052f-rosto.exe
+10159baf26-num
+1121cfccd5-num
+1151185543-app.jar
+1237c44e3a-proedit.dll
+124c2e2133-recursos.jar
+13f1182ac1-corte.exe
+141001ab47-swresample-6.dll
+156aae6e0c-rosto.exe
+1572d7462d-corte.exe
+171743ff81-rosto.exe
+19438e1c2b-rosto.exe
+199c3c509f-avutil-60.dll
+19e707774d-proedit.dll
+1a25240297-num
+1b20103037-casca.jar
+1e2a566033-corte.exe
+1fb76697a5-rosto.exe
+1fcf9a4127-corte.exe
+22edd091d5-proedit.dll
+238903180c-num
+23ee862bcc-app.jar
+25d4f2a86d-num
+279d2ef860-rosto.exe
+2aa0ed6425-corte.exe
+2abce0df72-proedit.dll
+2bdf6aa776-avutil-60.dll
+2e6d31a598-num
+2e80face2a-casca.jar
+30791558f0-proedit.dll
+30d36cbf65-recursos.jar
+311e55370a-rosto.exe
+312938ded5-app.jar
+319339e8a3-app.jar
+3215459aab-recursos.jar
+324a92bb21-proedit.dll
+328ded333f-app.jar
+33b124d8b1-fala0.exe
+34e2b3d2f9-avformat-62.dll
+35b07f1b95-recursos.jar
+35f6b2dc51-corte.exe
+3b410baae5-proedit.dll
+3bdcd11901-avutil-60.dll
+40e8df7db7-corte.exe
+41599c0faf-corte.exe
+4355a46b19-num
+43d96209ed-recursos.jar
+456df6e04d-rosto.exe
+46958e9839-proedit.dll
+4a28e75110-recursos.jar
+4b4dcbc7bb-libGLESv2.dll
+5074b8d648-recursos.jar
+52de6baefe-corte.exe
+52de96449c-proedit.dll
+53c234e5e8-num
+54183f4323-num
+549b7fa5bb-recursos.jar
+5cc56ed2b9-proedit.dll
+5f73ab04b1-proedit.dll
+616f88c6f8-casca.jar
+618454725a-proedit.dll
+630061272c-corte.exe
+6393365001-corte.exe
+6437a0adbd-casca.jar
+64b2f12cc2-corte.exe
+6b55767b11-corte.exe
+6c390a61c7-casca.jar
+6c6a62369b-rosto.exe
+6e816e8386-proedit.dll
+6f1715ddd0-rosto.exe
+736e0cd050-casca.jar
+7385aa6ad2-casca.jar
+7539267e8d-avformat-62.dll
+760428eb12-proedit.dll
+76a4b69a6a-app.jar
+76af7770c4-recursos.jar
+77b70b549f-rosto.exe
+77f7f604a5-app.jar
+79eb8ebd80-swresample-6.dll
+7cf85597f4-swscale-9.dll
+7db9cd2f49-app.jar
+7de1555df0-num
+7e4b3d01d4-app.jar
+7f407288e6-casca.jar
+8140127127-recursos.jar
+85670c65b8-swresample-6.dll
+85edb0dc3b-app.jar
+863096dd22-recursos.jar
+87ec3b3a4e-app.jar
+896c016521-casca.jar
+89a4448693-proedit.dll
+8bb2fec9be-recursos.jar
+8bf76fbb60-recursos.jar
+8d4dc510b8-rosto.exe
+8fed3c7784-swscale-9.dll
+917df3320d-num
+9354f5e4d9-rosto.exe
+93be6b0520-rosto.exe
+94f59adea8-corte.exe
+96d05aee85-avcodec-62.dll
+98d899aedc-recursos.jar
+992036419f-recursos.jar
+9995a7a9d9-avformat-62.dll
+999d6a1c63-app.jar
+99c69f6c18-corte.exe
+99f1838b36-rosto.exe
+9a92adbc0c-num
+9ad43bf3da-recursos.jar
+9d5c6a5ad5-avcodec-62.dll
+9dff4e48cc-recursos.jar
+9e9ae20682-corte.exe
+a005842021-casca.jar
+a0a10cff2d-proedit.dll
+a165ce96ad-recursos.jar
+a1fb50e6c8-num
+a24ddf9b4d-casca.jar
+a3beacf672-proedit.dll
+a42c3b1d9d-corte.exe
+a537d6e1ac-corte.exe
+a60369193d-proedit.dll
+a64a46c94c-corte.exe
+a7f4eaee20-proedit.dll
+a881f85173-casca.jar
+a9c94db8e6-corte.exe
+aa145c57e5-casca.jar
+aa3dc56707-avutil-60.dll
+aa67a169b0-num
+adc643a940-swresample-6.dll
+ae3000f7c5-avcodec-62.dll
+ae4b18bee0-fala.exe
+af7b99be1b-d3dcompiler_47.dll
+afd917d936-recursos.jar
+b314104e5a-rosto.exe
+b4ec16b14e-rosto.exe
+b8796622b0-recursos.jar
+b92ac9255d-recursos.jar
+ba06c44b6e-proedit.dll
+bad9e0be7a-rosto.exe
+bbf1b39548-proedit.dll
+bcf65ad184-rosto.exe
+bd451ceb8a-casca.jar
+be57ba336f-rosto.exe
+bf6150271c-rosto.exe
+bfe045bdad-recursos.jar
+c12e05a467-rosto.exe
+c490e282d2-proedit.dll
+c84e78c71c-proedit.dll
+cb7355396c-proedit.dll
+cbc30d2c39-proedit.dll
+ccd6634a74-recursos.jar
+cd3de56fd2-corte.exe
+cf354b6b64-corte.exe
+cf95e4cd0a-avcodec-62.dll
+d6b79c268a-recursos.jar
+d81bc7e347-proedit.dll
+d876c6ca8e-rosto.exe
+d993b0d565-rosto.exe
+d9d2f5b5fa-libEGL.dll
+dca1e83749-recursos.jar
+dedcabe38c-casca.jar
+e037ff3b95-avformat-62.dll
+e5402ba141-recursos.jar
+e5dabb6637-proedit.dll
+e6c21e8d26-num
+e9225ffe85-app.jar
+eb6739a1a7-corte.exe
+f08100379b-app.jar
+f0b5c2c221-num
+f30cfc07b1-recursos.jar
+f31cc53f10-kotlin.jar
+f33bf03256-recursos.jar
+f33e350073-app.jar
+f5042e8e3d-libwinpthread-1.dll
+f5cf8e359c-rosto.exe
+f766d1eab6-corte.exe
+f8f8c362ce-rosto.exe
+fb41d79d36-swscale-9.dll
+fbbf5909ec-corte.exe
+feb741f298-proedit.dll
+ProEdit-Instalar.exe
+windows.txt
+
+real	9m5.258s
+user	0m3.531s
+sys	0m10.275s
+fim 0674404b3bdacda31f730f970b10ebf60c47cd74
