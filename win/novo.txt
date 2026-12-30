@@ -1,5 +1,1 @@
-Motion na edição manual: escolhe entre Automático, pela fala, e Manual, clicando nas frases da transcrição.
-Os motions feitos à mão ficam como estão quando tu cria os automáticos de novo.
-Prévia limpa: qualidade, zoom e barra rápida foram para baixo do vídeo. Clica no relógio para digitar o tempo.
-Ajustes mostram formato, quadros e duração do projeto quando nada está escolhido. Atalhos para réguas, linhas e margens.
-Conserto: a janela só ocupa a tela toda com dois cliques na mesma aba, e dois cliques voltam.
+Conserto: se o antivírus tirar o programa de voz da pasta, a transcrição e a legenda automática continuam funcionando.
